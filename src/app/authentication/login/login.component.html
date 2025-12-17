@@ -12,11 +12,13 @@
         </div>
     </div>
 
-    <!-- RIGHT FORM -->
     <div class="login-right">
         <div class="form-box">
-            <img src="assets/logo.png" class="logo text-center" />
-            <p class="subtitle">Technology Services</p>
+            <div class="row text-center">
+                <div class="col-12">
+                    <img src="assets/Logo.png" class="logo" />
+                </div>
+            </div>
 
             <h2 class="text-center">Get Started Now</h2>
             <p class="desc text-center">Enter your credentials to access your account.</p>
@@ -38,24 +40,31 @@
 
                 <div class="options">
                     <mat-checkbox>Remember Me</mat-checkbox>
-                    <a href="#">Forgot Password?</a>
+                    <a href="forgot-password">Forgot Password?</a>
                 </div>
 
-                <button mat-raised-button class="login-btn text-black">
+                <button class="login-btn text-black">
                     Sign in
                 </button>
 
-                <div class="divider">OR</div>
+                <div class="divider">
+                    <hr />
+                    <span>OR</span>
+                    <hr />
+                </div>
 
                 <button mat-stroked-button class="social text-black">
-                    Continue with Google
+                    <img src="assets/google.png" class="btn-image" />
+                    <span>Continue with Google</span>
                 </button>
+
                 <button mat-stroked-button class="social text-black">
-                    Continue with Apple
+                    <img src="assets/apple.png" class="btn-image" />
+                    <span>Continue with Apple</span>
                 </button>
 
                 <p class="register">
-                    Don’t have an account? <a href="#">Sign up here</a>
+                    Don’t have an account?<a routerLink="/sign-up">Sign up here</a>
                 </p>
             </form>
         </div>
