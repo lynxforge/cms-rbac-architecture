@@ -1,1 +1,71 @@
-<p>comments works!</p>
+ <div class="faqs-page">
+ 
+    <h4>Comments</h4>
+ <div class="comments-tabs">
+  <div
+    class="tab"
+    *ngFor="let tab of tabs"
+    [class.active]="activeTab === tab.key"
+    (click)="setActive(tab.key)"
+  >
+    {{ tab.label }}
+    <span class="count">({{ tab.count }})</span>
+    
+
+  </div>
+</div>
+
+  <div class="table-card">
+  <table>
+    <thead>
+      <tr>
+        <th><input type="checkbox" /></th>
+        <th>Name</th>
+        <th>Email id</th>
+        <th>Comments</th>
+        <th>In Response To</th>
+        <th>Date</th>
+        <th>Status</th>
+        <th></th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let item of comments">
+        <td><input type="checkbox" /></td>
+
+        <td class="name-col">
+          <img [src]="item.avatar" />
+          {{ item.name }}
+        </td>
+
+        <td>{{ item.email }}</td>
+        <td class="truncate">{{ item.comment }}</td>
+        <td class="link">{{ item.post }}</td>
+        <td>{{ item.date }}</td>
+
+        <td>
+          <div class="status-pill"
+               [class.approved]="item.status === 'Approved'"
+               [class.pending]="item.status === 'Pending'"
+               (click)="toggleDropdown(item)">
+            {{ item.status }}
+            <i class="bi bi-chevron-down"></i>
+          </div>
+
+          <div class="dropdown" *ngIf="item.open">
+            <div (click)="changeStatus(item, 'Pending')">Pending</div>
+            <div (click)="changeStatus(item, 'Approved')">Approved</div>
+          </div>
+        </td>
+
+         <td class="actions-col">
+                <i class="bi bi-eye"></i>
+                <i class="bi bi-trash"></i>
+            </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+ </div>
