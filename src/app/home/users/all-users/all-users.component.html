@@ -1,0 +1,111 @@
+<div class="users-wrapper">
+
+  <!-- Header -->
+  <div class="top-header">
+    <h2>All Users</h2>
+    <div class="action-buttons">
+  <!-- Export Button -->
+  <button class="btn export-btn">
+    <i class="bi bi-upload"></i>
+    Export
+    <i class="bi bi-chevron-down"></i>
+  </button>
+
+  <!-- Add New Users Button -->
+  <button class="btn add-btn">
+    <i class="bi bi-plus-lg"></i>
+    Add New Users
+  </button>
+</div>
+
+  </div>
+
+  <!-- Tabs -->
+  <div class="tabs-row">
+    <div class="tabs">
+      <span class="active">All Users (34)</span>
+       <span class="divider">|</span>
+      <span class="adm">Administrator (21)</span>
+       <span class="divider">|</span>
+      <span class="adm">Author (34)</span>
+       <span class="divider">|</span>
+      <span class="adm">Contributor (3)</span>
+       <span class="divider">|</span>
+      <span class="adm">Subscriber (21)</span>
+    </div>
+
+    
+  </div>
+
+ 
+  <div class="table-card">
+    <table>
+      <thead>
+        <tr>
+          <th><input type="checkbox"></th>
+          <th>Name</th>
+          <th>Username</th>
+          <th>Email id</th>
+          <th>Mobile no</th>
+          <th>Role</th>
+          <th>Status</th>
+          <th></th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let user of users">
+          <td><input type="checkbox"></td>
+
+          <td class="name-cell">
+            <span>{{ user.name }}</span>
+          </td>
+
+          <td>{{ user.username }}</td>
+          <td>{{ user.email }}</td>
+          <td>{{ user.mobile }}</td>
+          <td>{{ user.role }}</td>
+
+          <!-- ✅ Status column -->
+          <td class="status-cell">
+            <span
+              class="status-pill"
+              [ngClass]="user.status.toLowerCase()"
+            >
+              <span class="dot"></span>
+              {{ user.status }}
+            </span>
+          </td>
+
+          <!-- ✅ Actions column -->
+          <td class="actions-col">
+            <!-- <i class="bi bi-eye"></i> -->
+              <i class="bi bi-pencil-square"></i>
+            <i class="bi bi-trash"></i>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+<div class="pagination-container">
+            <div class="pagination-info">
+                Showing {{ showingNumber }} of {{ totalResults }} Results
+            </div>
+            <div class="pagination-controls">
+                <button class="pagination-arrow" [disabled]="currentPage === 1" (click)="changePage(currentPage - 1)"
+                    aria-label="Previous Page">
+                    <span class="material-icons">chevron_left</span>
+                </button>
+
+                <button *ngFor="let page of pageNumbers" (click)="changePage(page)"
+                    [class.paginationbtn]="currentPage === page" class="pagination-btn">
+                    {{ page }}
+                </button>
+
+                <button class="pagination-arrow" [disabled]="currentPage === totalPages"
+                    (click)="changePage(currentPage + 1)" aria-label="Next Page">
+                    <span class="material-icons">chevron_right</span>
+                </button>
+            </div>
+        </div>
+</div>
