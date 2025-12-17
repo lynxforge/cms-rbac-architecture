@@ -1,0 +1,19 @@
+<div class="layout-container">
+    <aside class="sidenav-wrapper" [ngClass]="sidenavWidth > 6 ? 'expanded' : 'collapsed'" (mouseenter)="increase()"
+        (mouseleave)="decrease()">
+
+        <div class="logo-section">
+            <img *ngIf="sidenavWidth <= 6" src="assets/Logo png 1.png" alt="" class="logo-small" />
+            <img *ngIf="sidenavWidth > 6" src="assets/Logo png 1.png" alt="" class="logo-full" />
+        </div>
+        <mat-nav-list>
+            <a *ngFor="let item of navItems" [routerLink]="item.link" routerLinkActive="active" class="sidenav-item">
+                <mat-icon class="icon">{{ item.icon }}</mat-icon>
+                <span class="label" *ngIf="sidenavWidth > 6">{{ item.label }}</span>
+            </a>
+        </mat-nav-list>
+    </aside>
+    <main class="main-wrapper" style="width: 100%;">
+        <router-outlet></router-outlet>
+    </main>
+</div>

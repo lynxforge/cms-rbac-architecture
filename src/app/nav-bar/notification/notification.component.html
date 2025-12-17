@@ -1,0 +1,49 @@
+<div class="notification-modal">
+    <div class="modal-header">
+        <button mat-icon-button (click)="close()">
+            <mat-icon>arrow_back</mat-icon>
+        </button>
+        <h3>Notification</h3>
+    </div>
+
+    <div class="filter-tabs">
+        <button mat-raised-button color="primary">All (4)</button>
+        <button mat-stroked-button>Unread</button>
+        <button mat-stroked-button>Registration</button>
+        <button mat-stroked-button>Leave</button>
+    </div>
+
+    <div class="notification-list">
+        <div class="notification-item">
+            <div class="icon">
+                <mat-icon>system_update</mat-icon>
+            </div>
+            <div class="details">
+                <p><strong>Software Update</strong></p>
+                <small>New feature added – explore performance dashboard improvements.</small>
+            </div>
+            <span class="time">2m</span>
+        </div>
+
+        <div class="notification-item">
+            <div class="icon">
+                <mat-icon>person_add</mat-icon>
+            </div>
+            <div class="details">
+                <p><strong>Benn Beckman</strong> has newly registered.</p>
+            </div>
+            <button mat-raised-button color="primary" class="accept-btn">Accept</button>
+        </div>
+
+        <div class="notification-item">
+            <div class="icon">
+                <mat-icon>security</mat-icon>
+            </div>
+            <div class="details">
+                <p><strong>System Security</strong></p>
+                <small>Unusual login attempt from a new device at 2:45 AM.</small>
+            </div>
+            <span class="time">4m</span>
+        </div>
+    </div>
+</div>
