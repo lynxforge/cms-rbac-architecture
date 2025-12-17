@@ -44,7 +44,6 @@
   opacity: 0.9;
 }
 
-/* RIGHT FORM */
 .login-right {
   flex: 1;
   background: #fff;
@@ -99,17 +98,17 @@ label {
 }
 
 .options a {
-  color: #6f42c1;
+  color: #7c6bf5;
+  font-weight: 600;
   text-decoration: none;
 }
 
 .login-btn {
   width: 100%;
   height: 42px;
-  background: #c9f31d;
-  color: #000;
   font-weight: 700;
   border-radius: 6px;
+  background-color: #d2f55b;
 }
 
 .divider {
@@ -130,14 +129,15 @@ label {
   text-align: center;
   font-size: 13px;
   margin-top: 15px;
+  color: #757575;
 }
 
 .register a {
-  color: #6f42c1;
+  color: black;
   text-decoration: none;
+  font-weight: 600;
 }
 
-/* MOBILE */
 @media (max-width: 992px) {
   .login-left {
     display: none;
