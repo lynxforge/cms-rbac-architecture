@@ -4,10 +4,9 @@
   font-family: "Segoe UI", sans-serif;
 }
 
-/* LEFT IMAGE */
 .login-left {
   flex: 1;
-  background: url("/login.png") center center no-repeat;
+  background: url("/assets/login.png") center center no-repeat;
   background-size: cover;
   position: relative;
 }
@@ -26,10 +25,14 @@
 .overlay {
   position: absolute;
   bottom: 60px;
-  left: 50px;
-  max-width: 420px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 520px;
+  width: 100%;
+  padding: 0 20px;
   color: #fff;
   z-index: 1;
+  text-align: center;
 }
 
 .overlay h1 {
@@ -44,7 +47,6 @@
   opacity: 0.9;
 }
 
-/* RIGHT FORM */
 .login-right {
   flex: 1;
   background: #fff;
@@ -53,12 +55,38 @@
   align-items: center;
 }
 
+input::-ms-reveal,
+input::-ms-clear {
+  display: none;
+}
+
+input[type="password"]::-webkit-credentials-auto-fill-button {
+  display: none !important;
+  visibility: hidden;
+  pointer-events: none;
+  position: absolute;
+  right: 0;
+}
+input::-ms-reveal,
+input::-ms-clear {
+  display: none;
+}
+
+input[type="password"]::-webkit-credentials-auto-fill-button {
+  display: none !important;
+  visibility: hidden;
+  pointer-events: none;
+  position: absolute;
+  right: 0;
+}
+
 .form-box {
   width: 360px;
 }
 
 .logo {
-  height: 55px;
+  height: 90px;
+  width: 150px;
   margin-bottom: 6px;
 }
 
@@ -99,45 +127,85 @@ label {
 }
 
 .options a {
-  color: #6f42c1;
+  color: #7c6bf5;
+  font-weight: 600;
   text-decoration: none;
 }
 
 .login-btn {
   width: 100%;
   height: 42px;
-  background: #c9f31d;
-  color: #000;
-  font-weight: 700;
+  font-weight: 600;
+  font-size: 14px;
   border-radius: 6px;
+  background-color: #d2f55b;
+  border: none;
 }
 
 .divider {
-  text-align: center;
-  font-size: 12px;
-  color: #aaa;
-  margin: 16px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 350px;
+  margin-bottom: 20px;
+  margin-top: 20px;
+}
+
+.divider hr {
+  flex: 1;
+  border: none;
+  border-top: 1px solid #383737;
+}
+
+.divider span {
+  padding: 0 10px;
+  color: #403f3f;
+  font-size: 14px;
 }
 
 .social {
   width: 100%;
-  height: 40px;
-  font-size: 13px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 6px;
   margin-bottom: 10px;
+  text-transform: none;
+
+  div {
+    display: flex;
+    align-items: center;
+  }
+
+  p {
+    margin: 0;
+    line-height: 1;
+  }
+}
+
+.btn-image {
+  height: 20px;
+  width: 20px;
+  margin-right: 12px;
 }
 
 .register {
   text-align: center;
   font-size: 13px;
   margin-top: 15px;
+  color: #757575;
 }
 
 .register a {
-  color: #6f42c1;
+  color: black;
   text-decoration: none;
+  font-weight: 600;
 }
 
-/* MOBILE */
 @media (max-width: 992px) {
   .login-left {
     display: none;
@@ -147,5 +215,84 @@ label {
     width: 100%;
     max-width: 380px;
     padding: 20px;
+  }
+}
+
+@media (max-width: 992px) {
+  .login-container {
+    flex-direction: column;
+  }
+
+  .login-left {
+    display: none;
+  }
+
+  .login-right {
+    width: 100%;
+    padding: 40px 20px;
+  }
+
+  .form-box {
+    width: 100%;
+    max-width: 420px;
+  }
+
+  h2 {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 600px) {
+  .login-right {
+    padding: 20px 15px;
+    align-items: flex-start;
+  }
+
+  .form-box {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .logo {
+    height: 70px;
+    width: auto;
+  }
+
+  h2 {
+    font-size: 22px;
+    margin-top: 15px;
+  }
+
+  .desc {
+    font-size: 13px;
+    margin-bottom: 15px;
+  }
+
+  label {
+    font-size: 12px;
+  }
+
+  .options {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .login-btn {
+    height: 44px;
+    font-size: 14px;
+  }
+
+  .divider {
+    margin: 15px 0;
+  }
+
+  .social {
+    font-size: 13px;
+    height: 42px;
+  }
+
+  .register {
+    font-size: 12px;
   }
 }

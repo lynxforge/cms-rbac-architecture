@@ -1,4 +1,305 @@
+.users-wrapper {
+  padding: 20px;
+  background: #f7f8fa;
+  font-family: Arial, sans-serif;
+}
 
 
+.top-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  h2 {
+    font-size: 22px;
+    font-weight: 600;
+  }
+}
+.action-buttons {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+/* Common button style */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 10px;
+  border: 1px solid #e5e5e5;
+  background-color: #fff;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* Export Button */
+.export-btn {
+  color: #222;
+
+  i {
+    font-size: 16px;
+  }
+
+  &:hover {
+    background-color: #f5f5f5;
+  }
+}
+
+/* Add New Users Button */
+.add-btn {
+  background-color: #d8f275;
+  color: #000;
+  border: none;
+  font-weight: 600;
+
+  i {
+    font-size: 16px;
+  }
+
+  &:hover {
+    background-color: #cfee5e;
+  }
+}
 
 
+.tabs-row {
+  
+   border-bottom: 2px dashed #ddd;
+  background: #fff;
+  padding: 14px;
+  border-radius: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.tabs {
+  display: flex;
+  gap: 22px;
+
+  span {
+    color: #666;
+    cursor: pointer;
+    font-size: 14px;
+
+    &.active {
+      color: black;
+      font-weight: 600;
+    }
+  }
+  .adm{
+    color: blue;
+  }
+}
+
+
+.table-card {
+  background: #fff;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+
+  th {
+    padding: 16px;
+    text-align: left;
+    font-size: 13px;
+    color: #777;
+    background-color: #FAFBFB;
+    border-bottom: 1px solid #eee;
+  }
+
+  td {
+    padding: 16px;
+    font-size: 14px;
+    border-bottom: none; 
+  }
+
+  tbody tr {
+    border-bottom: 1px solid #eee; 
+  }
+}
+
+.name-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  img {
+    width: 38px;
+    height: 38px;
+    border-radius: 6px;
+    object-fit: cover;
+  }
+}
+
+
+.actions {
+  font-size: 16px;
+  cursor: pointer;
+}
+
+
+.status-cell {
+  padding-left: 8px;  
+  text-align: left;
+}
+
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: 20px;
+  min-width: 90px;
+  justify-content: flex-start;
+  
+}
+
+
+.status-pill .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+
+.status-pill.active {
+  background-color: #e8f7a8;
+  color: #2f4f00;
+
+  .dot {
+    background-color: #9acd32;
+  }
+}
+
+.status-pill.inactive {
+  background-color: #f1f1f1;
+  color: #666;
+
+  .dot {
+    background-color: #bdbdbd;
+  }
+}
+.actions-col {
+  display: flex;
+  gap: 12px;
+}
+
+
+  button[mat-icon-button] {
+   
+
+    i {
+      font-size: 30px;
+    }
+  }
+
+  .bi-pencil-square {
+    color: #111111;
+    font-size: large;
+  }
+  .bi-trash {
+    color: #f44336;
+    font-size: large;
+  }
+.pagination-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  background-color: white;
+  height: 70px;
+  border-bottom-left-radius: 10px;
+  border-bottom-right-radius: 10px;
+  font-family: "Inter", sans-serif;
+  padding: 20px;
+}
+
+.pagination-info {
+  font-size: 13px;
+  color: #666;
+}
+
+.pagination-controls {
+  display: flex;
+  gap: 6px;
+
+  .page-btn {
+    padding: 6px 12px;
+    border: 1px solid #ccc;
+    background-color: white;
+    border-radius: 4px;
+    cursor: pointer;
+    min-width: 36px;
+    text-align: center;
+    font-size: 14px;
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    &.active {
+      background-color: #d4f141;
+      font-weight: bold;
+      border-color: #d4f141;
+    }
+
+    mat-icon {
+      vertical-align: middle;
+    }
+  }
+}
+
+.pagination-container:hover {
+  background-color: #fafafa;
+}
+
+.pagination-controls .pagination-btn {
+  background-color: white;
+  color: black;
+  border: 1px solid #ccc;
+  height: 32px;
+  width: 32px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 500;
+  border-radius: 4px;
+  transition: all 0.2s ease-in-out;
+  padding: 0;
+}
+
+.pagination-controls button.paginationbtn {
+  background-color: black;
+  font-weight: bold;
+  color: white;
+}
+
+.pagination-controls button:hover {
+  background-color: #000;
+  color: white;
+  border-color: #000;
+}
+
+.pagination-arrow{
+    background: none; 
+  border: none;   
+  padding: 0;     
+  margin: 0;  
+  font: inherit; 
+  color: inherit; 
+  cursor: pointer; 
+  outline: none; 
+}
