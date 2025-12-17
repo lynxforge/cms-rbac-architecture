@@ -1,1 +1,94 @@
-<p>sign-up works!</p>
+<div class="login-container">
+    <div class="login-left">
+        <div class="overlay">
+            <h1>
+                Transforming Workflows<br />
+                Into Seamless Experiences
+            </h1>
+            <p>
+                Experience smarter administration with centralized controls,
+                data insights, and improved workflow management.
+            </p>
+        </div>
+    </div>
+
+    <div class="login-right">
+        <div class="form-box">
+            <div class="text-center">
+                <img src="assets/Logo.png" class="logo" />
+            </div>
+
+            <h2 class="text-center">Sign Up</h2>
+            <p class="desc text-center">
+                Please create enter your details to sign up
+            </p>
+
+            <form [formGroup]="signupForm">
+                <label>Name *</label>
+                <mat-form-field appearance="outline" class="full-width">
+                    <input matInput placeholder="Enter name" formControlName="name" />
+                </mat-form-field>
+
+                <label>Email *</label>
+                <mat-form-field appearance="outline" class="full-width">
+                    <input matInput placeholder="Enter email" formControlName="email" />
+                </mat-form-field>
+
+                <label>Password *</label>
+                <mat-form-field appearance="outline" class="full-width">
+                    <input matInput [type]="hidePassword ? 'password' : 'text'" placeholder="Enter password"
+                        formControlName="password" />
+                    <button mat-icon-button matSuffix type="button" (click)="hidePassword = !hidePassword">
+                        <mat-icon>
+                            {{ hidePassword ? 'visibility_off' : 'visibility' }}
+                        </mat-icon>
+                    </button>
+                </mat-form-field>
+
+                <label>Confirm Password *</label>
+                <mat-form-field appearance="outline" class="full-width">
+                    <input matInput [type]="hideConfirmPassword ? 'password' : 'text'" placeholder="Re-enter password"
+                        formControlName="confirmPassword" />
+                    <button mat-icon-button matSuffix type="button"
+                        (click)="hideConfirmPassword = !hideConfirmPassword">
+                        <mat-icon>
+                            {{ hideConfirmPassword ? 'visibility_off' : 'visibility' }}
+                        </mat-icon>
+                    </button>
+                </mat-form-field>
+
+                <mat-checkbox class="terms">
+                    I agree with
+                    <a href="#">terms & conditions</a>
+                    and
+                    <a href="#">privacy policy</a>
+                </mat-checkbox>
+
+                <button class="login-btn" type="button" (click)="onSignup()">
+                    Sign Up
+                </button>
+
+                <div class="divider">
+                    <hr />
+                    <span>OR</span>
+                    <hr />
+                </div>
+
+                <button mat-stroked-button class="social">
+                    <img src="assets/google.png" class="btn-image" />
+                    <span class="text-black">Continue with Google</span>
+                </button>
+
+                <button mat-stroked-button class="social">
+                    <img src="assets/apple.png" class="btn-image" />
+                    <span class="text-black">Continue with Apple</span>
+                </button>
+
+                <p class="register">
+                    Already have an account?
+                    <a routerLink="/login">Signin</a>
+                </p>
+            </form>
+        </div>
+    </div>
+</div>

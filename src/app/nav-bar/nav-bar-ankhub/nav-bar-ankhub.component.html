@@ -1,0 +1,33 @@
+<nav class="navbar" [ngClass]="{ 'expanded': sidenavExpanded }">
+    <div class="navbar-left">
+        <h2 class="header-title">{{ pageTitle }}</h2>
+    </div>
+
+    <div class="navbar-right">
+        <button class="icon-btn" (click)="openNotifications()">
+            <mat-icon>notifications</mat-icon>
+        </button>
+
+        <div class="profile-wrapper">
+            <button class="profile-btn" (click)="toggleDropdown()">
+                <img src="assets/Female-logo.png" alt="Profile" class="profile-pic" />
+                <mat-icon>arrow_drop_down</mat-icon>
+            </button>
+
+            <div class="dropdown-menu" *ngIf="dropdownOpen">
+                <a class="dropdown-item" routerLink="/profile">
+                    <mat-icon>person_outline</mat-icon>
+                    Profile
+                </a>
+                <a class="dropdown-item" routerLink="/settings">
+                    <mat-icon>settings</mat-icon>
+                    Settings
+                </a>
+                <button class="dropdown-item logout" (click)="logout()">
+                    <mat-icon color="warn">logout</mat-icon>
+                    Logout
+                </button>
+            </div>
+        </div>
+    </div>
+</nav>

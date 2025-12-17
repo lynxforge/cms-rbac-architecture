@@ -1,1 +1,72 @@
-<p>login works!</p>
+<div class="login-container">
+    <div class="login-left">
+        <div class="overlay">
+            <h1 class="text-center">
+                Transforming Workflows<br />
+                Into Seamless Experiences
+            </h1>
+            <p class="text-center">
+                Experience smarter administration with centralized controls,
+                data insights, and improved workflow management.
+            </p>
+        </div>
+    </div>
+
+    <div class="login-right">
+        <div class="form-box">
+            <div class="row text-center">
+                <div class="col-12">
+                    <img src="assets/Logo.png" class="logo" />
+                </div>
+            </div>
+
+            <h2 class="text-center">Get Started Now</h2>
+            <p class="desc text-center">Enter your credentials to access your account.</p>
+
+            <form [formGroup]="loginForm">
+                <label>Email</label>
+                <mat-form-field appearance="outline" class="full-width">
+                    <input matInput placeholder="Enter email" formControlName="email" />
+                </mat-form-field>
+
+                <label>Password</label>
+                <mat-form-field appearance="outline" class="full-width">
+                    <input matInput [type]="hide ? 'password' : 'text'" placeholder="Enter password"
+                        formControlName="password" />
+                    <button mat-icon-button matSuffix type="button" (click)="hide = !hide">
+                        <mat-icon>{{ hide ? 'visibility_off' : 'visibility' }}</mat-icon>
+                    </button>
+                </mat-form-field>
+
+                <div class="options">
+                    <mat-checkbox>Remember Me</mat-checkbox>
+                    <a href="forgot-password">Forgot Password?</a>
+                </div>
+
+                <button class="login-btn text-black">
+                    Sign in
+                </button>
+
+                <div class="divider">
+                    <hr />
+                    <span>OR</span>
+                    <hr />
+                </div>
+
+                <button mat-stroked-button class="social text-black">
+                    <img src="assets/google.png" class="btn-image" />
+                    <span>Continue with Google</span>
+                </button>
+
+                <button mat-stroked-button class="social text-black">
+                    <img src="assets/apple.png" class="btn-image" />
+                    <span>Continue with Apple</span>
+                </button>
+
+                <p class="register">
+                    Don’t have an account?<a routerLink="/sign-up">Sign up here</a>
+                </p>
+            </form>
+        </div>
+    </div>
+</div>
