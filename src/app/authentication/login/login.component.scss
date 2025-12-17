@@ -1,0 +1,151 @@
+.login-container {
+  display: flex;
+  min-height: 100vh;
+  font-family: "Segoe UI", sans-serif;
+}
+
+/* LEFT IMAGE */
+.login-left {
+  flex: 1;
+  background: url("/login.png") center center no-repeat;
+  background-size: cover;
+  position: relative;
+}
+
+.login-left::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.1),
+    rgba(0, 0, 0, 0.85)
+  );
+}
+
+.overlay {
+  position: absolute;
+  bottom: 60px;
+  left: 50px;
+  max-width: 420px;
+  color: #fff;
+  z-index: 1;
+}
+
+.overlay h1 {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.overlay p {
+  margin-top: 12px;
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+/* RIGHT FORM */
+.login-right {
+  flex: 1;
+  background: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.form-box {
+  width: 360px;
+}
+
+.logo {
+  height: 55px;
+  margin-bottom: 6px;
+}
+
+.subtitle {
+  font-size: 13px;
+  color: #666;
+}
+
+h2 {
+  margin-top: 20px;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.desc {
+  font-size: 14px;
+  color: #777;
+  margin-bottom: 20px;
+}
+
+label {
+  font-size: 13px;
+  font-weight: 500;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  margin: 10px 0 20px;
+}
+
+.options a {
+  color: #6f42c1;
+  text-decoration: none;
+}
+
+.login-btn {
+  width: 100%;
+  height: 42px;
+  background: #c9f31d;
+  color: #000;
+  font-weight: 700;
+  border-radius: 6px;
+}
+
+.divider {
+  text-align: center;
+  font-size: 12px;
+  color: #aaa;
+  margin: 16px 0;
+}
+
+.social {
+  width: 100%;
+  height: 40px;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+.register {
+  text-align: center;
+  font-size: 13px;
+  margin-top: 15px;
+}
+
+.register a {
+  color: #6f42c1;
+  text-decoration: none;
+}
+
+/* MOBILE */
+@media (max-width: 992px) {
+  .login-left {
+    display: none;
+  }
+
+  .form-box {
+    width: 100%;
+    max-width: 380px;
+    padding: 20px;
+  }
+}
