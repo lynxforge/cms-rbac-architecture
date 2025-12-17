@@ -213,4 +213,17 @@ export const routes: Routes = [
         path: 'all-users',
         loadComponent: () => import('./home/users/all-users/all-users.component').then(m => m.AllUsersComponent), 
     },
+     {
+        path: 'nav-bar-ankhub',
+        loadComponent: () => import('./nav-bar/nav-bar-ankhub/nav-bar-ankhub.component').then(m => m.NavBarAnkhubComponent), 
+    },
+    
+ {
+        path: 'side-navbar',
+        loadComponent: () => import('./side-nav/side-navbar/side-navbar.component').then(m => m.SideNavbarComponent), 
+    },
+     {
+        path: 'notification',
+        loadComponent: () => import('./nav-bar/notification/notification.component').then(m => m.NotificationComponent), 
+    },
 ];
