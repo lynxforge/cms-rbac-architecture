@@ -1,1 +1,123 @@
-<p>add-users works!</p>
+<div class="add-user-container">
+  <!-- Header -->
+  <div class="header">
+    <div class="title">
+      <!-- <span class="back-arrow">←</span> -->
+      <h2>Add User</h2>
+    </div>
+
+    <div class="actions">
+      <button class="btn cancel">Cancel</button>
+      <button class="btn primary">Create New</button>
+    </div>
+  </div>
+<div class="user-card">
+
+  <!-- Profile Photo -->
+  <div class="form-row profile-row">
+    <div class="label-col">
+      <label class="required">Profile photo</label>
+      <span class="helper">Upload a profile photo</span>
+    </div>
+
+    <div class="field-col profile-field">
+      <div class="avatar"></div>
+      <div class="upload-area">
+        <button type="button">Upload profile</button>
+        <p>JPG, or PNG Max size of 800K</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full Name -->
+  <div class="form-row">
+    <div class="label-col">
+      <label class="required">Full name</label>
+      <span class="helper">Provide full name of the user</span>
+    </div>
+
+    <div class="field-col">
+      <input type="text" placeholder="Enter name" />
+    </div>
+  </div>
+
+  <!-- Email -->
+  <div class="form-row">
+    <div class="label-col">
+      <label class="required">Email id</label>
+      <span class="helper">Provide a valid email address</span>
+    </div>
+
+    <div class="field-col">
+      <input type="email" placeholder="Enter email id" />
+    </div>
+  </div>
+
+  <!-- Mobile -->
+  <div class="form-row">
+    <div class="label-col">
+      <label class="required">Mobile number</label>
+      <span class="helper">Enter 10-digit mobile number</span>
+    </div>
+
+    <div class="field-col">
+      <div class="phone">
+        <select>
+          <option>INA</option>
+        </select>
+        <input type="text" value="+91 8215000500" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Additional -->
+  <div class="form-row">
+    <div class="label-col">
+      <label>Additional number</label>
+      <span class="helper">Enter 10-digit mobile number</span>
+    </div>
+
+    <div class="field-col">
+      <div class="phone">
+        <select>
+          <option>INA</option>
+        </select>
+        <input type="text" placeholder="Enter 10-digit mobile number" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Role -->
+  <div class="form-row">
+    <div class="label-col">
+      <label class="required">Role</label>
+      <span class="helper">Select role for the user</span>
+    </div>
+
+    <div class="field-col">
+      <select>
+        <option selected disabled>Select role</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Password -->
+  <div class="form-row">
+    <div class="label-col">
+      <label class="required">Set password</label>
+      <span class="helper">Create a strong unique password</span>
+    </div>
+
+    <div class="field-col">
+      <div class="password">
+        <input type="password" placeholder="Enter password" />
+        <span class="eye"></span>
+      </div>
+      <div class="password">
+        <input type="password" placeholder="Re-enter password" />
+        <span class="eye"></span>
+      </div>
+    </div>
+  </div>
+
+</div>
