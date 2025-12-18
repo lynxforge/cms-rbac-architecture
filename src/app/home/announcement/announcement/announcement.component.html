@@ -1,1 +1,71 @@
-<p>announcement works!</p>
+ <div class="top-header">
+    <h2>Announcement </h2>
+
+    <a href="add-announcement"  class="add-btn">+ Add Announcement</a>
+  </div>
+
+  <div class="tabs-row">
+    <div class="tabs">
+      <span class="active">All Announcement (34)</span>
+       <span class="divider">|</span>
+      <span class="adm">Administrator (21)</span>
+       <span class="divider">|</span>
+      <span class="adm">Author (34)</span>
+       <span class="divider">|</span>
+      <span class="adm">Contributor (3) </span>
+      <span class="divider">|</span>
+       <span class="adm">Subscriber (21) </span>
+       
+    </div>
+  </div>
+
+  <div class="table-wrapper">
+  <table>
+    <thead>
+      <tr>
+        <th><input type="checkbox"></th>
+        <th>Title</th>
+        <th>Author</th>
+        <th>Categories</th>
+        <th>Tags</th>
+        <th>URL</th>
+        <th>Date</th>
+        <th></th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let post of posts">
+        <td>
+          <input type="checkbox">
+        </td>
+
+        <td class="title-cell">
+          <div class="thumb">
+            <i class="icon">📷</i>
+          </div>
+          <span>{{ post.title }}</span>
+        </td>
+
+        <td>{{ post.author }}</td>
+        <td>{{ post.category }}</td>
+        <td>{{ post.tag }}</td>
+
+        <td class="url">
+          {{ post.url }}
+        </td>
+
+        <td>
+          <div class="status">{{ post.status }}</div>
+          <div class="date">{{ post.date }}</div>
+        </td>
+
+        <td class="actions">
+         <i class="bi bi-eye"></i>
+          <i class="bi bi-pencil-square"></i>
+          <i class="bi bi-trash"></i>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
