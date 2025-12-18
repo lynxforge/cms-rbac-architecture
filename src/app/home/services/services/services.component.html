@@ -1,4 +1,4 @@
-<div class="faqs-page">
+<!-- <div class="faqs-page">
   <div class="top-header">
     <h2>services</h2>
 
@@ -9,4 +9,109 @@
 
       <button class="add-btn">+ Add New FAQ</button>
     </div>
+  </div> -->
+
+  <div class="services-page">
+
+  <!-- HEADER -->
+  <div class="page-header">
+    <h2 class="page-title">Services</h2>
+
+    <div class="action-buttons">
+      <button class="export-btn">
+        <i class="bi bi-upload"></i>
+        Export
+        <i class="bi bi-chevron-down"></i>
+      </button>
+
+      <button class="add-btn">
+        + Add New Service
+      </button>
+    </div>
   </div>
+
+  <!-- FILTER TABS -->
+  <div class="filter-bar">
+    <div class="tabs">
+      <span class="tab active">All Services <small>(34)</small></span>
+      <span class="tab">Active <small>(21)</small></span>
+      <span class="tab">Inactive <small>(13)</small></span>
+    </div>
+
+    <div class="table-actions">
+      <button class="icon-btn">
+        <i class="bi bi-search"></i>
+      </button>
+      <button class="icon-btn">
+        <i class="bi bi-funnel"></i>
+      </button>
+      <button class="icon-btn">
+        <i class="bi bi-arrow-down-up"></i>
+      </button>
+    </div>
+  </div>
+
+ 
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th><input type="checkbox" /></th>
+          <th>Title</th>
+          <th>Short Description</th>
+          <th>Slug</th>
+          <th>Status</th>
+          <th class="text-right">Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let service of services">
+          <td><input type="checkbox" /></td>
+
+          <td class="title-cell">
+            <div class="img-placeholder">
+              <i class="bi bi-image"></i>
+            </div>
+            {{ service.title }}
+          </td>
+
+          <td class="truncate">
+            {{ service.description }}
+          </td>
+
+          <td class="truncate">
+            {{ service.slug }}
+          </td>
+
+          <td>
+            <select
+              class="status-select"
+              [class.active]="service.status === 'Active'"
+            >
+              <option>Active</option>
+              <option>Inactive</option>
+            </select>
+          </td>
+
+          <td class="actions">
+            <i class="bi bi-eye"></i>
+            <i class="bi bi-pencil"></i>
+            <i class="bi bi-trash text-danger"></i>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="table-footer">
+      <span>Showing 10 of 125 Results</span>
+
+      <div class="pagination">
+        <button class="page active">1</button>
+        <button class="page">2</button>
+        <button class="page">3</button>
+      </div>
+    </div>
+  </div>
+
+</div>

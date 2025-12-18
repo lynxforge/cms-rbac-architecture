@@ -11,6 +11,8 @@
   transition: width 0.3s ease;
   overflow-x: hidden;
   padding: 14px 0;
+  box-shadow: none;
+  flex-shrink: 0;          
 
   &.expanded {
     width: 15rem;
@@ -26,15 +28,11 @@
   justify-content: center;
   padding-bottom: 16px;
 
-  .logo-full {
+  .logo-full,
+  .logo-small {
     height: 63px;
     width: 99px;
   }
-   .logo-small {
-    height: 63px;
-    width: 99px;
-  }
-
 }
 
 mat-nav-list {
@@ -52,6 +50,7 @@ mat-nav-list {
   font-weight: 500;
   cursor: pointer;
   color: #333;
+  box-shadow: none;
 
   &:hover {
     background: #f3f3f3;
@@ -74,11 +73,12 @@ mat-nav-list {
 }
 
 .submenu {
-  margin-left: 44px;
-  padding-left: 12px;
+  margin-left: 36px;    
+  padding-left: 16px;
   border-left: 2px solid #3f51ff;
   display: flex;
   flex-direction: column;
+  gap: 6px;
 }
 
 .submenu-item {
@@ -102,4 +102,7 @@ mat-nav-list {
   padding: 16px;
   background: #f3f3f3;
   overflow-y: auto;
+
+  margin-left: 0;          
+  border-left: none;
 }
