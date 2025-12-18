@@ -1,7 +1,7 @@
 .faqs-page {
   padding: 20px 30px;
   font-family: "Inter", sans-serif;
-  background-color: #ddd;
+  // background-color: #ddd;
 }
 
 h2 {
@@ -235,4 +235,86 @@ table {
   color: inherit; 
   cursor: pointer; 
   outline: none; 
+}
+
+@media (max-width: 1024px) and (min-width: 768px) {
+
+  .faqs-page {
+    padding: 16px 20px;
+  }
+
+  h2 {
+    font-size: 24px;
+  }
+
+  .top-header {
+    flex-wrap: wrap;
+    gap: 12px;
+
+    .btn-group {
+      gap: 8px;
+
+      .export-btn,
+      .add-btn {
+        padding: 8px 14px;
+        font-size: 13px;
+      }
+    }
+  }
+
+  .faq-card {
+    border-radius: 10px;
+  }
+
+  .header-row {
+    font-size: 13px;
+    padding: 8px;
+  }
+
+  .table-wrapper {
+    padding: 6px 0;
+  }
+
+  table {
+    th,
+    td {
+      padding: 10px 8px;
+      font-size: 13px;
+    }
+  }
+
+  .status-select {
+    padding: 5px 14px;
+    font-size: 13px;
+  }
+
+  .actions-col {
+    display: flex;
+    gap: 6px;
+
+    button[mat-icon-button] {
+      i {
+        font-size: 16px;
+      }
+    }
+  }
+
+  .pagination-container {
+    padding: 14px;
+    height: auto;
+  }
+
+  .pagination-info {
+    font-size: 12px;
+  }
+
+  .pagination-controls {
+    gap: 4px;
+
+    .page-btn {
+      padding: 5px 10px;
+      font-size: 13px;
+      min-width: 32px;
+    }
+  }
 }

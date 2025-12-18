@@ -40,7 +40,7 @@ export class SideNavbarComponent {
   }
 
   navItems = [
-    { label: 'Dashboard', icon: 'space_dashboard', link: '/project' },
+    { label: 'Dashboard', icon: 'space_dashboard', link: '' },
     { label: 'Post', icon: 'article', link: '/team' },
     { label: 'Services', icon: 'layers', link: '/task-board' },
     { label: 'Career', icon: 'work', link: '/calendar-layout' },
@@ -48,9 +48,9 @@ export class SideNavbarComponent {
     { label: 'Client Insight', icon: 'insights', link: '/all-users' },
     { label: 'Forms', icon: 'description', link: '/roles-permission' },
     { label: 'Announcement', icon: 'campaign', link: '/designation' },
-    { label: 'Comments', icon: 'chat_bubble_outline', link: '/attendance' },
+    { label: 'Comments', icon: 'chat_bubble_outline', link: '/comments' },
     { label: 'Media', icon: 'image', link: '/leave' },
-    { label: 'Users', icon: 'group', link: '/payroll' },
+    { label: 'Users', icon: 'group', link: '/all-users' },
     { label: 'Settings', icon: 'settings', link: '/holiday' },
     { label: 'Logout', icon: 'logout', link: '/performance' },
   ];

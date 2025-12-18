@@ -1,19 +1,23 @@
  <div class="faqs-page">
  
-    <h4>Comments</h4>
- <div class="comments-tabs">
-  <div
-    class="tab"
-    *ngFor="let tab of tabs"
-    [class.active]="activeTab === tab.key"
-    (click)="setActive(tab.key)"
-  >
-    {{ tab.label }}
-    <span class="count">({{ tab.count }})</span>
-    
-
+  <div class="top-header">
+    <h2>Comments</h2>
   </div>
-</div>
+
+  <div class="tabs-row">
+    <div class="tabs">
+      <span class="active">All Comments (34)</span>
+       <span class="divider">|</span>
+      <span class="adm">Pending (21)</span>
+       <span class="divider">|</span>
+      <span class="adm">Approved (34)</span>
+       <span class="divider">|</span>
+      <span class="adm">Mine (3) </span>
+       
+    </div>
+
+    
+  </div>
 
   <div class="table-card">
   <table>
@@ -67,5 +71,26 @@
     </tbody>
   </table>
 </div>
+<div class="pagination-container">
+            <div class="pagination-info">
+                Showing {{ showingNumber }} of {{ totalResults }} Results
+            </div>
+            <div class="pagination-controls">
+                <button class="pagination-arrow" [disabled]="currentPage === 1" (click)="changePage(currentPage - 1)"
+                    aria-label="Previous Page">
+                    <span class="material-icons">chevron_left</span>
+                </button>
+
+                <button *ngFor="let page of pageNumbers" (click)="changePage(page)"
+                    [class.paginationbtn]="currentPage === page" class="pagination-btn">
+                    {{ page }}
+                </button>
+
+                <button class="pagination-arrow" [disabled]="currentPage === totalPages"
+                    (click)="changePage(currentPage + 1)" aria-label="Next Page">
+                    <span class="material-icons">chevron_right</span>
+                </button>
+            </div>
+        </div>
 
  </div>
