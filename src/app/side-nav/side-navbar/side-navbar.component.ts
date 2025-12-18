@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import { MatListModule } from '@angular/material/list';
+import { LayoutService } from '../../layout.service';
 
 @Component({
   selector: 'app-side-navbar',
@@ -18,17 +19,22 @@ import { MatListModule } from '@angular/material/list';
 })
 export class SideNavbarComponent {
 
-  sidenavWidth = 5;
+  expanded = false;
 
-  increase() {
-    this.sidenavWidth = 15;
+  constructor(private layoutService: LayoutService) {
+    this.layoutService.sidenavExpanded$
+      .subscribe(val => this.expanded = val);
   }
 
-  decrease() {
-    this.sidenavWidth = 5;
+  onMouseEnter(): void {
+    this.layoutService.setSidenavExpanded(true);
   }
 
-  toggle(item: any) {
+  onMouseLeave(): void {
+    this.layoutService.setSidenavExpanded(false);
+  }
+
+  toggle(item: any): void {
     item.expanded = !item.expanded;
   }
 
@@ -66,7 +72,7 @@ export class SideNavbarComponent {
     },
     {
       label: 'Podcast',
-     icon: 'mic',
+      icon: 'mic',
       children: [
         { label: 'All Podcast', link: '/podcast' },
         { label: 'Add Podcast', link: '/add-podcast' },
@@ -84,7 +90,7 @@ export class SideNavbarComponent {
       icon: 'description',
       children: [
         { label: 'All Forms', link: '/forms' },
-        { label: 'form Entries', link: '/form-entries' },
+        { label: 'Form Entries', link: '/form-entries' }
       ]
     },
     {
@@ -105,7 +111,7 @@ export class SideNavbarComponent {
     {
       label: 'Users',
       icon: 'group',
-      link: '/users'
+      link: '/all-users'
     }
   ];
 }
