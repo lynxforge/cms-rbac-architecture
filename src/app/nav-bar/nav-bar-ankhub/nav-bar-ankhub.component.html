@@ -1,7 +1,15 @@
 <nav class="navbar" [ngClass]="{ 'expanded': sidenavExpanded }">
     <div class="navbar-left">
-        <h2 class="header-title">{{ pageTitle }}</h2>
-    </div>
+  <div class="search-box">
+    <mat-icon class="search-icon">search</mat-icon>
+    <input
+      type="text"
+      placeholder="Search here..."
+      class="search-input"
+    />
+  </div>
+</div>
+
 
     <div class="navbar-right">
         <button class="icon-btn" (click)="openNotifications()">

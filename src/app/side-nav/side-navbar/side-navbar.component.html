@@ -1,14 +1,24 @@
- <div class="layout-container">
+<div class="layout-container">
   <aside
     class="sidenav-wrapper"
-    [ngClass]="sidenavWidth > 6 ? 'expanded' : 'collapsed'"
-    (mouseenter)="increase()"
-    (mouseleave)="decrease()"
+    [ngClass]="expanded ? 'expanded' : 'collapsed'"
+    (mouseenter)="onMouseEnter()"
+    (mouseleave)="onMouseLeave()"
   >
     <div class="logo-section">
-            <img *ngIf="sidenavWidth <= 6" src="assets/Frame 1000003640.png" alt="" class="logo-small" />
-            <img *ngIf="sidenavWidth > 6" src="assets/Logo png 1.png" alt="" class="logo-full" />
-        </div>
+      <img
+        *ngIf="!expanded"
+        src="assets/Frame 1000003640.png"
+        alt=""
+        class="logo-small"
+      />
+      <img
+        *ngIf="expanded"
+        src="assets/Logo png 1.png"
+        alt=""
+        class="logo-full"
+      />
+    </div>
 
     <mat-nav-list>
       <ng-container *ngFor="let item of navItems">
@@ -22,13 +32,13 @@
         >
           <mat-icon class="icon">{{ item.icon }}</mat-icon>
 
-          <span class="label" *ngIf="sidenavWidth > 6">
+          <span class="label" *ngIf="expanded">
             {{ item.label }}
           </span>
 
           <mat-icon
             class="arrow"
-            *ngIf="item.children && sidenavWidth > 6"
+            *ngIf="item.children && expanded"
           >
             {{ item.expanded ? 'expand_less' : 'expand_more' }}
           </mat-icon>
@@ -36,7 +46,7 @@
 
         <div
           class="submenu"
-          *ngIf="item.children && item.expanded && sidenavWidth > 6"
+          *ngIf="item.children && item.expanded && expanded"
         >
           <a
             *ngFor="let child of item.children"
@@ -50,6 +60,7 @@
 
       </ng-container>
     </mat-nav-list>
+
   </aside>
 
   <main class="main-wrapper">
