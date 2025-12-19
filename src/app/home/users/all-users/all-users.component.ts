@@ -10,17 +10,127 @@ templateUrl: './all-users.component.html',
 styleUrls: ['./all-users.component.scss']
 })
 export class AllUsersComponent {
-tabs = [
-{ label: 'All Users', count: 34 },
-{ label: 'Administrator', count: 21 },
-{ label: 'Author', count: 34 },
-{ label: 'Contributor', count: 3 },
-{ label: 'Subscriber', count: 21 }
-];
+users = [
+  
+    {
+      name: 'Benn Beckman',
+      username: 'EMP1001',
+      email: 'benn@gmail.com',
+      mobile: '+91 4567854328',
+      role: 'Employee',
+      status: 'Active',
+     
+    },
+    {
+      name: 'Benn Beckman',
+      username: 'EMP1001',
+      email: 'benn@gmail.com',
+      mobile: '+91 4567854328',
+      role: 'Intern',
+      status: 'Inactive',
+     
+    },
+    {
+      name: 'Benn Beckman',
+      username: 'EMP1001',
+      email: 'benn@gmail.com',
+      mobile: '+91 4567854328',
+      role: 'Admin',
+      status: 'Active',
+     
+    },
+      {
+      name: 'Benn Beckman',
+      username: 'EMP1001',
+      email: 'benn@gmail.com',
+      mobile: '+91 4567854328',
+      role: 'Intern',
+      status: 'Inactive',
+     
+    },
+      {
+      name: 'Benn Beckman',
+      username: 'EMP1001',
+      email: 'benn@gmail.com',
+      mobile: '+91 4567854328',
+      role: 'Intern',
+      status: 'Inactive',
+     
+    },
+      {
+      name: 'Benn Beckman',
+      username: 'EMP1001',
+      email: 'benn@gmail.com',
+      mobile: '+91 4567854328',
+      role: 'Intern',
+      status: 'Inactive',
+     
+    },
+      {
+      name: 'Benn Beckman',
+      username: 'EMP1001',
+      email: 'benn@gmail.com',
+      mobile: '+91 4567854328',
+      role: 'Intern',
+      status: 'Inactive',
+     
+    },
+      {
+      name: 'Benn Beckman',
+      username: 'EMP1001',
+      email: 'benn@gmail.com',
+      mobile: '+91 4567854328',
+      role: 'Intern',
+      status: 'Inactive',
+     
+    },
+      {
+      name: 'Benn Beckman',
+      username: 'EMP1001',
+      email: 'benn@gmail.com',
+      mobile: '+91 4567854328',
+      role: 'Intern',
+      status: 'Inactive',
+     
+    },
+      {
+      name: 'Benn Beckman',
+      username: 'EMP1001',
+      email: 'benn@gmail.com',
+      mobile: '+91 4567854328',
+      role: 'Intern',
+      status: 'Inactive',
+     
+    },
+  ];
+   currentPage: number = 2;
+    pageSize: number = 10;
+    totalPages: number = 3;
+    pageNumbers: number[] = [1, 2, 3];
+  
+    totalResults: number = 125;
+    showingNumber: number = 10;
+  
 
+    constructor(
+) {
+  this.updatePagedData();
+}
 
-activeTab = 'All Users';
-
-
+  
+    updatePagedData(): void {
+      
+    }
+  
+    changePage(page: number): void {
+      if (page >= 1 && page <= this.totalPages) {
+        this.currentPage = page;
+        this.updatePagedData();
+      }
+    }
 
 }
+
+
+
+

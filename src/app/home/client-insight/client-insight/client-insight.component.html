@@ -1,1 +1,86 @@
-<p>client-insight works!</p>
+<div class="top-header">
+    <h2>Client Insight </h2>
+    <div class="action-buttons">
+  <button class="btn export-btn">
+    <i class="bi bi-upload"></i>
+    Export
+    <i class="bi bi-chevron-down"></i>
+  </button>
+  
+  <button class="btn add-btn">
+    <i class="bi bi-plus-lg"></i>
+    
+    <a href="add-insight" class="add-user-link" >Add New  </a>
+    
+  </button>
+</div>
+  </div>
+
+ <div class="tabs-row">
+    <div class="tabs">
+      <span class="active">Client Insight (34)</span>
+       <span class="divider">|</span>
+      <span class="adm">Active  (21)</span>
+       <span class="divider">|</span>
+      <span class="adm">Inactive (34)</span>
+    </div>
+  </div>
+
+  <div class="table-wrapper">
+  <table class="users-table">
+    <thead>
+      <tr>
+        <th><input type="checkbox" /></th>
+        <th>Name</th>
+        <th>Designation</th>
+        <th>Company name</th>
+        <th>Description</th>
+        <th>Status</th>
+        <th class="actions-col"></th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let user of users">
+        <td>
+          <input type="checkbox" />
+        </td>
+
+        <td>
+          <div class="name-cell">
+            <!-- <img [src]="user.avatar" alt="avatar" /> -->
+            <span>{{ user.name }}</span>
+          </div>
+        </td>
+
+        <td>{{ user.designation }}</td>
+
+        <td>{{ user.company || '-' }}</td>
+
+        <td class="truncate">
+          {{ user.description }}
+        </td>
+
+        <td>
+     <select
+  class="status-pill"
+  [ngClass]="user.status === 'Active' ? 'active' : 'inactive'"
+  [(ngModel)]="user.status"
+  (change)="onStatusChange(user)">
+  
+  <option value="Active">Active</option>
+  <option value="Inactive">Inactive</option>
+
+</select>
+
+        </td>
+
+        <td class="actions">
+          <i class="bi bi-eye"></i>
+          <i class="bi bi-pencil-square"></i>
+          <i class="bi bi-trash"></i>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

@@ -2,106 +2,41 @@
   display: flex;
   height: 100vh;
   width: 100%;
-  overflow-y: hidden;
-  background-color: #f6f6f6;
+  background: #f6f6f6;
 }
+
 .sidenav-wrapper {
-  transition: width 0.3s ease;
-  overflow-x: hidden;
   background: #fff;
   border-right: 1px solid #eee;
-  padding-top: 14px;
-  padding-bottom: 14px;
-  scrollbar-width: none;
-  display: flex;
-  flex-direction: column;
+  transition: width 0.3s ease;
+  overflow-x: hidden;
+  padding: 14px 0;
+  box-shadow: none;
+  flex-shrink: 0;          
 
-  &::-webkit-scrollbar {
-    display: none;
-  }
   &.expanded {
     width: 15rem;
   }
+
   &.collapsed {
     width: 4.5rem;
   }
 }
+
 .logo-section {
   display: flex;
-  align-items: center;
   justify-content: center;
-  flex-direction: column;
-  padding: 12px 0;
+  padding-bottom: 16px;
 
-  .logo-full {
-    height: 83px;
-    width: 99px;
-  }
-
-  img {
-    width: 99px;
+  .logo-full,
+  .logo-small {
     height: 63px;
-    margin-bottom: 8px;
-  }
-  .brand {
-    text-align: center;
-    font-size: 12px;
-    color: #333;
-
-    strong {
-      color: red;
-    }
+    width: 99px;
   }
 }
 
 mat-nav-list {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  width: 100%;
-  padding: 0 4px;
-}
-:host ::ng-deep a.mat-mdc-list-item {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 12px;
-  height: 44px;
-  padding: 0 12px;
-  border-radius: 8px;
-  cursor: pointer;
-
-  &:hover {
-    background-color: #f1f8f4;
-  }
-
-  &.active {
-    background-color: #d2f55b !important;
-    color: #fff;
-    .label {
-      color: black !important;
-    }
-    padding-left: 8px;
-  }
-}
-
-:host ::ng-deep a.mat-mdc-list-item mat-icon {
-  font-size: 22px;
-  color: #111;
-  min-width: 24px;
-  text-align: center;
-}
-:host ::ng-deep a.mat-mdc-list-item .label {
-  font-weight: 500;
-  color: #222;
-  white-space: nowrap;
-}
-.main-wrapper {
-  flex-grow: 1;
-  padding: 16px;
-  overflow-y: auto;
-  background: #f3f3f3;
-  margin-top: 70px;
+  padding: 0 6px;
 }
 
 .sidenav-item {
@@ -110,32 +45,64 @@ mat-nav-list {
   gap: 12px;
   height: 48px;
   padding: 0 16px;
-  border-radius: 8px;
-  font-size: 14px;  
+  border-radius: 12px;
+  font-size: 14px;
   font-weight: 500;
+  cursor: pointer;
   color: #333;
-  text-decoration: none;
+  box-shadow: none;
 
   &:hover {
-    background-color: #f5f5f5;
+    background: #f3f3f3;
   }
 
   &.active {
-    background-color: #d0ff5f;
+    background: #d2f55b;
     color: #000;
   }
 
   .icon {
     font-size: 22px;
-    min-width: 22px; 
+    min-width: 22px;
   }
 
-  .label {
-    white-space: nowrap;
+  .arrow {
+    margin-left: auto;
+    font-size: 20px;
   }
 }
 
-.logo {
-  width: 100px;
-  height: 100px;
+.submenu {
+  margin-left: 36px;    
+  padding-left: 16px;
+  border-left: 2px solid #3f51ff;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.submenu-item {
+  padding: 6px 0;
+  font-size: 14px;
+  color: #333;
+  text-decoration: none;
+
+  &:hover {
+    color: #3f51ff;
+  }
+}
+
+.submenu-active {
+  color: #3f51ff;
+  font-weight: 600;
+}
+
+.main-wrapper {
+  flex: 1;
+  padding: 16px;
+  background: #f3f3f3;
+  overflow-y: auto;
+
+  margin-left: 0;          
+  border-left: none;
 }

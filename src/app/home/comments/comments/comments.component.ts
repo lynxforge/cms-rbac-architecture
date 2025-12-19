@@ -305,5 +305,29 @@ openDetailsModal(row: any) {
 openEditModal(row: any) {
   console.log("Edit modal opened:", row);
 }
+  currentPage: number = 2;
+    pageSize: number = 10;
+    totalPages: number = 3;
+    pageNumbers: number[] = [1, 2, 3];
+  
+    totalResults: number = 125;
+    showingNumber: number = 10;
+  
+    constructor(
+
+) {
+  this.updatePagedData();
+}
+
+  
+    updatePagedData(): void {
+    }
+  
+    changePage(page: number): void {
+      if (page >= 1 && page <= this.totalPages) {
+        this.currentPage = page;
+        this.updatePagedData();
+      }
+    }
 }
 
