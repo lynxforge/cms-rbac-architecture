@@ -5,6 +5,7 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatButtonModule } from '@angular/material/button';
 import { SelectionModel } from '@angular/cdk/collections';
 import { RouterModule } from '@angular/router';
+import { MatIconModule } from '@angular/material/icon';
 
 interface PostData {
   title: string;
@@ -25,6 +26,7 @@ interface PostData {
     MatCheckboxModule,
     MatButtonModule,
     RouterModule,
+    MatIconModule,
   ],
   templateUrl: './all-post-list.component.html',
   styleUrls: ['./all-post-list.component.scss'],
