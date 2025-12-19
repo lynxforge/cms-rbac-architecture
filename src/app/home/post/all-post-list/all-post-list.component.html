@@ -1,1 +1,119 @@
-<p>all-post-list works!</p>
+<div class="post-container">
+
+    <div class="header">
+        <h2>All Post</h2>
+
+        <div class="header-actions">
+
+            <button class="icon-btn" routerLink="/all-post-list" routerLinkActive="active"
+                [routerLinkActiveOptions]="{ exact: true }">
+                <i class="bi bi-list"></i>
+            </button>
+
+            <button class="icon-btn" routerLink="/all-post-grid" routerLinkActive="active">
+                <i class="bi bi-grid"></i>
+            </button>
+
+            <button class="export-btn">Export <i class="bi bi-chevron-down"></i></button>
+            <button class="add-btn" routerLink="/add-post">+ Add New Post</button>
+        </div>
+    </div>
+
+    <div class="tabs-container">
+        <div class="tabs">
+            <span *ngFor="let tab of tabs" (click)="setTab(tab.label)" [class.active]="activeTab === tab.label">
+                {{ tab.label }} ({{ tab.count }})
+            </span>
+        </div>
+
+        <div class="tab-actions">
+            <button class="icon-action">
+                <i class="bi bi-search"></i>
+                <span class="icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24">
+
+                        <line x1="4" y1="6" x2="20" y2="6" stroke="#0e162b" stroke-width="2" stroke-linecap="round" />
+
+                        <line x1="7" y1="12" x2="18" y2="12" stroke="#0e162b" stroke-width="2" stroke-linecap="round" />
+
+                        <line x1="10" y1="18" x2="16" y2="18" stroke="#0e162b" stroke-width="2"
+                            stroke-linecap="round" />
+                    </svg>
+                </span>
+            </button>
+
+            <button class="icon-action">
+                <i class="bi bi-arrow-down-up"></i>
+            </button>
+        </div>
+    </div>
+
+
+    <div class="table-wrapper">
+        <table mat-table [dataSource]="dataSource">
+
+            <ng-container matColumnDef="select">
+                <th mat-header-cell *matHeaderCellDef>
+                    <mat-checkbox (change)="toggleAllRows()" [checked]="isAllSelected()"
+                        class="small-checkbox"></mat-checkbox>
+                </th>
+                <td mat-cell *matCellDef="let row">
+                    <mat-checkbox (click)="$event.stopPropagation()" (change)="toggleRow(row)"
+                        [checked]="selection.isSelected(row)" class="small-checkbox">
+                    </mat-checkbox>
+                </td>
+            </ng-container>
+
+            <ng-container matColumnDef="title">
+                <th mat-header-cell *matHeaderCellDef>Title</th>
+                <td mat-cell *matCellDef="let row">
+                    <div class="title-cell">
+                        <div class="thumb"><i class="bi bi-image"></i></div>
+                        {{ row.title }}
+                    </div>
+                </td>
+            </ng-container>
+
+            <ng-container matColumnDef="author">
+                <th mat-header-cell *matHeaderCellDef>Author</th>
+                <td mat-cell *matCellDef="let row">{{ row.author }}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="category">
+                <th mat-header-cell *matHeaderCellDef>Categories</th>
+                <td mat-cell *matCellDef="let row">{{ row.category }}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="tags">
+                <th mat-header-cell *matHeaderCellDef>Tags</th>
+                <td mat-cell *matCellDef="let row">{{ row.tags }}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="comments">
+                <th mat-header-cell *matHeaderCellDef>Comments</th>
+                <td mat-cell *matCellDef="let row" class="comment">{{ row.comments }}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="date">
+                <th mat-header-cell *matHeaderCellDef>Date</th>
+                <td mat-cell *matCellDef="let row">
+                    <strong>{{ row.status }}</strong><br />
+                    <span class="date">{{ row.date }}</span>
+                </td>
+            </ng-container>
+
+            <ng-container matColumnDef="actions">
+                <th mat-header-cell *matHeaderCellDef></th>
+                <td mat-cell *matCellDef="let row" class="actions">
+                    <i class="bi bi-eye" [routerLink]="['/post/edit-post', row.title]"></i>
+                    <i class="bi bi-pencil" [routerLink]="['/post/edit-post', row.title]"></i>
+                    <i class="bi bi-trash text-danger"></i>
+                </td>
+            </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+        </table>
+    </div>
+
+</div>

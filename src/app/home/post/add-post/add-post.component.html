@@ -1,1 +1,158 @@
-<p>add-post works!</p>
+<div class="add-post-container">
+
+    <div class="page-header">
+        <div class="left">
+            <i class="bi bi-arrow-left"></i>
+            <h2>Add Post</h2>
+        </div>
+
+        <div class="actions">
+            <button class="cancel-btn">Cancel</button>
+            <button class="publish-btn">Publish</button>
+        </div>
+    </div>
+
+    <div class="form-grid">
+
+        <div class="left-form">
+
+            <div class="form-group">
+                <label>Title <span>*</span></label>
+                <input type="text" placeholder="Enter title" />
+            </div>
+
+            <div class="form-group">
+                <label>Feature Image <span>*</span></label>
+
+                <div class="upload-box">
+                    <p>Drop files to upload</p>
+                    <p class="text-center" style="color: gray;">or</p>
+                    <button>Select Files</button>
+                    <small>Maximum upload file size: 256 MB.</small>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Slug <span>*</span></label>
+                <input type="text" placeholder="Slug xyz" />
+            </div>
+
+            <div class="form-group">
+                <label>Content</label>
+
+                <div class="editor-wrapper">
+
+                    <div class="toolbar">
+                        <select (change)="setParagraph($event)">
+                            <option value="p">Paragraph</option>
+                            <option value="h1">Heading 1</option>
+                            <option value="h2">Heading 2</option>
+                        </select>
+
+                        <button type="button" (click)="format('bold')"><b>B</b></button>
+                        <button type="button" (click)="format('italic')"><i>I</i></button>
+                        <button type="button" (click)="format('underline')"><u>U</u></button>
+
+                        <button type="button" (click)="format('insertUnorderedList')">•</button>
+                        <button type="button" (click)="format('insertOrderedList')">1.</button>
+
+                        <button type="button" (click)="addLink()">🔗</button>
+                        <button type="button" (click)="addImage()">🖼</button>
+                        <button type="button" (click)="insertTable()">▦</button>
+
+                        <button type="button" (click)="clearFormatting()">⋯</button>
+                    </div>
+
+                    <!-- EDITOR -->
+                    <div #editor class="editor" contenteditable="true" placeholder="Write description..."
+                        (input)="updateWordCount()"></div>
+
+                    <div class="word-count">
+                        Word count : {{ wordCount }}
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+
+        <div class="right-form">
+
+            <div class="card">
+
+                <div class="form-group">
+                    <label>Status <span>*</span></label>
+                    <select>
+                        <option>Select status</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Publish date <span>*</span></label>
+                    <input type="datetime-local" />
+                </div>
+
+                <div class="form-group">
+                    <label>Author <span>*</span></label>
+                    <select>
+                        <option>Select author</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="card">
+
+                <label>Category <span>*</span></label>
+
+                <div class="checkbox">
+                    <input type="checkbox" /> Category xyz
+                </div>
+
+                <div class="checkbox sub">
+                    <input type="checkbox" /> Sub category xyz
+                </div>
+
+                <div class="checkbox sub">
+                    <input type="checkbox" /> Sub category xyz
+                </div>
+
+                <div class="checkbox">
+                    <input type="checkbox" /> Category xyz
+                </div>
+
+                <div class="checkbox sub">
+                    <input type="checkbox" /> Sub category xyz
+                </div>
+
+                <a class="add-category">+ Create new category</a>
+
+            </div>
+
+            <div class="card">
+
+                <label>Tags</label>
+
+                <div class="tags">
+                    <span class="tag">Tags xyz <i class="bi bi-x"></i></span>
+                    <span class="tag">Tags xyz <i class="bi bi-x"></i></span>
+                    <span class="tag">Tags xyz <i class="bi bi-x"></i></span>
+                    <input type="text" placeholder="Add tags" />
+                </div>
+
+                <p class="hint">
+                    Separate with commas or the Enter key.
+                </p>
+
+                <p class="used">
+                    <strong>Most Used:</strong> UX design, UI design, UI, UX, Figma,
+                    Design inspiration, UIUXkey.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
