@@ -1,1 +1,108 @@
-<p>pod-category works!</p>
+<div class="category-container">
+
+  <!-- Header -->
+  <div class="page-header">
+    <h2>Category</h2>
+
+    <div class="header-actions">
+      <button class="btn-outline">
+        <i class="bi bi-upload"></i> Export
+      </button>
+      <button class="btn-primary">
+        + Add New Category
+      </button>
+    </div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <span class="tab active">All Category <small>(34)</small></span>
+    <span class="tab">Active <small>(21)</small></span>
+    <span class="tab">Inactive <small>(34)</small></span>
+
+    <div class="tab-actions">
+      <button class="icon-btn"><i class="bi bi-search"></i></button>
+      <button class="icon-btn"><i class="bi bi-filter"></i></button>
+      <button class="icon-btn"><i class="bi bi-arrow-down-up"></i></button>
+    </div>
+  </div>
+
+  <!-- Table -->
+  <div class="table-card">
+    <table>
+      <thead>
+        <tr>
+          <th><input type="checkbox"></th>
+          <th>Category</th>
+          <th>Description</th>
+          <th>Count</th>
+          <th>Status</th>
+          <th></th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let item of categories">
+          <!-- Checkbox -->
+          <td><input type="checkbox"></td>
+
+          <!-- Category with Tree -->
+          <td>
+            <div class="category-cell" [class.level-1]="item.level === 1"
+                 [class.level-2]="item.level === 2">
+
+              <span *ngIf="item.expandable" class="tree-icon">
+                <i
+                  class="bi"
+                  [ngClass]="item.expanded ? 'bi-dash-circle' : 'bi-plus-circle'"
+                ></i>
+              </span>
+
+              <span class="category-name">{{ item.name }}</span>
+            </div>
+          </td>
+
+          <!-- Description -->
+          <td class="desc">{{ item.description }}</td>
+
+          <!-- Count -->
+          <td>{{ item.count }}</td>
+
+          <!-- Status -->
+          <td>
+            <div
+              class="status-pill"
+              [class.active]="item.status === 'Active'"
+            >
+              {{ item.status }}
+              <i class="bi bi-chevron-down"></i>
+            </div>
+          </td>
+
+          <!-- Actions -->
+          <td class="actions">
+            <button *ngIf="item.showAdd" class="add-sub">
+              + Add Subcategory
+            </button>
+            <i class="bi bi-pencil edit"></i>
+            <i class="bi bi-trash delete"></i>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Footer -->
+  <div class="table-footer">
+    <span>Showing 10 of 125 Results</span>
+
+    <div class="pagination">
+      <button>&lt;</button>
+      <button class="active">1</button>
+      <button>2</button>
+      <button>3</button>
+      <button>&gt;</button>
+    </div>
+  </div>
+
+</div>
