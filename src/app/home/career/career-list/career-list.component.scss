@@ -22,45 +22,7 @@
   height: 40px;
 }
 
-.toggle-btn {
-  width: 40px;
-  height: 36px;
-  border-radius: 8px;
-  border: none;
-  background: transparent;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
 
-.toggle-btn.active {
-  background: #d7f54c; // exact green
-}
-
-/* List icon */
-.list-icon {
-  width: 16px;
-  height: 12px;
-  position: relative;
- 
-
-  &::before,
-  &::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    right: 0;
-    height: 2px;
-    background: #000;
-    border-radius: 2px;
-  }
-
-  &::before {
-    top: 0;
-    box-shadow: 0 4px 0 #000, 0 8px 0 #000;
-  }
-}
 
 
 /* GRID ICON */
@@ -110,6 +72,31 @@
 }
 
 
+.list-box {
+  width: 40px;
+  height: 35px;
+  background: #d7f54c;
+  border-radius: 8px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ICON */
+.list-icon {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.list-icon span {
+  width: 15px;
+  height: 2px;
+  background: #000;
+  border-radius: 2px;
+  display: block;
+}
 
 
 .btn {
