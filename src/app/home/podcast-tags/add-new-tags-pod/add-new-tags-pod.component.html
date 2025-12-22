@@ -1,1 +1,43 @@
-<p>add-new-tags-pod works!</p>
+<!-- Backdrop -->
+<div class="backdrop" *ngIf="isOpen" (click)="close()"></div>
+
+<!-- Right Side Modal -->
+<div class="side-modal" [class.open]="isOpen">
+  <div class="modal-header">
+    <h3>Add New Tags</h3>
+    <button class="close-btn" (click)="close()">
+      <i class="bi bi-x"></i>
+    </button>
+  </div>
+
+  <div class="modal-body">
+    <div class="form-group">
+      <label>Tag Name <span>*</span></label>
+      <input type="text" class="form-control" placeholder="Enter name" />
+    </div>
+
+    <div class="form-group">
+      <label>Slug <span>*</span></label>
+      <input type="text" class="form-control" placeholder="Slug xyz" />
+      <p class="hint">
+        The "slug" is the URL-friendly version of the name. It is usually all
+        lowercase and contains only letters, numbers and hyphens.
+      </p>
+    </div>
+
+    <div class="form-group">
+      <label>Description</label>
+      <textarea
+        rows="4"
+        class="form-control"
+        placeholder="Write description..."
+      ></textarea>
+    </div>
+  </div>
+
+  <div class="modal-footer">
+    <button class="btn btn-light" (click)="close()">Cancel</button>
+    <button class="btn btn-success">Save</button>
+  </div>
+</div>
+
