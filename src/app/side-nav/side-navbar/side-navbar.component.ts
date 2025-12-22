@@ -68,7 +68,7 @@ export class SideNavbarComponent {
     {
       label: 'Career',
       icon: 'work',
-      link: '/career'
+      link: '/career-list'
     },
     {
       label: 'Podcast',

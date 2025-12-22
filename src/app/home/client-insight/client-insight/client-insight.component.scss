@@ -2,7 +2,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-
+  margin-top: 100px;
   h2 {
     font-size: 22px;
     font-weight: 600;
@@ -13,7 +13,31 @@
   gap: 12px;
   align-items: center;
 }
+.tab-actions {
+  display: flex;
+  gap: 8px;
+}
 
+.icon-action {
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  gap: 10px;
+
+  i {
+    font-size: 16px;
+    color: #111827;
+  }
+
+  &:hover {
+    background: #f3f4f6;
+  }
+}
 .btn {
   display: inline-flex;
   align-items: center;
@@ -48,6 +72,7 @@
   color: #000;
   border: none;
   font-weight: 600;
+
 
   i {
     font-size: 16px;

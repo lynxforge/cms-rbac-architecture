@@ -1,1 +1,157 @@
-<p>add-insight works!</p>
+<div class="add-page">
+
+  <!-- HEADER -->
+  <div class="page-header">
+    <div class="left">
+      <i class="bi bi-arrow-left"></i>
+      <h2>Add New</h2>
+    </div>
+
+    <div class="right">
+      <button class="btn cancel">Cancel</button>
+      <button class="btn publish">Publish</button>
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <!-- LEFT FORM -->
+    <div class="form-card">
+
+      <!-- PROFILE -->
+      <div class="profile-row">
+       
+        <div class="avatar"></div>
+
+        <div class="upload-info">
+          <button class="upload-btn">Upload profile</button>
+          <p>JPG, or PNG Max size of 800K</p>
+        </div>
+      </div>
+
+      <!-- CLIENT NAME -->
+      <div class="form-group">
+        <label>Client name <span>*</span></label>
+        <input type="text" placeholder="Enter name" />
+      </div>
+
+      <!-- DESIGNATION + COMPANY -->
+      <div class="form-row two-col">
+        <div class="form-group">
+          <label>Designation</label>
+          <input type="text" placeholder="Enter designation" />
+        </div>
+
+        <div class="form-group">
+          <label>Company name (Optional)</label>
+          <input type="text" placeholder="Enter company name" />
+        </div>
+      </div>
+
+      <!-- SLUG -->
+      <div class="form-group">
+        <label>Slug</label>
+        <input type="text" placeholder="Slug xyz" />
+      </div>
+
+      <!-- PROJECTS -->
+      <div class="form-group">
+        <label>Projects <span>*</span></label>
+        <select>
+          <option>Select projects</option>
+          <option> Project name </option>
+        </select>
+      </div>
+
+      <!-- DESCRIPTION -->
+      <div class="form-group">
+        <!-- <label>Description</label> -->
+
+        <!-- <div class="editor-toolbar">
+          <span>Paragraph</span>
+          <i class="bi bi-type-bold"></i>
+          <i class="bi bi-type-italic"></i>
+          <i class="bi bi-type-underline"></i>
+          <i class="bi bi-list-ul"></i>
+          <i class="bi bi-list-ol"></i>
+          <i class="bi bi-link-45deg"></i>
+          <i class="bi bi-image"></i>
+          <i class="bi bi-grid"></i>
+          <i class="bi bi-three-dots"></i>
+        </div> --><div class="description-wrapper">
+  <label class="desc-label">Description</label>
+
+  <div class="editor-container">
+    <!-- Toolbar -->
+    <div class="editor-toolbar">
+      <div class="toolbar-left">
+        <div class="dropdown">
+          <span>Paragraph</span>
+          <i class="bi bi-chevron-down"></i>
+        </div>
+
+        <div class="divider"></div>
+
+        <button><b>B</b></button>
+        <button><i>I</i></button>
+        <button><u>U</u></button>
+
+        <div class="divider"></div>
+
+        <button><i class="bi bi-list-ul"></i></button>
+        <button><i class="bi bi-list-ol"></i></button>
+        <button><i class="bi bi-text-left"></i></button>
+
+        <div class="divider"></div>
+
+        <button><i class="bi bi-link-45deg"></i></button>
+        <button><i class="bi bi-image"></i></button>
+        <button><i class="bi bi-grid-3x3-gap"></i></button>
+      </div>
+
+      <button class="more-btn">
+        <i class="bi bi-three-dots"></i>
+      </button>
+    </div>
+
+    <!-- Textarea -->
+    <textarea
+      placeholder="Write description..."
+      class="editor-textarea"
+    ></textarea>
+
+    <div class="word-count">Word count : 0</div>
+  </div>
+</div>
+
+
+        <!-- <textarea placeholder="Write description..."></textarea>
+        <div class="word-count">Word count : 0</div> -->
+      </div>
+
+    </div>
+    <div class="right-card">
+  <div class="form-group">
+    <label>Status <span class="required">*</span></label>
+    <select [(ngModel)]="selectedProject">
+      <option value="" disabled>Select status</option>
+      <option *ngFor="let project of projects" [value]="project.name">
+        {{ project.name }}
+      </option>
+    </select>
+  </div>
+  <div class="form-group">
+    <label>Publish date <span class="required">*</span></label>
+    <input
+      type="datetime-local"
+      [(ngModel)]="publishDate"
+    />
+  </div>
+
+</div>
+
+
+  </div>
+</div>
+
