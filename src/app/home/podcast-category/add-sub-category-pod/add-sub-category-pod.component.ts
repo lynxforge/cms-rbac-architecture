@@ -1,12 +1,48 @@
-import { Component } from '@angular/core';
+
+import { Component, Inject } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
+import {
+  MatDialogRef,
+  MAT_DIALOG_DATA,
+  MatDialogModule
+} from '@angular/material/dialog';
 
 @Component({
   selector: 'app-add-sub-category-pod',
   standalone: true,
-  imports: [],
+  imports: [
+    CommonModule,
+    ReactiveFormsModule,
+    MatDialogModule
+  ],
   templateUrl: './add-sub-category-pod.component.html',
-  styleUrl: './add-sub-category-pod.component.scss'
+  styleUrls: ['./add-sub-category-pod.component.scss']
 })
 export class AddSubCategoryPodComponent {
 
+  subCategoryForm!: FormGroup;
+
+  constructor(
+    private fb: FormBuilder,
+    private dialogRef: MatDialogRef<AddSubCategoryPodComponent>,
+    @Inject(MAT_DIALOG_DATA) public data: any   // ✅ FIXED
+  ) {
+    this.subCategoryForm = this.fb.group({
+      parentCategory: [data?.parentCategory?.name || '', Validators.required],
+      name: ['', Validators.required],
+      status: ['', Validators.required],
+      description: ['']
+    });
+  }
+
+  cancel() {
+    this.dialogRef.close();
+  }
+
+  save() {
+    if (this.subCategoryForm.valid) {
+      this.dialogRef.close(this.subCategoryForm.value);
+    }
+  }
 }

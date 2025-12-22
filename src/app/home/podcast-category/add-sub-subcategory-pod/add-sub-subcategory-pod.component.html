@@ -1,1 +1,36 @@
-<p>add-sub-subcategory-pod works!</p>
+<div class="drawer-container">
+  <div class="drawer-header">
+    <h3>Add Sub-subcategory</h3>
+    <button class="close-btn" (click)="close()">✕</button>
+  </div>
+
+  <div class="divider"></div>
+
+  <form [formGroup]="form" class="drawer-body">
+
+    <label>Parent Category Name <span>*</span></label>
+    <input type="text" formControlName="parentCategory" />
+
+    <label>Subcategory Name <span>*</span></label>
+    <input type="text" formControlName="subCategory" />
+
+    <label>Sub-subcategory Name <span>*</span></label>
+    <input type="text" placeholder="Enter name" formControlName="subSubCategory" />
+
+    <label>Status <span>*</span></label>
+    <select formControlName="status">
+      <option value="" disabled>Select status</option>
+      <option value="active">Active</option>
+      <option value="inactive">Inactive</option>
+    </select>
+
+    <label>Description</label>
+    <textarea placeholder="Write description..." formControlName="description"></textarea>
+
+    <div class="drawer-footer">
+      <button type="button" class="cancel-btn" (click)="close()">Cancel</button>
+      <button type="button" class="save-btn" (click)="save()">Save</button>
+    </div>
+  </form>
+</div>
+
