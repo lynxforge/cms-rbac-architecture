@@ -51,7 +51,7 @@ export class SideNavbarComponent {
       children: [
         { label: 'All Post', link: '/post/all' },
         { label: 'Add Post', link: '/post/add' },
-        { label: 'Category', link: '/post/category' },
+        { label: 'Category', link: '/post-category' },
         { label: 'Tags', link: '/post/tags' }
       ]
     },
@@ -61,8 +61,6 @@ export class SideNavbarComponent {
       children: [
         { label: 'All services', link: '/services' },
         { label: 'FAQs', link: '/faqs' },
-        { label: 'Category', link: '/post-category' },
-        { label: 'Tags', link: '/post/tags' }
       ]
     },
     {
@@ -77,7 +75,7 @@ export class SideNavbarComponent {
         { label: 'All Podcast', link: '/podcast' },
         { label: 'Add Podcast', link: '/add-podcast' },
         { label: 'Category', link: '/pod-category' },
-        { label: 'Tags', link: '/podcast/tags' }
+        { label: 'Tags', link: '/pod-tags' }
       ]
     },
     {

@@ -1,1 +1,112 @@
-<p>media works!</p>
+<div class="top-header">
+    <h2>Media  </h2>
+    <div class="action-buttons">
+        <div class="view-toggle">
+ 
+<div class="list-box">
+  <span class="list-icon">
+    <span></span>
+    <span></span>
+    <span></span>
+  </span>
+</div>
+  <a href="career-grid" class="grid-icon">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+</a>
+ 
+</div>
+
+  <button class="btn export-btn">
+    <i class="bi bi-upload"></i>
+    Export
+    <i class="bi bi-chevron-down"></i>
+  </button>
+  
+  <button class="btn add-btn">
+    <i class="bi bi-plus-lg"></i>
+    
+    <a href="" class="add-user-link" >Add Media </a>
+    
+  </button>
+</div>
+  </div>
+
+ <div class="tabs-row">
+    <div class="tabs">
+      <span class="active">All Users (34)</span>
+       <span class="divider">|</span>
+      <span class="adm">Administrator (21)</span>
+       <span class="divider">|</span>
+      <span class="adm">Author (34)</span>
+      <span class="divider">|</span>
+      <span class="adm">Contributor (3)</span>
+       <span class="divider">|</span>
+      <span class="adm">Subscriber (21)</span>
+      
+    </div>
+    <div class="tab-actions">
+            <button class="icon-action">
+                <i class="bi bi-search"></i>
+                <span class="icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24">
+
+                        <line x1="4" y1="6" x2="20" y2="6" stroke="#0e162b" stroke-width="2" stroke-linecap="round" />
+
+                        <line x1="7" y1="12" x2="18" y2="12" stroke="#0e162b" stroke-width="2" stroke-linecap="round" />
+
+                        <line x1="10" y1="18" x2="16" y2="18" stroke="#0e162b" stroke-width="2"
+                            stroke-linecap="round" />
+                    </svg>
+                </span>
+            </button>
+
+            <button class="icon-action">
+                <i class="bi bi-arrow-down-up"></i>
+            </button>
+        </div>
+  </div>
+
+  
+<div class="file-table">
+  <div class="table-header">
+  <div class="col checkbox">
+    <label class="custom-checkbox">
+      <input type="checkbox">
+      <span class="checkmark"></span>
+    </label>
+  </div>
+
+  <div class="col title">Title</div>
+  <div class="col role">Role</div>
+  <div class="col actions"></div>
+</div>
+
+
+  <div class="table-row" *ngFor="let item of files">
+    <div class="col checkbox">
+      <input type="checkbox" />
+    </div>
+
+    <div class="col title">
+      <img src="assets/Female-logo.png" alt="img" />
+      <div class="text">
+        <p class="name">Image name</p>
+        <span>Imagename.png</span>
+      </div>
+    </div>
+
+    <div class="col role">
+      {{ item.role }}
+    </div>
+
+    <div class="col actions">
+      <i class="bi bi-download"></i>
+      <i class="bi bi-eye"></i>
+      <i class="bi bi-pencil"></i>
+      <i class="bi bi-trash text-danger"></i>
+    </div>
+  </div>
+</div>

@@ -2,9 +2,14 @@
     <h2>Career </h2>
     <div class="action-buttons">
         <div class="view-toggle">
-  <button class="toggle-btn active">
-    <span class="list-icon"></span>
-  </button>
+ 
+<div class="list-box">
+  <span class="list-icon">
+    <span></span>
+    <span></span>
+    <span></span>
+  </span>
+</div>
   <a href="career-grid" class="grid-icon">
     <span></span>
     <span></span>
@@ -91,7 +96,7 @@
           <td class="job.opening">{{ job.openings }}</td>
           
           <td>
-            <a class="applied-link">{{ job.applied }}</a>
+            <a href="job-form" class="job-applied">{{ job.applied }}</a>
           </td>
           <td>
             <span class="status" [ngClass]="job.status.toLowerCase()">
