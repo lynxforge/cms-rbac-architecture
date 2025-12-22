@@ -1,1 +1,139 @@
-<p>add-services works!</p>
+<form [formGroup]="form" class="page">
+  <div class="header">
+    <div class="left">
+      <mat-icon class="back">arrow_back</mat-icon>
+      <h2>Add Services</h2>
+    </div>
+
+    <div class="right">
+      <button mat-button class="cancel">Cancel</button>
+      <button mat-raised-button class="publish-btn">Publish</button>
+    </div>
+  </div>
+
+  <div class="grid">
+
+    <mat-card class="card">
+
+      <mat-form-field appearance="outline" class="full">
+        <mat-label>Title *</mat-label>
+        <input matInput placeholder="Enter title" formControlName="title">
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full">
+        <mat-label>Slug *</mat-label>
+        <input matInput placeholder="Slug xyz" formControlName="slug">
+      </mat-form-field>
+
+      <label class="section-label">Short Description *</label>
+
+      <div class="editor">
+        <div class="editor-toolbar">
+          <span>Paragraph</span>
+          <mat-icon>format_bold</mat-icon>
+          <mat-icon>format_italic</mat-icon>
+          <mat-icon>format_underlined</mat-icon>
+          <mat-icon>format_list_bulleted</mat-icon>
+          <mat-icon>format_list_numbered</mat-icon>
+          <mat-icon>link</mat-icon>
+          <mat-icon>image</mat-icon>
+          <mat-icon>more_horiz</mat-icon>
+        </div>
+
+        <textarea rows="4" placeholder="Write description..." formControlName="shortDesc"></textarea>
+        <div class="count">Word count : 0</div>
+      </div>
+
+      <label class="section-label">Description</label>
+
+      <div class="editor">
+        <div class="editor-toolbar">
+          <span>Paragraph</span>
+          <mat-icon>format_bold</mat-icon>
+          <mat-icon>format_italic</mat-icon>
+          <mat-icon>format_underlined</mat-icon>
+          <mat-icon>format_list_bulleted</mat-icon>
+          <mat-icon>format_list_numbered</mat-icon>
+          <mat-icon>link</mat-icon>
+          <mat-icon>image</mat-icon>
+          <mat-icon>more_horiz</mat-icon>
+        </div>
+
+        <textarea rows="6" placeholder="Write description..." formControlName="description"></textarea>
+        <div class="count">Word count : 0</div>
+      </div>
+
+    </mat-card>
+
+    <mat-card class="side-card">
+
+      <mat-form-field appearance="outline" class="full">
+        <mat-label>Status *</mat-label>
+        <mat-select formControlName="status">
+          <mat-option value="active">Active</mat-option>
+          <mat-option value="inactive">Inactive</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <label class="section-label">Feature Image *</label>
+
+      <div class="upload-box">
+        <p>Drop files to upload</p>
+        <span>or</span>
+        <button mat-stroked-button>Select Files</button>
+        <small>Maximum upload file size: 256 MB.</small>
+      </div>
+
+    </mat-card>
+
+  </div>
+</form>
+
+<mat-card class="projects-card">
+
+  <h3>Projects</h3>
+
+  <table class="projects-table">
+    <thead>
+      <tr>
+        <th><input type="checkbox" /></th>
+        <th>Title</th>
+        <th>Short Description</th>
+        <th>Link</th>
+        <th></th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let p of projects; let i = index">
+        <td><input type="checkbox" /></td>
+
+        <td class="title-cell">
+          <div class="thumb">
+            <mat-icon>image</mat-icon>
+          </div>
+          <span>{{ p.title }}</span>
+        </td>
+
+        <td class="desc">
+          {{ p.desc }}
+        </td>
+
+        <td class="link">
+          {{ p.link }}
+        </td>
+
+        <td class="actions">
+          <mat-icon class="edit">edit</mat-icon>
+          <mat-icon class="delete" (click)="deleteProject(i)">delete</mat-icon>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <button mat-stroked-button class="add-project-btn">
+    + Add Project
+  </button>
+
+</mat-card>
+
