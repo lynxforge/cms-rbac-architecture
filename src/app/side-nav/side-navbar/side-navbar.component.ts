@@ -62,7 +62,7 @@ export class SideNavbarComponent {
         { label: 'All services', link: '/services' },
         { label: 'FAQs', link: '/faqs' },
         { label: 'Category', link: '/post-category' },
-        { label: 'Tags', link: '/post/tags' }
+        { label: 'Tags', link: '/' }
       ]
     },
     {
@@ -77,7 +77,7 @@ export class SideNavbarComponent {
         { label: 'All Podcast', link: '/podcast' },
         { label: 'Add Podcast', link: '/add-podcast' },
         { label: 'Category', link: '/pod-category' },
-        { label: 'Tags', link: '/podcast/tags' }
+        { label: 'Tags', link: '/pod-tags' }
       ]
     },
     {
