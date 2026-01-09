@@ -81,11 +81,9 @@
 <!-- DOTTED LINE -->
 <div class="dotted-divider"></div>
 
-
 <div class="table-wrapper">
   <table mat-table [dataSource]="posts">
 
-    
     <ng-container matColumnDef="select">
       <th mat-header-cell *matHeaderCellDef>
         <mat-checkbox></mat-checkbox>
@@ -95,7 +93,6 @@
       </td>
     </ng-container>
 
-    
     <ng-container matColumnDef="title">
       <th mat-header-cell *matHeaderCellDef>Title</th>
       <td mat-cell *matCellDef="let row">

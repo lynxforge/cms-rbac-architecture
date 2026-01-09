@@ -1,0 +1,87 @@
+.dialog-container {
+  padding: 24px;
+  background: #fff;
+  flex-direction: column;
+  margin-top: 50px;
+}
+
+.dialog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  border-bottom: 1.5px dotted #E9EBEC; 
+
+  h2 {
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .close-btn {
+    background: none;
+    border: none;
+    font-size: 18px;
+  }
+}
+
+label {
+  font-size: 14px;
+  font-weight: 400;
+  margin-top: 16px;
+  display: block;
+  color: #111111;
+
+  span {
+    color: red;
+  }
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 10px 12px;
+  margin-top: 6px;
+  border-radius: 8px;
+  border: 1px solid #e0e0e0;
+  font-size: 14px;
+}
+
+textarea {
+  resize: none;
+}
+
+.sub-link {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 13px;
+  color: #465FFF;
+}
+
+.dialog-footer {
+  margin-top: auto;
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding-top: 24px;
+
+  .cancel-btn {
+    padding: 8px 18px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    background: #fff;
+    color: #757575;
+  }
+
+  .save-btn {
+    padding: 8px 18px;
+    border-radius: 8px;
+    border: none;
+    background: #D2F55B;
+    font-weight: 400;
+
+  }
+}
+
+::ng-deep .right-side-dialog .mat-dialog-container {
+  padding: 0;
+  border-radius: 0;
+}
