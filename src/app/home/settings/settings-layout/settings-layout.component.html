@@ -1,0 +1,64 @@
+<div class="layout">
+<aside class="sidebar">
+  <div class="sidebar-card">
+    <mat-nav-list class="custom-tabs">
+
+      <a mat-list-item 
+         class="nav-link"
+         [class.active-item]="selectedIndex === 0"
+         (click)="onTabChange(0)">Profile</a>
+
+      <a mat-list-item 
+         class="nav-link"
+         [class.active-item]="selectedIndex === 1"
+         (click)="onTabChange(1)">Company settings</a>
+
+      <a mat-list-item 
+         class="nav-link"
+         [class.active-item]="selectedIndex === 2"
+         (click)="onTabChange(2)">Work shift</a>
+
+      <a mat-list-item 
+         class="nav-link"
+         [class.active-item]="selectedIndex === 3"
+         (click)="onTabChange(3)">Leave type</a>
+
+      <a mat-list-item 
+         class="nav-link"
+         [class.active-item]="selectedIndex === 4"
+         (click)="onTabChange(4)">Payroll cycle</a>
+
+      <a mat-list-item 
+         class="nav-link"
+         [class.active-item]="selectedIndex === 5"
+         (click)="onTabChange(5)">KPIs</a>
+
+      <a mat-list-item 
+         class="nav-link"
+         [class.active-item]="selectedIndex === 6"
+         (click)="onTabChange(6)">Notifications</a>
+
+      <a mat-list-item 
+         class="nav-link"
+         [class.active-item]="selectedIndex === 7"
+         (click)="onTabChange(7)">Password</a>
+
+      <a mat-list-item 
+         class="nav-link"
+         [class.active-item]="selectedIndex === 8"
+         (click)="onTabChange(8)">Policies</a>
+
+      <a mat-list-item 
+         class="nav-link"
+         [class.active-item]="selectedIndex === 9"
+         (click)="onTabChange(9)">Logout</a>
+
+    </mat-nav-list>
+  </div>
+</aside>
+
+<div class="sidebar">
+  <router-outlet></router-outlet>
+</div>
+  </div>
+

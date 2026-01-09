@@ -26,7 +26,7 @@ export class AddSubCategoryPodComponent {
   constructor(
     private fb: FormBuilder,
     private dialogRef: MatDialogRef<AddSubCategoryPodComponent>,
-    @Inject(MAT_DIALOG_DATA) public data: any   // ✅ FIXED
+    @Inject(MAT_DIALOG_DATA) public data: any  
   ) {
     this.subCategoryForm = this.fb.group({
       parentCategory: [data?.parentCategory?.name || '', Validators.required],
