@@ -110,6 +110,16 @@ export class SideNavbarComponent {
       label: 'Users',
       icon: 'group',
       link: '/all-users'
-    }
+    },
+      {
+      label: 'Settings',
+      icon: 'group',
+      link: '/settings'
+    },
+    //  {
+    //   label: 'Logout',
+    //   icon: 'group',
+    //   link: '/all-users'
+    // }
   ];
 }

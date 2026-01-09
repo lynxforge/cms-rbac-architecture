@@ -22,5 +22,10 @@ projects = [
 
   selectedProject = '';
   publishDate = '';
+  showMenu = false;
+
+toggleMenu() {
+  this.showMenu = !this.showMenu;
+}
 }
 
