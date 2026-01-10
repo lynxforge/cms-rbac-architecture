@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { FormEntriesComponent } from './form-entries.component';
+import { InnerSidebarComponent } from './inner-sidebar.component';
 
-describe('FormEntriesComponent', () => {
-  let component: FormEntriesComponent;
-  let fixture: ComponentFixture<FormEntriesComponent>;
+describe('InnerSidebarComponent', () => {
+  let component: InnerSidebarComponent;
+  let fixture: ComponentFixture<InnerSidebarComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [FormEntriesComponent]
+      imports: [InnerSidebarComponent]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(FormEntriesComponent);
+    fixture = TestBed.createComponent(InnerSidebarComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

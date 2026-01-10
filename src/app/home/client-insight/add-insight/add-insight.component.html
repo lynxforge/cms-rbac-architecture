@@ -13,10 +13,8 @@
     </div>
   </div>
 
-  <!-- CONTENT -->
   <div class="content">
 
-    <!-- LEFT FORM -->
     <div class="form-card">
 
       <!-- PROFILE -->
@@ -27,6 +25,11 @@
         <div class="upload-info">
           <button class="upload-btn">Upload profile</button>
           <p>JPG, or PNG Max size of 800K</p>
+           <!-- DROPDOWN MENU -->
+    <div class="upload-menu" *ngIf="showMenu">
+      <button class="menu-btn">Upload new profile</button>
+      <button class="menu-btn delete">Delete</button>
+    </div>
         </div>
       </div>
 
