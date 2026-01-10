@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { FormEntriesComponent } from './form-entries.component';
+import { JobFormComponent } from './job-form.component';
 
-describe('FormEntriesComponent', () => {
-  let component: FormEntriesComponent;
-  let fixture: ComponentFixture<FormEntriesComponent>;
+describe('JobFormComponent', () => {
+  let component: JobFormComponent;
+  let fixture: ComponentFixture<JobFormComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [FormEntriesComponent]
+      imports: [JobFormComponent]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(FormEntriesComponent);
+    fixture = TestBed.createComponent(JobFormComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

@@ -65,6 +65,13 @@ export const routes: Routes = [
         (m) => m.CareerListComponent
       ),
   },
+   {
+    path: 'job-form',
+    loadComponent: () =>
+      import('./home/career/job-form/job-form.component').then(
+        (m) => m.JobFormComponent
+      ),
+  },
   {
     path: 'view-job-detail',
     loadComponent: () =>
@@ -147,13 +154,13 @@ export const routes: Routes = [
         (m) => m.AddFormsComponent
       ),
   },
-  {
-    path: 'form-entries',
-    loadComponent: () =>
-      import('./home/forms/form-entries/form-entries.component').then(
-        (m) => m.FormEntriesComponent
-      ),
-  },
+  // {
+  //   path: 'form-entries',
+  //   loadComponent: () =>
+  //     import('./home/forms/form-entries/form-entries.component').then(
+  //       (m) => m.FormEntriesComponent
+  //     ),
+  // },
   {
     path: 'forms',
     loadComponent: () =>

@@ -1,1 +1,115 @@
-<p>career-list works!</p>
+<div class="top-header">
+    <h2>Career </h2>
+    <div class="action-buttons">
+        <div class="view-toggle">
+ 
+<div class="list-box">
+  <span class="list-icon">
+    <span></span>
+    <span></span>
+    <span></span>
+  </span>
+</div>
+  <a href="career-grid" class="grid-icon">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+</a>
+ 
+</div>
+
+  <button class="btn export-btn">
+    <i class="bi bi-upload"></i>
+    Export
+    <i class="bi bi-chevron-down"></i>
+  </button>
+  
+  <button class="btn add-btn">
+    <i class="bi bi-plus-lg"></i>
+    
+    <a href="" class="add-user-link" >Add Career </a>
+    
+  </button>
+</div>
+  </div>
+
+ <div class="tabs-row">
+    <div class="tabs">
+      <span class="active">All career (34)</span>
+       <span class="divider">|</span>
+      <span class="adm">Open Jobs (21)</span>
+       <span class="divider">|</span>
+      <span class="adm">Scheduled (34)</span>
+      <span class="divider">|</span>
+      <span class="adm">Closed Jobs (34)</span>
+    </div>
+    <div class="tab-actions">
+            <button class="icon-action">
+                <i class="bi bi-search"></i>
+                <span class="icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24">
+
+                        <line x1="4" y1="6" x2="20" y2="6" stroke="#0e162b" stroke-width="2" stroke-linecap="round" />
+
+                        <line x1="7" y1="12" x2="18" y2="12" stroke="#0e162b" stroke-width="2" stroke-linecap="round" />
+
+                        <line x1="10" y1="18" x2="16" y2="18" stroke="#0e162b" stroke-width="2"
+                            stroke-linecap="round" />
+                    </svg>
+                </span>
+            </button>
+
+            <button class="icon-action">
+                <i class="bi bi-arrow-down-up"></i>
+            </button>
+        </div>
+  </div>
+
+   
+
+  <!-- Table -->
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th><input type="checkbox"></th>
+          <th>Job Title</th>
+          <th>Job type</th>
+          <th>Work Location type</th>
+          <th>Experience</th>
+          <th>No. of openings</th>
+          <th>Applications</th>
+          <th>Date Range</th>
+          <th></th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let job of jobs">
+          <td><input type="checkbox"></td>
+          
+          <td class="job-title">{{ job.title }}</td>
+          <td class="job-type">{{ job.type }}</td>
+          <td  class="job-location">{{ job.location }}</td>
+          <td class="job-exp">{{ job.exp }}</td>
+          <td class="job.opening">{{ job.openings }}</td>
+          
+          <td>
+            <a href="job-form" class="job-applied">{{ job.applied }}</a>
+          </td>
+          <td>
+            <span class="status" [ngClass]="job.status.toLowerCase()">
+              {{ job.status }}
+            </span>
+            <div class="date">{{ job.date }}</div>
+          </td>
+          <td class="actions">
+           <i class="bi bi-eye"></i>
+          <i class="bi bi-pencil-square"></i>
+          <i class="bi bi-trash"></i>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>

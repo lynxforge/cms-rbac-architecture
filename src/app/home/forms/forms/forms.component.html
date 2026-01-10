@@ -1,1 +1,77 @@
-<p>forms works!</p>
+<div class="top-header">
+    <h2>Forms </h2>
+    <div class="action-buttons">
+  
+  <button class="btn add-btn">
+    <i class="bi bi-plus-lg"></i>
+    
+    <a href="add-forms" class="add-user-link" >Create form  </a>
+    
+  </button>
+</div>
+  </div>
+
+ <div class="tabs-row">
+    <div class="tabs">
+      <span class="active">All Forms (34)</span>
+    </div>
+    <div class="tab-actions">
+            <button class="icon-action">
+                <i class="bi bi-search"></i>
+                <span class="icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24">
+
+                        <line x1="4" y1="6" x2="20" y2="6" stroke="#0e162b" stroke-width="2" stroke-linecap="round" />
+
+                        <line x1="7" y1="12" x2="18" y2="12" stroke="#0e162b" stroke-width="2" stroke-linecap="round" />
+
+                        <line x1="10" y1="18" x2="16" y2="18" stroke="#0e162b" stroke-width="2"
+                            stroke-linecap="round" />
+                    </svg>
+                </span>
+            </button>
+
+            <button class="icon-action">
+                <i class="bi bi-arrow-down-up"></i>
+            </button>
+        </div>
+  </div>
+
+  <div class="table-wrapper">
+  <table>
+    <thead>
+      <tr>
+        <th><input type="checkbox" /></th>
+        <th>Form Title</th>
+        <th>Entries</th>
+        <th>Description</th>
+        <th>Date</th>
+        <th class="actions-col"></th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let form of forms">
+        <td>
+          <input type="checkbox" />
+        </td>
+
+        <td class="title">{{ form.title }}</td>
+
+        <td class="entries">{{ form.entries }}</td>
+
+        <td class="desc">{{ form.description }}</td>
+
+        <td class="date">{{ form.date }}</td>
+
+        <td class="actions">
+          <i class="bi bi-code-slash icon"></i>
+          <i class="bi bi-eye icon"></i>
+          <i class="bi bi-pencil icon"></i>
+          <i class="bi bi-trash icon delete"></i>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  </div>

@@ -1,1 +1,35 @@
-<p>add-subcategory works!</p>
+<div class="dialog-container">
+
+  <div class="dialog-header">
+    <h2>Add Subcategory</h2>
+    <button class="close-btn" (click)="cancel()">✕</button>
+  </div>
+
+  <form [formGroup]="subCategoryForm">
+
+    <label>Parent Category Name <span>*</span></label>
+    <input type="text" placeholder="Enter name" formControlName="name" />
+   
+    <label>Subcategory Name <span>*</span></label>
+    <input type="text" placeholder="Enter name" formControlName="name" />
+
+    <a class="sub-link">+ Create new sub-subcategory</a>
+
+    <label>Status <span>*</span></label>
+    <select formControlName="status">
+      <option value="" disabled>Select status</option>
+      <option value="Active">Active</option>
+      <option value="Inactive">Inactive</option>
+    </select>
+
+    <label>Description</label>
+    <textarea rows="4" placeholder="Write description..." formControlName="description"></textarea>
+
+    <div class="dialog-footer">
+      <button type="button" class="cancel-btn" (click)="cancel()">Cancel</button>
+      <button type="button" class="save-btn" (click)="save()">Save</button>
+    </div>
+
+  </form>
+</div>
+

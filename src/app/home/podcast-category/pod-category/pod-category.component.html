@@ -1,1 +1,137 @@
-<p>pod-category works!</p>
+<div class="page-bg">
+
+  <div class="header">
+    <h1>Category</h1>
+
+    <div class="header-actions">
+      <button class=" export">
+        <i class="bi bi-cloud-upload"></i> Export
+      </button>
+  
+     <button class="btn " (click)="openAddCategory()">
+  + Add New Category
+</button>
+    </div>
+  </div>
+
+  <div class="card">
+
+    <div class="tabs">
+
+      <span class="tab active">
+        All Podcast <span class="count">(34)</span>
+      </span>
+ <span class="divider">|</span>
+      <span class="tab">
+        Active <span class="count">(21)</span>
+      </span>
+ <span class="divider">|</span>
+      <span class="tab">
+        Inactive <span class="count">(34)</span>
+      </span>
+
+      <div class="dotted-divider"></div>
+
+      <div class="tab-icons">
+        <button><i class="bi bi-search"></i> <i class="bi bi-filter"></i></button>
+        <button><i class="bi bi-arrow-down-up"></i></button>
+      </div>
+    </div>
+
+    <table>
+      <thead class="cat">
+        <tr >
+          <th><mat-checkbox></mat-checkbox></th>
+          <th >Category</th>
+          <th>Description</th>
+          <th>Count</th>
+          <th>Status</th>
+          <th></th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let item of categories" >
+          <td><mat-checkbox></mat-checkbox></td>
+
+          <td class="overtable">
+            <div
+              class="tree"
+              [class.l1]="item.level === 1"
+              [class.l2]="item.level === 2"
+            >
+              <i *ngIf="item.expandable" class="bi bi-dash-circle"></i>
+              <span>{{ item.name }}</span>
+            </div>
+          </td>
+
+          <td class="desc">
+            Behind every powerful app, seamless website..
+          </td>
+
+          <td class="count">10</td>
+
+          <td>
+            <span class="status" [class.active]="item.status === 'Active'">
+              {{ item.status }}
+              <i class="bi bi-chevron-down"></i>
+            </span>
+          </td>
+
+     <td class="actions">
+
+  <button
+  *ngIf="item.level === 0"
+  class="add"
+  (click)="openAddSubCategory(item)"
+>
+  + Add Subcategory
+</button>
+
+<button
+  *ngIf="item.level === 1"
+  class="add-sub-btn"
+  (click)="openAddSubSubCategory(item)">
+  + Add Sub-subcategory
+</button>
+
+  <button *ngIf="item.level === 2" class="placeholder-btn">
+    &nbsp;
+  </button>
+
+   <i
+      *ngIf="item.level === 0"
+  class="bi bi-pencil"
+  (click)="openEditCategory(item)"
+></i>
+      <i
+      *ngIf="item.level === 1"
+  class="bi bi-pencil"
+  (click)="openAddSubCategory(item)"
+></i>
+       <i
+       *ngIf="item.level === 2"
+  class="bi bi-pencil"
+  (click)="openAddSubSubCategory(item)"
+></i>
+  <i class="bi bi-trash"></i>
+
+</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="footer">
+      <span>Showing 10 of 125 Results</span>
+
+      <div class="pagination">
+        <button>&lt;</button>
+        <button class="active">1</button>
+        <button>2</button>
+        <button>3</button>
+        <button>&gt;</button>
+      </div>
+    </div>
+
+  </div>
+</div>

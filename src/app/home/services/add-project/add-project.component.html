@@ -1,1 +1,45 @@
-<p>add-project works!</p>
+<div class="add-project-wrapper" [class.open]="slideIn">
+
+  <!-- HEADER -->
+  <div class="header">
+    <h3>Add Project</h3>
+    <button mat-icon-button routerLink="/projects">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <!-- BODY -->
+  <div class="body">
+
+    <label class="field-label">Project Title <span>*</span></label>
+    <mat-form-field appearance="outline" class="full-width">
+      <input matInput placeholder="Enter title" />
+    </mat-form-field>
+
+    <label class="field-label">Feature Image <span>*</span></label>
+    <div class="upload-box">
+      <p>Drop files to upload</p>
+      <span>or</span>
+      <button mat-stroked-button color="primary">Select Files</button>
+      <small>Maximum upload file size: 256 MB.</small>
+    </div>
+
+    <label class="field-label">Link</label>
+    <mat-form-field appearance="outline" class="full-width">
+      <input matInput placeholder="Enter link" />
+    </mat-form-field>
+
+    <label class="field-label">Description</label>
+    <mat-form-field appearance="outline" class="full-width">
+      <textarea matInput rows="4" placeholder="Write description..."></textarea>
+    </mat-form-field>
+
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <button mat-button routerLink="/projects">Cancel</button>
+    <button mat-raised-button class="save-btn">Save</button>
+  </div>
+
+</div>

@@ -1,1 +1,37 @@
-<p>add-new-category-pod works!</p>
+<div class="dialog-container">
+<div class="dialog-header">
+  <h2>{{ isEditMode ? 'Edit Category' : 'Add New Category' }}</h2>
+  <button class="close-btn" (click)="cancel()">✕</button>
+</div>
+
+
+  <form [formGroup]="categoryForm">
+
+    <label>Category Name <span>*</span></label>
+    <input type="text" placeholder="Enter name" formControlName="name" />
+
+    <a class="sub-link">+ Create new subcategory</a>
+
+    <label>Status <span>*</span></label>
+    <select formControlName="status">
+      <option value="" disabled selected>Select status</option>
+      <option value="active">Active</option>
+      <option value="inactive">Inactive</option>
+    </select>
+
+    <label>Description</label>
+    <textarea rows="4" placeholder="Write description..." formControlName="description"></textarea>
+
+    <div class="dialog-footer">
+      <button type="button" class="cancel-btn" (click)="cancel()">Cancel</button>
+<button
+  type="button"
+  class="save-btn"
+  (click)="save()"
+>
+  {{ isEditMode ? 'Save' : 'Save' }}
+</button>
+
+    </div>
+  </form>
+</div>
