@@ -49,8 +49,8 @@ export class SideNavbarComponent {
       icon: 'article',
       expanded: true,
       children: [
-        { label: 'All Post', link: '/post/all' },
-        { label: 'Add Post', link: '/post/add' },
+        { label: 'All Post', link: '/all-post-list' },
+        { label: 'Add Post', link: '/add-post' },
         { label: 'Category', link: '/post-category' },
         { label: 'Tags', link: '/post-tags' }
       ]
