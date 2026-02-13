@@ -1,3 +1,18 @@
+<div class="settings-header">
+  <h2 class="title">Settings</h2>
+
+  <div class="actions">
+    <button class="export-btn">
+      <i class="bi bi-upload"></i>
+      Export
+    </button>
+
+    <button class="add-btn">
+      + Add New Users
+    </button>
+  </div>
+</div>
+
 <div class="layout">
 <aside class="sidebar">
   <div class="sidebar-card">
@@ -11,48 +26,24 @@
       <a mat-list-item 
          class="nav-link"
          [class.active-item]="selectedIndex === 1"
-         (click)="onTabChange(1)">Company settings</a>
+         (click)="onTabChange(1)">Roles</a>
 
       <a mat-list-item 
          class="nav-link"
          [class.active-item]="selectedIndex === 2"
-         (click)="onTabChange(2)">Work shift</a>
+         (click)="onTabChange(2)">Notifications</a>
 
       <a mat-list-item 
          class="nav-link"
          [class.active-item]="selectedIndex === 3"
-         (click)="onTabChange(3)">Leave type</a>
+         (click)="onTabChange(3)">Password</a>
 
       <a mat-list-item 
          class="nav-link"
          [class.active-item]="selectedIndex === 4"
-         (click)="onTabChange(4)">Payroll cycle</a>
+         (click)="onTabChange(4)">Logout </a>
 
-      <a mat-list-item 
-         class="nav-link"
-         [class.active-item]="selectedIndex === 5"
-         (click)="onTabChange(5)">KPIs</a>
-
-      <a mat-list-item 
-         class="nav-link"
-         [class.active-item]="selectedIndex === 6"
-         (click)="onTabChange(6)">Notifications</a>
-
-      <a mat-list-item 
-         class="nav-link"
-         [class.active-item]="selectedIndex === 7"
-         (click)="onTabChange(7)">Password</a>
-
-      <a mat-list-item 
-         class="nav-link"
-         [class.active-item]="selectedIndex === 8"
-         (click)="onTabChange(8)">Policies</a>
-
-      <a mat-list-item 
-         class="nav-link"
-         [class.active-item]="selectedIndex === 9"
-         (click)="onTabChange(9)">Logout</a>
-
+         
     </mat-nav-list>
   </div>
 </aside>

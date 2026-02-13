@@ -1,4 +1,9 @@
 import { Routes } from '@angular/router';
+import { SettingsLayoutComponent } from './home/settings/settings-layout/settings-layout.component';
+import { ProfileSettingsComponent } from './home/settings/profile-settings/profile-settings.component';
+import { RolesSettingsComponent } from './home/settings/roles-settings/roles-settings.component';
+import { NotificationSettingsComponent } from './home/settings/notification-settings/notification-settings.component';
+import { PasswordSettingsComponent } from './home/settings/password-settings/password-settings.component';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full' },
@@ -322,6 +327,29 @@ export const routes: Routes = [
         (m) => m.ServicesComponent
       ),
   },
+   {
+    path: 'settings-layout',
+    loadComponent: () =>
+      import('./home/settings/settings-layout/settings-layout.component').then(
+        (m) => m.SettingsLayoutComponent
+      ),
+  },
+  {
+  path: 'settings',
+  component: SettingsLayoutComponent,
+  children: [
+    { path: '', redirectTo: 'details', pathMatch: 'full' },
+
+    { path: 'profile-settings', component: ProfileSettingsComponent },
+
+    { path: 'roles-settings', component: RolesSettingsComponent },
+
+    { path: 'notification-settings', component: NotificationSettingsComponent },
+
+    { path: 'password-settings', component: PasswordSettingsComponent },
+  ]
+},
+
   {
     path: 'notification-settings',
     loadComponent: () =>
@@ -350,6 +378,19 @@ export const routes: Routes = [
         (m) => m.RolesSettingsComponent
       ),
   },
+
+  //  {
+  //   path: 'settings-layout',
+  //   loadComponent: () =>
+  //     import('./home/settings/settings-layout/settings-layout.component').then(
+  //       (m) => m.SettingsLayoutComponent
+  //     ),
+  // },
+//  {
+//       path: '',
+//       redirectTo: 'profile',
+//       pathMatch: 'full'
+//     },
   {
     path: 'add-new-tags',
     loadComponent: () =>

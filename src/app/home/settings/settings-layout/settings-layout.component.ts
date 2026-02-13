@@ -46,46 +46,29 @@ onTabChange(index: number) {
 
   switch (index) {
     case 0:
-      this.router.navigate(['/sidebar-settings/settings-profile']);
+      this.router.navigate(['/settings/profile-settings']);
       break;
 
     case 1:
-      this.router.navigate(['/sidebar-settings/setting-company']);
+      this.router.navigate(['/settings/roles-settings']);
       break;
 
     case 2:
-      this.router.navigate(['/sidebar-settings/working-shift']);
+      this.router.navigate(['/settings/notification-settings']);
       break;
 
     case 3:
-      this.router.navigate(['/sidebar-settings/leave-type']);
+      this.router.navigate(['/settings/password-settings']);
       break;
 
-    case 4:
-      this.router.navigate(['/sidebar-settings/payroll-cycle']);
-      break;
-
-    case 5:
-      this.router.navigate(['/sidebar-settings/kpis']);
-      break;
-
-    case 6:
-      this.router.navigate(['/sidebar-settings/notification']);
-      break;
-
-    case 7:
-      this.router.navigate(['/sidebar-settings/password']);
-      break;
-
-    case 8:
-      this.router.navigate(['/sidebar-settings/policies']);
-      break;
-
-    case 9:
-      // Add your logout logic here
-      // Example: this.authService.logout();
-      break;
   }
+    
 }
+ exportData() {
+    console.log('Export clicked');
+  }
 
+  addUser() {
+    console.log('Add new user clicked');
+  }
 }

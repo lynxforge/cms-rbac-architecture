@@ -52,7 +52,7 @@ export class SideNavbarComponent {
         { label: 'All Post', link: '/post/all' },
         { label: 'Add Post', link: '/post/add' },
         { label: 'Category', link: '/post-category' },
-        { label: 'Tags', link: '/post/tags' }
+        { label: 'Tags', link: '/post-tags' }
       ]
     },
     {
@@ -78,6 +78,7 @@ export class SideNavbarComponent {
         { label: 'Tags', link: '/pod-tags' }
       ]
     },
+   
     {
       label: 'Client Insight',
       icon: 'insights',
@@ -88,7 +89,7 @@ export class SideNavbarComponent {
       icon: 'description',
       children: [
         { label: 'All Forms', link: '/forms' },
-        { label: 'Form Entries', link: '/form-entries' }
+        { label: 'Form Entries', link: '/job-form-entries' }
       ]
     },
     {
@@ -114,7 +115,7 @@ export class SideNavbarComponent {
       {
       label: 'Settings',
       icon: 'group',
-      link: '/settings'
+      link: '/settings-layout'
     },
     //  {
     //   label: 'Logout',
