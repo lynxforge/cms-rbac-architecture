@@ -1,2 +1,86 @@
+<div class="container-fluid role-page p-4">
 
+  <!-- Header -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h5 class="fw-semibold">Role</h5>
+
+    <button class="btn btn-success add-btn">
+      <i class="bi bi-plus-circle me-2"></i>
+      Add leave type
+    </button>
+  </div>
+
+  <!-- Search -->
+  <div class="row mb-3">
+    <div class="col-md-4">
+      <div class="search-box position-relative">
+        <i class="bi bi-search search-icon"></i>
+        <input type="text"
+               class="form-control"
+               placeholder="Search here..."
+               [(ngModel)]="searchText">
+      </div>
+    </div>
+  </div>
+
+  <!-- Table -->
+  <div class="table-responsive role-table">
+    <table class="table align-middle">
+      <thead>
+        <tr>
+          <th width="40">
+            <input type="checkbox" class="form-check-input">
+          </th>
+          <th>Role</th>
+          <th>Users</th>
+          <th>Permissions</th>
+          <th>Status</th>
+          <th width="100"></th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let role of roles">
+
+          <td>
+            <input type="checkbox" class="form-check-input">
+          </td>
+
+          <td class="fw-medium">
+            {{ role.name }}
+          </td>
+
+          <td>
+            <img *ngIf="role.userImage"
+                 [src]="role.userImage"
+                 class="user-img">
+            <span *ngIf="!role.userImage">-</span>
+          </td>
+
+          <td class="permission-text">
+            {{ role.permissions }}
+          </td>
+
+          <td>
+            <select class="form-select status-dropdown"
+                    [ngClass]="role.status === 'Active' ? 'active-status' : 'inactive-status'"
+                    [(ngModel)]="role.status">
+              <option>Active</option>
+              <option>Inactive</option>
+            </select>
+          </td>
+
+          <td>
+            <div class="d-flex gap-3 action-icons">
+              <i class="bi bi-pencil"></i>
+              <i class="bi bi-trash text-danger"></i>
+            </div>
+          </td>
+
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
 

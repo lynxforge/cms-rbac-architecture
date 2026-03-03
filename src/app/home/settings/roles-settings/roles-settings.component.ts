@@ -17,4 +17,40 @@ export class RolesSettingsComponent {
   deleteRole(role: string) {
     console.log('Delete:', role);
   }
+
+   searchText = '';
+
+  roles = [
+    {
+      name: 'Super Admin',
+      userImage: '',
+      permissions: 'Manage Orders, Create Products, View xyz ...',
+      status: 'Active'
+    },
+    {
+      name: 'Admin',
+      userImage: '',
+      permissions: 'Manage Orders, Create Products, View xyz ...',
+      status: 'Inactive'
+    },
+    {
+      name: 'Manager',
+      userImage: null,
+      permissions: 'Manage Orders, Create Products, View xyz ...',
+      status: 'Active'
+    },
+    {
+      name: 'HR',
+      userImage: '',
+      permissions: 'Manage Orders, Create Products, View xyz ...',
+      status: 'Active'
+    },
+    {
+      name: 'Other',
+      userImage: '',
+      permissions: 'Manage Orders, Create Products, View xyz ...',
+      status: 'Active'
+    }
+  ];
 }
+
