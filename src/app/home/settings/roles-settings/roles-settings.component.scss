@@ -1,0 +1,96 @@
+.role-page {
+  background-color: white;
+  min-height: 100vh;
+}
+
+/* Add Button */
+.add-btn {
+  background-color: #b4e21f;
+  border: none;
+  font-weight: 400;
+  padding: 8px 16px;
+  border-radius: 8px;
+  color: #000;
+}
+
+.add-btn:hover {
+  background-color: #a2d317;
+}
+
+/* Search */
+.search-box input {
+  padding-left: 35px;
+  border-radius: 8px;
+  background-color: #F6F6F6;
+}
+
+.search-icon {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  transform: translateY(-50%);
+  color: #888;
+}
+
+/* Table */
+.role-table {
+  background: #fff;
+  border-radius: 12px;
+  padding: 10px;
+}
+
+.table thead th {
+  font-weight: 500;
+  color: #6c757d;
+  border-bottom: 1px solid #eee;
+  background-color: #F6F6F6;
+}
+
+.table tbody tr {
+  border-bottom: 1px solid #f1f1f1;
+}
+
+.permission-text {
+  color: black;
+  font-size: 14px;
+}
+
+/* User Image */
+.user-img {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* Status Dropdown */
+.status-dropdown {
+  border-radius: 20px;
+  padding: 5px 12px;
+  width: 120px;
+  font-size: 14px;
+  border: none;
+ 
+}
+
+.active-status {
+  background-color: #e8f5d3;
+  color: #6a9f00;
+  
+}
+
+.inactive-status {
+  background-color: #f1f1f1;
+  color: #6c757d;
+  
+}
+
+/* Action Icons */
+.action-icons i {
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.action-icons i:hover {
+  transform: scale(1.1);
+}
