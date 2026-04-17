@@ -12,6 +12,8 @@ import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { RouterModule } from '@angular/router';
 
+import { AuthService } from '../../apiservice/auth.service';
+
 @Component({
   selector: 'app-forgot-password',
   standalone: true,
@@ -29,17 +31,32 @@ import { RouterModule } from '@angular/router';
 export class ForgotPasswordComponent {
   forgotForm: FormGroup;
 
-  constructor(private fb: FormBuilder) {
+  constructor(
+    private fb: FormBuilder,
+    private auth: AuthService
+  ) {
     this.forgotForm = this.fb.group({
       email: ['', [Validators.required, Validators.email]],
     });
   }
 
   onSubmit() {
-    if (this.forgotForm.valid) {
-      console.log('Reset link sent to:', this.forgotForm.value.email);
-    } else {
+    if (this.forgotForm.invalid) {
       this.forgotForm.markAllAsTouched();
+      return;
     }
+
+    this.auth.forgotpassword(this.forgotForm.value).subscribe({
+      next: (res: any) => {
+        console.log(res);
+
+        alert(res.message);
+
+      },
+      error: (err: any) => {
+        console.log(err);
+        alert(err.error?.message || 'Something went wrong');
+      }
+    });
   }
 }

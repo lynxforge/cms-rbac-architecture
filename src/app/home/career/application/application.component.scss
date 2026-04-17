@@ -1,0 +1,58 @@
+.applications-container {
+  max-height: 420px;
+  overflow-y: auto;
+  padding-right: 6px;
+}
+
+.applications-container::-webkit-scrollbar {
+  width: 6px;
+}
+
+.applications-container::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 6px;
+}
+
+.card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.app-card {
+  border: 1px solid #e5e7eb;
+  padding: 14px;
+  border-radius: 10px;
+  background: #ffffff;
+  transition: all 0.2s ease;
+
+  &:hover {
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+  }
+}
+
+.app-card h4 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #111827;
+}
+
+.app-card p {
+  font-size: 13px;
+  margin: 2px 0;
+  color: #4b5563;
+}
+
+.app-card a {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 13px;
+  color: #2563eb;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.app-card a:hover {
+  text-decoration: underline;
+}

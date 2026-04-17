@@ -1,19 +1,20 @@
 import { Component, HostListener, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Router, NavigationEnd } from '@angular/router';
+import { Router, RouterModule, NavigationEnd } from '@angular/router';
 import { filter } from 'rxjs/operators';
 
 import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
-import { MatDialog, MatDialogModule } from '@angular/material/dialog';
+import { MatDialog, MatDialogRef, MatDialogModule } from '@angular/material/dialog';
 
 import { NotificationComponent } from '../notification/notification.component';
 import { LayoutService } from '../../layout.service';
+import { AuthService } from '../../apiservice/auth.service';
 
 @Component({
   selector: 'app-nav-bar-ankhub',
   standalone: true,
-  imports: [CommonModule, MatIconModule, MatMenuModule, MatDialogModule],
+  imports: [CommonModule, MatIconModule, MatMenuModule, MatDialogModule, RouterModule],
   templateUrl: './nav-bar-ankhub.component.html',
   styleUrl: './nav-bar-ankhub.component.scss'
 })
@@ -22,6 +23,8 @@ export class NavBarAnkhubComponent implements OnInit {
   sidenavExpanded = false;
   pageTitle = 'Dashboard';
   dropdownOpen = false;
+
+  private notificationRef: MatDialogRef<NotificationComponent> | null = null;
 
   routeTitles: { [key: string]: string } = {
     '/project': 'Project',
@@ -33,7 +36,8 @@ export class NavBarAnkhubComponent implements OnInit {
   constructor(
     private router: Router,
     private dialog: MatDialog,
-    private layoutService: LayoutService
+    private layoutService: LayoutService,
+    private auth: AuthService
   ) {
     this.router.events
       .pipe(filter(event => event instanceof NavigationEnd))
@@ -48,12 +52,30 @@ export class NavBarAnkhubComponent implements OnInit {
       .subscribe(expanded => this.sidenavExpanded = expanded);
   }
 
-  openNotifications(): void {
-    this.dialog.open(NotificationComponent, {
-      width: '400px',
-      height: '100vh',
-      position: { right: '0', top: '0' }
-    });
+  toggleNotification() {
+    if (this.notificationRef) {
+      // already open → close
+      this.notificationRef.close();
+      this.notificationRef = null;
+    } else {
+      // open dialog
+      this.notificationRef = this.dialog.open(NotificationComponent, {
+        panelClass: 'notification-dialog',
+        backdropClass: 'transparent-backdrop',
+        hasBackdrop: true,
+        autoFocus: false
+      });
+
+      // reset when closed normally
+      this.notificationRef.afterClosed().subscribe(() => {
+        this.notificationRef = null;
+      });
+
+      // optional upgrade: handle backdrop click properly
+      this.notificationRef.backdropClick().subscribe(() => {
+        this.notificationRef = null;
+      });
+    }
   }
 
   toggleDropdown(): void {
@@ -69,7 +91,9 @@ export class NavBarAnkhubComponent implements OnInit {
   }
 
   logout(): void {
-    localStorage.removeItem('authToken');
-    this.router.navigate(['/login']);
+    sessionStorage.removeItem('token');
+    sessionStorage.removeItem('email');
+    this.auth.setLoginState(false);
+    this.router.navigate(['/login'], { replaceUrl: true });
   }
 }

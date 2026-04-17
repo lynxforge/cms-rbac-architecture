@@ -6,40 +6,33 @@ import {
   MAT_DIALOG_DATA,
   MatDialogModule
 } from '@angular/material/dialog';
+import { CategoryService } from '../../../apiservice/category.service';
 
 @Component({
   selector: 'app-add-subcategory',
   standalone: true,
-  imports: [ CommonModule,
+  imports: [CommonModule,
     ReactiveFormsModule,
     MatDialogModule],
+  providers: [CategoryService],
   templateUrl: './add-subcategory.component.html',
   styleUrl: './add-subcategory.component.scss'
 })
 export class AddSubcategoryComponent {
 
-@Component({
-  selector: 'app-add-sub-category-pod',
-  standalone: true,
-  imports: [
-    CommonModule,
-    ReactiveFormsModule,
-    MatDialogModule
-  ],
-  templateUrl: './add-sub-category-pod.component.html',
-  styleUrls: ['./add-sub-category-pod.component.scss']
-})
-
-
   subCategoryForm!: FormGroup;
+
+  errorMsg = '';
+  isLoading = false;
 
   constructor(
     private fb: FormBuilder,
+    private categoryService: CategoryService,
     private dialogRef: MatDialogRef<AddSubcategoryComponent>,
-    @Inject(MAT_DIALOG_DATA) public data: any  
+    @Inject(MAT_DIALOG_DATA) public data: any
   ) {
     this.subCategoryForm = this.fb.group({
-      parentCategory: [data?.parentCategory?.name || '', Validators.required],
+      parentCategory: [data?.category?.name || '', Validators.required],
       name: ['', Validators.required],
       status: ['', Validators.required],
       description: ['']
@@ -51,9 +44,26 @@ export class AddSubcategoryComponent {
   }
 
   save() {
-    if (this.subCategoryForm.valid) {
-      this.dialogRef.close(this.subCategoryForm.value);
-    }
+    if (this.subCategoryForm.invalid) return;
+
+    this.isLoading = true;
+
+    const payload = {
+      name: this.subCategoryForm.value.name,
+      status: this.subCategoryForm.value.status,
+      description: this.subCategoryForm.value.description,
+      parentId: this.data.category._id
+    };
+
+    this.categoryService.create(payload).subscribe({
+      next: () => {
+        this.dialogRef.close(true);
+      },
+      error: (err: any) => {
+        this.errorMsg = err.error?.message || 'Error';
+        this.isLoading = false;
+      }
+    });
   }
 }
 

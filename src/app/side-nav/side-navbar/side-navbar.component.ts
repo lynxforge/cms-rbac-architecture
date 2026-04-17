@@ -1,9 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, EventEmitter, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import { MatListModule } from '@angular/material/list';
-import { LayoutService } from '../../layout.service';
+// import { LayoutService } from '../../layout.service';
 
 @Component({
   selector: 'app-side-navbar',
@@ -19,19 +19,23 @@ import { LayoutService } from '../../layout.service';
 })
 export class SideNavbarComponent {
 
+  @Output() hoverChange = new EventEmitter<boolean>();
+
   expanded = false;
 
-  constructor(private layoutService: LayoutService) {
-    this.layoutService.sidenavExpanded$
-      .subscribe(val => this.expanded = val);
-  }
+  // constructor(private layoutService: LayoutService) {
+  //   this.layoutService.sidenavExpanded$
+  //     .subscribe(val => this.expanded = val);
+  // }
 
   onMouseEnter(): void {
-    this.layoutService.setSidenavExpanded(true);
+    this.expanded = true;
+    this.hoverChange.emit(true);
   }
 
   onMouseLeave(): void {
-    this.layoutService.setSidenavExpanded(false);
+    this.expanded = false;
+    this.hoverChange.emit(false);
   }
 
   toggle(item: any): void {
@@ -42,7 +46,7 @@ export class SideNavbarComponent {
     {
       label: 'Dashboard',
       icon: 'space_dashboard',
-      link: '/project'
+      link: '/dashboard'
     },
     {
       label: 'Post',
@@ -54,6 +58,11 @@ export class SideNavbarComponent {
         { label: 'Category', link: '/post-category' },
         { label: 'Tags', link: '/post-tags' }
       ]
+    },
+    {
+      label: 'Comments',
+      icon: 'chat_bubble_outline',
+      link: '/comments'
     },
     {
       label: 'Services',
@@ -78,7 +87,7 @@ export class SideNavbarComponent {
         { label: 'Tags', link: '/pod-tags' }
       ]
     },
-   
+
     {
       label: 'Client Insight',
       icon: 'insights',
@@ -98,11 +107,6 @@ export class SideNavbarComponent {
       link: '/announcement'
     },
     {
-      label: 'Comments',
-      icon: 'chat_bubble_outline',
-      link: '/comments'
-    },
-    {
       label: 'Media',
       icon: 'image',
       link: '/media'
@@ -112,15 +116,10 @@ export class SideNavbarComponent {
       icon: 'group',
       link: '/all-users'
     },
-      {
+    {
       label: 'Settings',
       icon: 'group',
-      link: '/settings-layout'
-    },
-    //  {
-    //   label: 'Logout',
-    //   icon: 'group',
-    //   link: '/all-users'
-    // }
+      link: '/settings/profile-settings'
+    }
   ];
 }

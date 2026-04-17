@@ -1,0 +1,49 @@
+.layout {
+  height: 100vh;
+}
+
+/* SIDEBAR */
+app-side-navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 4.5rem;
+  height: 100vh;
+  z-index: 1000;
+  transition: width 0.3s ease;
+}
+
+.layout.sidebar-expanded app-side-navbar {
+  width: 15rem;
+}
+
+app-nav-bar-ankhub {
+  position: fixed;
+  top: 0;
+  left: 4.5rem;
+  width: calc(100% - 4.5rem);
+  height: 64px;
+  z-index: 1100;
+  transition: all 0.3s ease;
+}
+
+.layout.sidebar-expanded app-nav-bar-ankhub {
+  left: 15rem;
+  width: calc(100% - 15rem);
+}
+
+.content {
+  position: absolute;
+  top: 64px;
+  left: 4.5rem;
+  width: calc(100% - 4.5rem);
+  height: calc(100vh - 64px);
+  overflow-y: auto;
+  padding: 24px;
+  transition: all 0.3s ease;
+}
+
+.layout.sidebar-expanded .content {
+  left: 15rem;
+  width: calc(100% - 15rem);
+}

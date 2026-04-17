@@ -1,4 +1,3 @@
-
 <div class="drawer-container">
   <div class="drawer-header">
     <h3>Add Sub-subcategory</h3>
@@ -30,8 +29,12 @@
 
     <div class="drawer-footer">
       <button type="button" class="cancel-btn" (click)="close()">Cancel</button>
-      <button type="button" class="save-btn" (click)="save()">Save</button>
+      <button type="button" class="save-btn" (click)="save()" [disabled]="isLoading">@if (isLoading) { Saving... } @else
+        { Save }</button>
     </div>
+
+    @if (errorMsg) {
+      <p class="error-text">{{ errorMsg }}</p>
+    }
   </form>
 </div>
-

@@ -1,6 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, OnInit, Inject, PLATFORM_ID } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { CommonModule } from '@angular/common';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 
 @Component({
   selector: 'app-profile-settings',
@@ -9,8 +9,19 @@ import { CommonModule } from '@angular/common';
   templateUrl: './profile-settings.component.html',
   styleUrl: './profile-settings.component.scss'
 })
-export class ProfileSettingsComponent {
- saveProfile() {
+export class ProfileSettingsComponent implements OnInit {
+
+  email: string = '';
+
+  constructor(@Inject(PLATFORM_ID) private platformId: Object) { }
+
+  ngOnInit(): void {
+    if (isPlatformBrowser(this.platformId)) {
+      this.email = localStorage.getItem('email') || '';
+    }
+  }
+
+  saveProfile() {
     console.log('Profile saved');
   }
 

@@ -1,1 +1,370 @@
-<p>dashboard works!</p>
+<div class="dashboard-wrapper">
+
+    <div class="dashboard-header">
+        <h2>Dashboard</h2>
+
+        <button class="export-btn">
+            <i class="bi bi-cloud-arrow-up"></i>
+            <span>Export</span>
+            <i class="bi bi-chevron-down"></i>
+        </button>
+    </div>
+
+    <div class="row g-3 mb-3">
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="stat-card">
+                <div class="stat-card__body">
+                    <div class="stat-card__info">
+                        <p class="stat-card__label">Total Website Visitors</p>
+                        <h2 class="stat-card__value">38,420</h2>
+                        <span class="stat-card__badge badge--green">
+                            <i class="bi bi-graph-up-arrow"></i> +12% this week
+                        </span>
+                    </div>
+                    <div class="stat-card__icon stat-card__icon--blue">
+                        <i class="bi bi-globe2"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="stat-card">
+                <div class="stat-card__body">
+                    <div class="stat-card__info">
+                        <p class="stat-card__label">New Comments</p>
+                        <h2 class="stat-card__value">54</h2>
+                        <span class="stat-card__badge badge--green">
+                            <i class="bi bi-graph-up-arrow"></i> +8% this week
+                        </span>
+                    </div>
+                    <div class="stat-card__icon stat-card__icon--blue">
+                        <i class="bi bi-chat-square-dots"></i>
+                    </div>
+                </div>
+                <a href="#" class="stat-card__link">View All</a>
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="stat-card">
+                <div class="stat-card__body">
+                    <div class="stat-card__info">
+                        <p class="stat-card__label">New Form Submissions</p>
+                        <h2 class="stat-card__value">245</h2>
+                        <span class="stat-card__badge badge--green">
+                            <i class="bi bi-graph-up-arrow"></i> +8% this week
+                        </span>
+                    </div>
+                    <div class="stat-card__icon stat-card__icon--blue">
+                        <i class="bi bi-file-earmark-text"></i>
+                    </div>
+                </div>
+                <a href="#" class="stat-card__link">View All</a>
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="stat-card">
+                <div class="stat-card__body">
+                    <div class="stat-card__info">
+                        <p class="stat-card__label">Pending Post Reviews</p>
+                        <h2 class="stat-card__value">24</h2>
+                        <span class="stat-card__badge badge--green">
+                            <i class="bi bi-graph-up-arrow"></i> +8% this week
+                        </span>
+                    </div>
+                    <div class="stat-card__icon stat-card__icon--blue">
+                        <i class="bi bi-clock-history"></i>
+                    </div>
+                </div>
+                <a href="#" class="stat-card__link">View All</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3 mb-3">
+        <!-- Traffic Chart -->
+        <div class="col-12 col-lg-8">
+            <div class="panel">
+                <div class="panel__header">
+                    <h6 class="panel__title">Website Traffic Overview</h6>
+                    <div class="chart-legend">
+                        <span class="legend-dot legend-dot--visitors"></span><span class="legend-label">Visitors</span>
+                        <span class="legend-dot legend-dot--pageview"></span><span class="legend-label">Page View</span>
+                        <div class="period-select">
+                            This Week <i class="bi bi-chevron-down ms-1"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="chart-area">
+                    <div class="chart-y-axis">
+                        <span>20k</span>
+                        <span>15k</span>
+                        <span>10k</span>
+                        <span>5k</span>
+                        <span>0</span>
+                    </div>
+                    <div class="chart-bars-container">
+                        <div class="chart-grid-lines">
+                            <div class="grid-line"></div>
+                            <div class="grid-line"></div>
+                            <div class="grid-line"></div>
+                            <div class="grid-line"></div>
+                        </div>
+                        <div class="chart-bars">
+                            <div class="bar-group">
+                                <div class="bar bar--visitors" style="height: 52%"></div>
+                                <div class="bar bar--pageview" style="height: 28%"></div>
+                                <span class="bar-label">JAN</span>
+                            </div>
+                            <div class="bar-group">
+                                <div class="bar bar--visitors" style="height: 75%"></div>
+                                <div class="bar bar--pageview" style="height: 32%"></div>
+                                <span class="bar-label">FEB</span>
+                            </div>
+                            <div class="bar-group">
+                                <div class="bar bar--visitors" style="height: 63%"></div>
+                                <div class="bar bar--pageview" style="height: 22%"></div>
+                                <span class="bar-label">MAR</span>
+                            </div>
+                            <div class="bar-group">
+                                <div class="bar bar--visitors" style="height: 88%"></div>
+                                <div class="bar bar--pageview" style="height: 40%"></div>
+                                <span class="bar-label">APR</span>
+                            </div>
+                            <div class="bar-group">
+                                <div class="bar bar--visitors" style="height: 42%"></div>
+                                <div class="bar bar--pageview" style="height: 14%"></div>
+                                <span class="bar-label">MAY</span>
+                            </div>
+                            <div class="bar-group">
+                                <div class="bar bar--visitors" style="height: 55%"></div>
+                                <div class="bar bar--pageview" style="height: 30%"></div>
+                                <span class="bar-label">JUN</span>
+                            </div>
+                            <div class="bar-group">
+                                <div class="bar bar--visitors" style="height: 50%"></div>
+                                <div class="bar bar--pageview" style="height: 20%"></div>
+                                <span class="bar-label">JUL</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-lg-4">
+            <div class="panel h-100">
+                <div class="panel__header">
+                    <h6 class="panel__title">Users</h6>
+                    <a href="#" class="panel__link">View All</a>
+                </div>
+                <div class="donut-wrapper">
+                    <svg viewBox="0 0 200 120" class="donut-svg">
+
+                        <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="#e9ecef" stroke-width="22"
+                            stroke-linecap="round" />
+
+                        <path d="M 20 100 A 80 80 0 0 1 73 28" fill="none" stroke="#c8e640" stroke-width="22"
+                            stroke-linecap="round" />
+
+                        <path d="M 73 28 A 80 80 0 0 1 127 28" fill="none" stroke="#a8b4f8" stroke-width="22"
+                            stroke-linecap="round" />
+
+                        <path d="M 127 28 A 80 80 0 0 1 166 60" fill="none" stroke="#c5cde8" stroke-width="22"
+                            stroke-linecap="round" />
+
+                        <path d="M 166 60 A 80 80 0 0 1 180 100" fill="none" stroke="#e2e5ef" stroke-width="22"
+                            stroke-linecap="round" />
+                        <text x="100" y="85" text-anchor="middle" class="donut-label-small">Total Users</text>
+                        <text x="100" y="103" text-anchor="middle" class="donut-label-big">136</text>
+                    </svg>
+                </div>
+                <div class="user-legend">
+                    <div class="user-legend__item">
+                        <span class="user-legend__dot" style="background:#c8e640"></span>
+                        <span class="user-legend__name">Admin</span>
+                        <span class="user-legend__count">34</span>
+                    </div>
+                    <div class="user-legend__item">
+                        <span class="user-legend__dot" style="background:#a8b4f8"></span>
+                        <span class="user-legend__name">Manager</span>
+                        <span class="user-legend__count">34</span>
+                    </div>
+                    <div class="user-legend__item">
+                        <span class="user-legend__dot" style="background:#c5cde8"></span>
+                        <span class="user-legend__name">HR</span>
+                        <span class="user-legend__count">34</span>
+                    </div>
+                    <div class="user-legend__item">
+                        <span class="user-legend__dot" style="background:#e2e5ef"></span>
+                        <span class="user-legend__name">Other</span>
+                        <span class="user-legend__count">34</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3 mb-3">
+        <div class="col-12">
+            <div class="panel">
+                <div class="panel__header">
+                    <h6 class="panel__title">Recent Comments</h6>
+                    <a href="#" class="panel__link">View All <i class="bi bi-chevron-right"></i></a>
+                </div>
+                <div class="table-responsive">
+                    <table class="dash-table">
+                        <thead>
+                            <tr>
+                                <th class="th-check"><input type="checkbox" class="form-check-input"></th>
+                                <th>Name</th>
+                                <th>Email id</th>
+                                <th>Comments</th>
+                                <th>In Response To</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @for (comment of comments; track comment.email) {
+                            <tr>
+                                <td><input type="checkbox" class="form-check-input"></td>
+                                <td>
+                                    <div class="user-cell">
+                                        <img [src]="comment.avatar" [alt]="comment.name" class="user-avatar">
+                                        <span>{{ comment.name }}</span>
+                                    </div>
+                                </td>
+                                <td class="text-muted-sm">{{ comment.email }}</td>
+                                <td class="text-truncate-col">{{ comment.comment }}</td>
+                                <td><a href="#" class="link-blue">{{ comment.post }}</a></td>
+                                <td class="text-muted-sm">{{ comment.date }}</td>
+                                <td>
+                                    @if (comment.status === 'Approved') {
+                                    <div class="status-select status-select--approved">
+                                        {{ comment.status }} <i class="bi bi-chevron-down"></i>
+                                    </div>
+                                    } @else {
+                                    <div class="status-select status-select--pending">
+                                        {{ comment.status }} <i class="bi bi-chevron-down"></i>
+                                    </div>
+                                    }
+                                </td>
+                                <td>
+                                    <div class="action-btns">
+                                        <button class="action-btn"><i class="bi bi-eye"></i></button>
+                                        <button class="action-btn action-btn--danger"><i
+                                                class="bi bi-trash3"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            } @empty {
+                            <tr>
+                                <td colspan="8" class="text-center text-muted-sm py-3">No comments found.</td>
+                            </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="row g-3">
+
+        <div class="col-12 col-lg-6">
+            <div class="panel">
+                <div class="panel__header">
+                    <h6 class="panel__title">Recent Entries</h6>
+                    <a href="#" class="panel__link">View All <i class="bi bi-chevron-right"></i></a>
+                </div>
+                <div class="table-responsive">
+                    <table class="dash-table">
+                        <thead>
+                            <tr>
+                                <th class="th-check"><input type="checkbox" class="form-check-input"></th>
+                                <th>Entries ID</th>
+                                <th>Form</th>
+                                <th>Entries Name</th>
+                                <th>Submitted On</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @for (entry of entries; track entry.id) {
+                            <tr>
+                                <td><input type="checkbox" class="form-check-input"></td>
+                                <td><span class="link-blue">{{ entry.id }}</span></td>
+                                <td><span class="link-blue">{{ entry.form }}</span></td>
+                                <td>{{ entry.name }}</td>
+                                <td class="text-muted-sm">{{ entry.date }}</td>
+                                <td>
+                                    <div class="action-btns">
+                                        <button class="action-btn"><i class="bi bi-eye"></i></button>
+                                        <button class="action-btn action-btn--danger"><i
+                                                class="bi bi-trash3"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            } @empty {
+                            <tr>
+                                <td colspan="6" class="text-center text-muted-sm py-3">No entries found.</td>
+                            </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-lg-6">
+            <div class="panel">
+                <div class="panel__header">
+                    <h6 class="panel__title">Career</h6>
+                    <a href="#" class="panel__link">View All <i class="bi bi-chevron-right"></i></a>
+                </div>
+                <div class="table-responsive">
+                    <table class="dash-table">
+                        <thead>
+                            <tr>
+                                <th class="th-check"><input type="checkbox" class="form-check-input"></th>
+                                <th>Job Title</th>
+                                <th>No. of openings</th>
+                                <th>Applications</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @for (job of jobs; track job.title) {
+                            <tr>
+                                <td><input type="checkbox" class="form-check-input"></td>
+                                <td>{{ job.title }}</td>
+                                <td>{{ job.openings }}</td>
+                                <td><a href="#" class="link-blue">{{ job.applications }}</a></td>
+                                <td>
+                                    <div class="action-btns">
+                                        <button class="action-btn"><i class="bi bi-eye"></i></button>
+                                        <button class="action-btn action-btn--edit"><i
+                                                class="bi bi-pencil"></i></button>
+                                        <button class="action-btn action-btn--danger"><i
+                                                class="bi bi-trash3"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            } @empty {
+                            <tr>
+                                <td colspan="5" class="text-center text-muted-sm py-3">No jobs found.</td>
+                            </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>

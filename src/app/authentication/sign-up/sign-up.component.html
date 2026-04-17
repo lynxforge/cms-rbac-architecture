@@ -64,9 +64,17 @@
                     <a href="#">privacy policy</a>
                 </mat-checkbox>
 
-                <button class="login-btn" type="button" (click)="onSignup()">
-                    Sign Up
+                <button class="login-btn" type="button" (click)="onSignup()" [disabled]="isLoading">
+                    @if (isLoading) { Please wait... } @else { Sign Up }
                 </button>
+
+                @if (errorMsg) {
+                    <p class="error-text">{{ errorMsg }}</p>
+                }
+
+                @if (successMsg) {
+                    <p class="success-text">{{ successMsg }}</p>
+                }
 
                 <div class="divider">
                     <hr />

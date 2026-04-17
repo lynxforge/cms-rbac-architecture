@@ -9,7 +9,7 @@
 
     <label>Parent Category Name <span>*</span></label>
     <input type="text" placeholder="Enter name" formControlName="name" />
-   
+
     <label>Subcategory Name <span>*</span></label>
     <input type="text" placeholder="Enter name" formControlName="name" />
 
@@ -27,9 +27,13 @@
 
     <div class="dialog-footer">
       <button type="button" class="cancel-btn" (click)="cancel()">Cancel</button>
-      <button type="button" class="save-btn" (click)="save()">Save</button>
+      <button type="button" class="save-btn" (click)="save()" [disabled]="isLoading">@if (isLoading) { Saving... } @else
+        { Save }</button>
     </div>
+
+    @if (errorMsg) {
+      <p class="error-text">{{ errorMsg }}</p>
+    }
 
   </form>
 </div>
-

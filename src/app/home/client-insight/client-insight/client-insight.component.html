@@ -1,106 +1,179 @@
 <div class="top-header">
-    <h2>Client Insight </h2>
-    <div class="action-buttons">
-  <button class="btn export-btn">
-    <i class="bi bi-upload"></i>
-    Export
-    <i class="bi bi-chevron-down"></i>
-  </button>
-  
-  <button class="btn add-btn">
-    <i class="bi bi-plus-lg"></i>
-    
-    <a href="add-insight" class="add-user-link" >Add New  </a>
-    
-  </button>
-</div>
-  </div>
+  <h2>Client Insight</h2>
+  <div class="action-buttons">
+    <button class="btn export-btn" (click)="exportData()">
+      <i class="bi bi-upload"></i>
+      Export
+      <i class="bi bi-chevron-down"></i>
+    </button>
 
- <div class="tabs-row">
-    <div class="tabs">
-      <span class="active">Client Insight (34)</span>
-       <span class="divider">|</span>
-      <span class="adm">Active  (21)</span>
-       <span class="divider">|</span>
-      <span class="adm">Inactive (34)</span>
+    <button class="btn add-btn" (click)="navigateToAdd()">
+      <i class="bi bi-plus-lg"></i>
+      Add New
+    </button>
+  </div>
+</div>
+
+<div class="tabs-row">
+  <div class="tabs">
+    <span 
+      [class.active]="activeFilter() === 'all'"
+      (click)="setFilter('all')">
+      Client Insight ({{ totalCount() }})
+    </span>
+    <span class="divider">|</span>
+    <span 
+      [class.active]="activeFilter() === 'active'"
+      (click)="setFilter('active')">
+      Active ({{ activeCount() }})
+    </span>
+    <span class="divider">|</span>
+    <span 
+      [class.active]="activeFilter() === 'inactive'"
+      (click)="setFilter('inactive')">
+      Inactive ({{ inactiveCount() }})
+    </span>
+  </div>
+  
+  <div class="tab-actions">
+    <div class="search-wrapper">
+      <i class="bi bi-search"></i>
+      <input 
+        type="text" 
+        placeholder="Search..." 
+        (input)="onSearchInput($event)"
+        [value]="searchQuery()">
     </div>
-    <div class="tab-actions">
-            <button class="icon-action">
-                <i class="bi bi-search"></i>
-                <span class="icon">
-                    <svg width="18" height="18" viewBox="0 0 24 24">
 
-                        <line x1="4" y1="6" x2="20" y2="6" stroke="#0e162b" stroke-width="2" stroke-linecap="round" />
+    <button class="icon-action">
+      <span class="icon">
+        <svg width="18" height="18" viewBox="0 0 24 24">
+          <line x1="4" y1="6" x2="20" y2="6" stroke="#0e162b" stroke-width="2" stroke-linecap="round" />
+          <line x1="7" y1="12" x2="18" y2="12" stroke="#0e162b" stroke-width="2" stroke-linecap="round" />
+          <line x1="10" y1="18" x2="16" y2="18" stroke="#0e162b" stroke-width="2" stroke-linecap="round" />
+        </svg>
+      </span>
+    </button>
 
-                        <line x1="7" y1="12" x2="18" y2="12" stroke="#0e162b" stroke-width="2" stroke-linecap="round" />
-
-                        <line x1="10" y1="18" x2="16" y2="18" stroke="#0e162b" stroke-width="2"
-                            stroke-linecap="round" />
-                    </svg>
-                </span>
-            </button>
-
-            <button class="icon-action">
-                <i class="bi bi-arrow-down-up"></i>
-            </button>
-        </div>
+    <button class="icon-action">
+      <i class="bi bi-arrow-down-up"></i>
+    </button>
   </div>
-
-  <div class="table-wrapper">
-  <table class="users-table">
-    <thead>
-      <tr>
-        <th><input type="checkbox" /></th>
-        <th>Name</th>
-        <th>Designation</th>
-        <th>Company name</th>
-        <th>Description</th>
-        <th>Status</th>
-        <th class="actions-col"></th>
-      </tr>
-    </thead>
-
-    <tbody>
-      <tr *ngFor="let user of users">
-        <td>
-          <input type="checkbox" />
-        </td>
-
-        <td>
-          <div class="name-cell">
-            <!-- <img [src]="user.avatar" alt="avatar" /> -->
-            <span>{{ user.name }}</span>
-          </div>
-        </td>
-
-        <td>{{ user.designation }}</td>
-
-        <td>{{ user.company || '-' }}</td>
-
-        <td class="truncate">
-          {{ user.description }}
-        </td>
-
-        <td>
-     <select
-  class="status-pill"
-  [ngClass]="user.status === 'Active' ? 'active' : 'inactive'"
-  [(ngModel)]="user.status"
-  (change)="onStatusChange(user)">
-  
-  <option value="Active">Active</option>
-  <option value="Inactive">Inactive</option>
-
-</select>
-
-        </td>
-
-        <td class="actions">
-          <i class="bi bi-eye"></i>
-          <i class="bi bi-pencil-square"></i>
-          <i class="bi bi-trash"></i>
-        </td>
-      </tr>
-    </tbody>
-  </table>
 </div>
+
+@if (selectedInsights().size > 0) {
+  <div class="bulk-actions">
+    <span>{{ selectedInsights().size }} selected</span>
+    <button class="btn-danger" (click)="deleteSelected()">
+      <i class="bi bi-trash"></i>
+      Delete Selected
+    </button>
+  </div>
+}
+
+@if (loading()) {
+  <div class="loading-state">
+    <div class="spinner"></div>
+    <p>Loading insights...</p>
+  </div>
+} @else {
+  <div class="table-wrapper">
+    <table class="users-table">
+      <thead>
+        <tr>
+          <th>
+            <input 
+              type="checkbox" 
+              [checked]="allSelected()"
+              (change)="toggleSelectAll()" />
+          </th>
+          <th>Name</th>
+          <th>Designation</th>
+          <th>Company name</th>
+          <th>Description</th>
+          <th>Status</th>
+          <th class="actions-col"></th>
+        </tr>
+      </thead>
+
+      <tbody>
+        @if (filteredInsights().length === 0) {
+          <tr>
+            <td colspan="7" class="no-data">
+              @if (searchQuery()) {
+                <i class="bi bi-search"></i>
+                <p>No insights found matching "{{ searchQuery() }}"</p>
+              } @else {
+                <i class="bi bi-inbox"></i>
+                <p>No insights available. Click "Add New" to create one.</p>
+              }
+            </td>
+          </tr>
+        }
+        
+        @for (insight of filteredInsights(); track insight._id) {
+          <tr>
+            <td>
+              <input 
+                type="checkbox" 
+                [checked]="isSelected(insight._id)"
+                (change)="toggleSelectInsight(insight._id)" />
+            </td>
+
+            <td>
+              <div class="name-cell">
+                @if (insight.profileImage) {
+                  <img [src]="insight.profileImage" [alt]="insight.name" />
+                } @else {
+                  <div class="avatar-placeholder">
+                    {{ insight.name }}
+                  </div>
+                }
+                <span>{{ insight.name }}</span>
+              </div>
+            </td>
+
+            <td>{{ insight.designation }}</td>
+
+            <td>{{ insight.company }}</td>
+
+            <td class="truncate" [title]="insight.description">
+              {{ insight.description }}
+            </td>
+
+            <td>
+              <select 
+                class="status-pill" 
+                [ngClass]="getStatusControl(insight._id).value === 'Active' ? 'active' : 'inactive'"
+                [formControl]="getStatusControl(insight._id)">
+                <option value="Active">Active</option>
+                <option value="Inactive">Inactive</option>
+              </select>
+            </td>
+
+            <td class="actions">
+              <button 
+                class="action-btn" 
+                (click)="viewInsight(insight)"
+                title="View">
+                <i class="bi bi-eye"></i>
+              </button>
+              <button 
+                class="action-btn" 
+                (click)="editInsight(insight)"
+                title="Edit">
+                <i class="bi bi-pencil-square"></i>
+              </button>
+              <button 
+                class="action-btn delete" 
+                (click)="deleteInsight(insight)"
+                title="Delete">
+                <i class="bi bi-trash"></i>
+              </button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+}
