@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatDialogRef } from '@angular/material/dialog';
 import { MatButtonModule } from '@angular/material/button';
@@ -15,9 +15,14 @@ export class NotificationComponent {
 
   constructor(
     public dialogRef: MatDialogRef<NotificationComponent>
-  ) {}
+  ) { }
 
   close(): void {
+    this.dialogRef.close();
+  }
+
+  @HostListener('document:keydown.escape')
+  handleEscape() {
     this.dialogRef.close();
   }
 }

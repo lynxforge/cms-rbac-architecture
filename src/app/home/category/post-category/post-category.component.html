@@ -1,17 +1,16 @@
-
 <div class="page-bg">
 
   <div class="header">
     <h1>Category</h1>
 
     <div class="header-actions">
-      <button class=" export">
+      <button class="export">
         <i class="bi bi-cloud-upload"></i> Export
       </button>
-  
-     <button class="btn " (click)="openAddCategory()">
-  + Add New Category
-</button>
+
+      <button class="btn" (click)="openAddCategory()">
+        + Add New Category
+      </button>
     </div>
   </div>
 
@@ -22,11 +21,15 @@
       <span class="tab active">
         All Podcast <span class="count">(34)</span>
       </span>
- <span class="divider">|</span>
+
+      <span class="divider">|</span>
+
       <span class="tab">
         Active <span class="count">(21)</span>
       </span>
- <span class="divider">|</span>
+
+      <span class="divider">|</span>
+
       <span class="tab">
         Inactive <span class="count">(34)</span>
       </span>
@@ -41,9 +44,9 @@
 
     <table>
       <thead class="cat">
-        <tr >
+        <tr>
           <th><mat-checkbox></mat-checkbox></th>
-          <th >Category</th>
+          <th>Category</th>
           <th>Description</th>
           <th>Count</th>
           <th>Status</th>
@@ -52,78 +55,82 @@
       </thead>
 
       <tbody>
-        <tr *ngFor="let item of categories" >
-          <td><mat-checkbox></mat-checkbox></td>
+        @for (item of categories; track item._id) {
+          <tr>
 
-          <td class="overtable">
-            <div
-              class="tree"
-              [class.l1]="item.level === 1"
-              [class.l2]="item.level === 2"
-            >
-              <i *ngIf="item.expandable" class="bi bi-dash-circle"></i>
-              <span>{{ item.name }}</span>
-            </div>
-          </td>
+            <td><mat-checkbox></mat-checkbox></td>
 
-          <td class="desc">
-            Behind every powerful app, seamless website..
-          </td>
+            <td class="overtable">
+              <div
+                class="tree"
+                [class.l1]="item.level === 1"
+                [class.l2]="item.level === 2"
+                [class.l3]="item.level === 3"
+              >
+                <i *ngIf="item.expandable" class="bi bi-dash-circle"></i>
+                <span>{{ item.name }}</span>
+              </div>
+            </td>
 
-          <td class="count">10</td>
+            <td class="desc">
+              {{ item.description || '—' }}
+            </td>
 
-          <td>
-            <span class="status" [class.active]="item.status === 'Active'">
-              {{ item.status }}
-              <i class="bi bi-chevron-down"></i>
-            </span>
-          </td>
+            <td class="count">—</td>
 
-     <td class="actions">
+            <td>
+              <span class="status" [class.active]="item.status === 'Active'">
+                {{ item.status }}
+                <i class="bi bi-chevron-down"></i>
+              </span>
+            </td>
 
-  <button
-  *ngIf="item.level === 0"
-  class="add"
-  (click)="openAddSubCategory(item)"
->
-  + Add Subcategory
-</button>
+            <td class="actions">
 
-<button
-  *ngIf="item.level === 1"
-  class="add-sub-btn"
-  (click)="openAddSubSubCategory(item)">
-  + Add Sub-subcategory
-</button>
+              <!-- LEVEL 1 → Category -->
+              <button
+                *ngIf="item.level === 1"
+                class="add"
+                (click)="openAddSubCategory(item)"
+              >
+                + Add Subcategory
+              </button>
 
-  <button *ngIf="item.level === 2" class="placeholder-btn">
-    &nbsp;
-  </button>
+              <!-- LEVEL 2 → Subcategory -->
+              <button
+                *ngIf="item.level === 2"
+                class="add-sub-btn"
+                (click)="openAddSubSubCategory(item)"
+              >
+                + Add Sub-subcategory
+              </button>
 
-   <i
-      *ngIf="item.level === 0"
-  class="bi bi-pencil"
-  (click)="openEditCategory(item)"
-></i>
-      <i
-      *ngIf="item.level === 1"
-  class="bi bi-pencil"
-  (click)="openAddSubCategory(item)"
-></i>
-       <i
-       *ngIf="item.level === 2"
-  class="bi bi-pencil"
-  (click)="openAddSubSubCategory(item)"
-></i>
-  <i class="bi bi-trash"></i>
+              <!-- LEVEL 3 → No further -->
+              <button *ngIf="item.level === 3" class="placeholder-btn">
+                &nbsp;
+              </button>
 
-</td>
-        </tr>
+              <!-- EDIT -->
+              <i
+                class="bi bi-pencil"
+                (click)="openEditCategory(item)"
+              ></i>
+
+              <!-- DELETE -->
+              <i
+                class="bi bi-trash"
+                (click)="delete(item._id)"
+              ></i>
+
+            </td>
+
+          </tr>
+        }
       </tbody>
     </table>
 
     <div class="footer">
-      <span>Showing 10 of 125 Results</span>
+      <span>Showing results</span>
 
       <div class="pagination">
         <button>&lt;</button>

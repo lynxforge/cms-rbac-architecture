@@ -1,3 +1,8 @@
+:host {
+  display: block;
+  height: 100vh;
+}
+
 .layout-container {
   display: flex;
   height: 100vh;
@@ -6,13 +11,16 @@
 }
 
 .sidenav-wrapper {
+  position: relative;
+  height: 100%;
+  min-height: 100vh;
   background: #fff;
   border-right: 1px solid #eee;
   transition: width 0.3s ease;
   overflow-x: hidden;
   padding: 14px 0;
   box-shadow: none;
-  flex-shrink: 0;          
+  flex-shrink: 0;
 
   &.expanded {
     width: 15rem;
@@ -73,7 +81,7 @@ mat-nav-list {
 }
 
 .submenu {
-  margin-left: 36px;    
+  margin-left: 36px;
   padding-left: 16px;
   border-left: 2px solid #3f51ff;
   display: flex;
@@ -103,6 +111,6 @@ mat-nav-list {
   background: #f3f3f3;
   overflow-y: auto;
 
-  margin-left: 0;          
+  margin-left: 0;
   border-left: none;
 }

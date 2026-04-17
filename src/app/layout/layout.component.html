@@ -1,0 +1,13 @@
+<div class="layout" [class.sidebar-expanded]="isSidebarExpanded">
+  
+  <app-side-navbar 
+    (hoverChange)="isSidebarExpanded = $event">
+  </app-side-navbar>
+
+  <app-nav-bar-ankhub></app-nav-bar-ankhub>
+
+  <div class="content">
+    <router-outlet></router-outlet>
+  </div>
+
+</div>

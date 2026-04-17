@@ -1,77 +1,104 @@
 <div class="career-page">
 
-  <!-- HEADER -->
   <div class="page-header">
     <div class="left">
-      <i class="bi bi-arrow-left"></i>
-      <h2>Add Career</h2>
+      <i class="bi bi-arrow-left" (click)="goBack()" style="cursor:pointer"></i>
+      <h2>{{ isEdit ? 'Edit Career' : 'Add Career' }}</h2>
     </div>
-
     <div class="right">
-      <button class="btn cancel">Cancel</button>
-      <button class="btn publish">Publish</button>
+      <button class="btn cancel" (click)="goBack()">Cancel</button>
+      <button class="btn publish" (click)="submit()" [disabled]="isLoading">
+        @if (isLoading) { Saving... } @else { {{ isEdit ? 'Update' : 'Publish' }} }
+      </button>
     </div>
   </div>
 
-  <!-- BODY -->
-  <div class="page-body">
+  <div class="page-body" [formGroup]="form">
 
-    <!-- LEFT FORM -->
+    <!-- LEFT CARD -->
     <div class="card left-card">
 
       <div class="form-group full">
         <label>Title <span>*</span></label>
-        <input type="text" placeholder="Enter title">
+        <input type="text" placeholder="Enter title" formControlName="title" />
+        @if (f['title'].touched && f['title'].invalid) {
+        <small class="error">Title is required</small>
+        }
       </div>
 
       <div class="form-row">
+
         <div class="form-group">
           <label>Job Type <span>*</span></label>
           <div class="select-box">
-            <select>
-              <option>Enter job type</option>
+            <select formControlName="jobType">
+              <option value="">Select job type</option>
+              <option value="Full-time">Full-time</option>
+              <option value="Part-time">Part-time</option>
+              <option value="Contract">Contract</option>
+              <option value="Internship">Internship</option>
+              <option value="Freelance">Freelance</option>
             </select>
             <i class="bi bi-chevron-down"></i>
           </div>
+          @if (f['jobType'].touched && f['jobType'].invalid) {
+          <small class="error">Job type is required</small>
+          }
         </div>
 
         <div class="form-group">
           <label>Work Location Type <span>*</span></label>
           <div class="select-box">
-            <select>
-              <option>Enter work location type</option>
+            <select formControlName="workLocationType">
+              <option value="">Select type</option>
+              <option value="On-site">On-site</option>
+              <option value="Remote">Remote</option>
+              <option value="Hybrid">Hybrid</option>
             </select>
             <i class="bi bi-chevron-down"></i>
           </div>
+          @if (f['workLocationType'].touched && f['workLocationType'].invalid) {
+          <small class="error">Work location type is required</small>
+          }
         </div>
 
         <div class="form-group">
-          <label>Experience level <span>*</span></label>
-          <input type="text" placeholder="Enter experience level">
+          <label>Experience Level <span>*</span></label>
+          <input type="text" placeholder="e.g. 3-5 Years" formControlName="experienceLevel" />
+          @if (f['experienceLevel'].touched && f['experienceLevel'].invalid) {
+          <small class="error">Experience level is required</small>
+          }
         </div>
+
       </div>
 
       <div class="form-row two">
+
         <div class="form-group">
-          <label>Salary Range <span>*</span></label>
-          <input type="text" placeholder="Minimum CTC">
+          <label>Minimum CTC <span>*</span></label>
+          <input type="number" placeholder="Minimum CTC" formControlName="minCTC" />
+          @if (f['minCTC'].touched && f['minCTC'].invalid) {
+          <small class="error">Enter valid minimum salary</small>
+          }
         </div>
 
         <div class="form-group">
-          <label>&nbsp;</label>
-          <input type="text" placeholder="Maximum CTC">
+          <label>Maximum CTC <span>*</span></label>
+          <input type="number" placeholder="Maximum CTC" formControlName="maxCTC" />
+          @if (f['maxCTC'].touched && f['maxCTC'].invalid) {
+          <small class="error">Enter valid maximum salary</small>
+          }
         </div>
+
       </div>
 
       <div class="checkbox">
-        <input type="checkbox">
+        <input type="checkbox" formControlName="hideSalary" />
         <span>Hide salary details from candidate</span>
       </div>
 
-      <!-- DESCRIPTION -->
       <div class="form-group full">
         <label>Description <span>*</span></label>
-
         <div class="editor">
           <div class="toolbar">
             <span class="dropdown">Paragraph <i class="bi bi-chevron-down"></i></span>
@@ -84,69 +111,83 @@
             <i class="bi bi-image"></i>
             <i class="bi bi-three-dots"></i>
           </div>
-
-          <textarea placeholder="Write description..."></textarea>
-          <div class="word-count">Word count : 0</div>
+          <textarea rows="6" placeholder="Write description..." formControlName="description"></textarea>
+          <div class="word-count">Word count : {{ wordCount }}></div>
         </div>
+        @if (f['description'].touched && f['description'].invalid) {
+        <small class="error">Description is required (min 10 chars)</small>
+        }
       </div>
 
     </div>
-<div class="right-panel">
 
-  <!-- STATUS CARD -->
-  <div class="card">
+    <!-- RIGHT PANEL -->
+    <div class="right-panel">
 
-    <div class="form-group">
-      <label>Status <span>*</span></label>
-      <div class="select-box">
-        <select>
-          <option>Select status</option>
-        </select>
-        <i class="bi bi-chevron-down"></i>
+      <!-- STATUS CARD -->
+      <div class="card">
+
+        <div class="form-group">
+          <label>Status <span>*</span></label>
+          <div class="select-box">
+            <select formControlName="status">
+              <option value="Open">Open</option>
+              <option value="Closed">Closed</option>
+              <option value="Scheduled">Scheduled</option>
+            </select>
+            <i class="bi bi-chevron-down"></i>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Date Range</label>
+          <div class="date-row">
+            <input type="date" placeholder="Publish date" formControlName="publishDate" />
+            <input type="date" placeholder="Expiry date" formControlName="expiryDate" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>No of Openings <span>*</span></label>
+          <input type="number" placeholder="No of openings" formControlName="openings" />
+          @if (f['openings'].touched && f['openings'].invalid) {
+          <small class="error">At least 1 opening required</small>
+          }
+        </div>
+
       </div>
-    </div>
 
-    <div class="form-group">
-      <label>Date Range <span>*</span></label>
-      <div class="date-row">
-        <input type="text" placeholder="Publish date">
-        <input type="text" placeholder="Expiry date">
+      <!-- LOCATION CARD -->
+      <div class="card">
+        <h4 class="card-title">Location</h4>
+
+        <div class="form-group">
+          <label>State <span>*</span></label>
+          <input type="text" placeholder="Enter state" formControlName="state" />
+          @if (f['state'].touched && f['state'].invalid) {
+          <small class="error">State is required</small>
+          }
+        </div>
+
+        <div class="form-group">
+          <label>City <span>*</span></label>
+          <input type="text" placeholder="Enter city" formControlName="city" />
+          @if (f['city'].touched && f['city'].invalid) {
+          <small class="error">City is required</small>
+          }
+        </div>
+
       </div>
-    </div>
 
-    <div class="form-group">
-      <label>No of openings <span>*</span></label>
-      <input type="text" placeholder="No of openings">
     </div>
 
   </div>
 
-  <!-- LOCATION CARD -->
-  <div class="card">
-    <h4 class="card-title">Location</h4>
+  @if (errorMsg) {
+  <div class="error-box">{{ errorMsg }}</div>
+  }
+  @if (successMsg) {
+  <div class="success-box">{{ successMsg }}</div>
+  }
 
-    <div class="form-group">
-      <label>State <span>*</span></label>
-      <div class="select-box">
-        <select>
-          <option>Select state</option>
-        </select>
-        <i class="bi bi-chevron-down"></i>
-      </div>
-    </div>
-
-    <div class="form-group">
-      <label>City <span>*</span></label>
-      <div class="select-box">
-        <select>
-          <option>Select city</option>
-        </select>
-        <i class="bi bi-chevron-down"></i>
-      </div>
-    </div>
-
-  </div>
-</div>
-
-  </div>
 </div>

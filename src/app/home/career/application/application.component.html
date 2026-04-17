@@ -1,0 +1,22 @@
+<div class="applications-container">
+
+  @if (isLoading) {
+    <p>Loading...</p>
+  }
+
+  <div class="card-list">
+    @for (app of applications; track app._id) {
+      <div class="app-card">
+        <h4>{{ app.fullName }}</h4>
+        <p>{{ app.email }}</p>
+        <p>{{ app.phone }}</p>
+
+        <a [href]="'http://192.168.0.134:4000/' + app.resume"
+           target="_blank">
+          View Resume
+        </a>
+      </div>
+    }
+  </div>
+
+</div>

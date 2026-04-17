@@ -1,8 +1,8 @@
 <div class="dialog-container">
-<div class="dialog-header">
-  <h2>{{ isEditMode ? 'Edit Category' : 'Add New Category' }}</h2>
-  <button class="close-btn" (click)="cancel()">✕</button>
-</div>
+  <div class="dialog-header">
+    <h2>{{ isEditMode ? 'Edit Category' : 'Add New Category' }}</h2>
+    <button class="close-btn" (click)="cancel()">✕</button>
+  </div>
 
 
   <form [formGroup]="categoryForm">
@@ -24,15 +24,13 @@
 
     <div class="dialog-footer">
       <button type="button" class="cancel-btn" (click)="cancel()">Cancel</button>
-<button
-  type="button"
-  class="save-btn"
-  (click)="save()"
->
-  {{ isEditMode ? 'Save' : 'Save' }}
-</button>
-
+      <button type="button" class="save-btn" (click)="onSubmit()" [disabled]="isLoading">
+        {{ isEditMode ? 'Save' : 'Save' }}
+      </button>
     </div>
+
+    @if (errorMsg) {
+    <p class="error-text">{{ errorMsg }}</p>
+    }
   </form>
 </div>
-

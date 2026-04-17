@@ -1,115 +1,242 @@
-<div class="top-header">
-    <h2>Career </h2>
-    <div class="action-buttons">
-        <div class="view-toggle">
- 
-<div class="list-box">
-  <span class="list-icon">
-    <span></span>
-    <span></span>
-    <span></span>
-  </span>
-</div>
-  <a href="career-grid" class="grid-icon">
-    <span></span>
-    <span></span>
-    <span></span>
-    <span></span>
-</a>
- 
-</div>
-
-  <button class="btn export-btn">
-    <i class="bi bi-upload"></i>
-    Export
-    <i class="bi bi-chevron-down"></i>
-  </button>
-  
-  <button class="btn add-btn">
-    <i class="bi bi-plus-lg"></i>
-    
-    <a href="" class="add-user-link" >Add Career </a>
-    
-  </button>
-</div>
+<!-- <div class="top-header">
+  <h2>Career</h2>
+  <div class="action-buttons">
+    <button class="btn delete-all-btn" (click)="openDeleteAllModal()">
+      <i class="bi bi-trash3"></i>
+      Delete All
+    </button>
+    <button class="btn add-btn" routerLink="/add-job-post">
+      <i class="bi bi-plus-lg"></i>
+      Add Career
+    </button>
   </div>
+</div>
 
- <div class="tabs-row">
-    <div class="tabs">
-      <span class="active">All career (34)</span>
-       <span class="divider">|</span>
-      <span class="adm">Open Jobs (21)</span>
-       <span class="divider">|</span>
-      <span class="adm">Scheduled (34)</span>
-      <span class="divider">|</span>
-      <span class="adm">Closed Jobs (34)</span>
+@if (isLoading) { <div class="loading-state">Loading...</div> }
+@if (errorMsg) { <div class="error-box">{{ errorMsg }}</div> }
+
+<div class="table-wrapper">
+  <table>
+    <thead>
+      <tr>
+        <th>
+          <input type="checkbox" [checked]="isAllSelected" [indeterminate]="isIndeterminate"
+            (change)="toggleAll($event)" />
+        </th>
+        <th>Title</th>
+        <th>Job Type</th>
+        <th>Location</th>
+        <th>Experience</th>
+        <th>Salary</th>
+        <th>Openings</th>
+        <th>Applications</th>
+
+        <th class="status-header">
+          <div class="status-inline">
+            <span>Status</span>
+            <select (change)="onStatusFilterChange($event)">
+              <option value="">All</option>
+              <option value="Open">Open</option>
+              <option value="Closed">Closed</option>
+              <option value="Scheduled">Scheduled</option>
+            </select>
+          </div>
+        </th>
+
+        <th>
+          @if (selectedIds.size > 0) {
+          <i class="bi bi-trash"
+             title="Delete Selected ({{ selectedIds.size }})"
+             (click)="openBulkDeleteModal()"
+             style="cursor:pointer; color:red; font-size:1.2rem;"></i>
+          } @else {
+          Actions
+          }
+        </th>
+      </tr>
+    </thead>
+
+    <tbody>
+      @for (career of filteredCareers; track career._id) {
+      <tr>
+
+        <td>
+          <input type="checkbox"
+            [checked]="isSelected(career._id)"
+            (change)="toggleOne(career._id, $event)" />
+        </td>
+
+        <td>{{ career.title }}</td>
+        <td>{{ career.jobType }}</td>
+        <td>{{ career.city }}, {{ career.state }}</td>
+        <td>{{ career.experienceLevel }}</td>
+
+        <td>
+          @if (career.hideSalary) {
+          Hidden
+          } @else {
+          {{ career.minCTC }}k – {{ career.maxCTC }}k
+          }
+        </td>
+
+        <td>{{ career.openings }}</td>
+
+        <td>
+          <span (click)="viewApplications(career._id)">
+            {{ career.applicantsCount || 0 }}
+          </span>
+        </td>
+
+        <td>{{ career.status }}</td>
+
+        <td class="actions">
+          <i class="bi bi-pencil-square"
+             (click)="edit(career._id)"
+             title="Edit"></i>
+
+          <i class="bi bi-trash"
+             (click)="openDeleteModal(career._id)"
+             title="Delete"></i>
+        </td>
+
+      </tr>
+      }
+    </tbody>
+  </table>
+</div>
+
+@if (showDeleteModal) {
+<div class="modal-overlay">
+  <div class="modal-box">
+    <h3>Delete Career</h3>
+    <p>Are you sure? This cannot be undone.</p>
+    <div class="modal-actions">
+      <button class="btn cancel" (click)="cancelDelete()">Cancel</button>
+      <button class="btn delete" (click)="confirmDelete()">Yes, Delete</button>
     </div>
-    <div class="tab-actions">
-            <button class="icon-action">
-                <i class="bi bi-search"></i>
-                <span class="icon">
-                    <svg width="18" height="18" viewBox="0 0 24 24">
-
-                        <line x1="4" y1="6" x2="20" y2="6" stroke="#0e162b" stroke-width="2" stroke-linecap="round" />
-
-                        <line x1="7" y1="12" x2="18" y2="12" stroke="#0e162b" stroke-width="2" stroke-linecap="round" />
-
-                        <line x1="10" y1="18" x2="16" y2="18" stroke="#0e162b" stroke-width="2"
-                            stroke-linecap="round" />
-                    </svg>
-                </span>
-            </button>
-
-            <button class="icon-action">
-                <i class="bi bi-arrow-down-up"></i>
-            </button>
-        </div>
   </div>
+</div>
+}
 
-   
-
-  <!-- Table -->
-  <div class="table-wrapper">
-    <table>
-      <thead>
-        <tr>
-          <th><input type="checkbox"></th>
-          <th>Job Title</th>
-          <th>Job type</th>
-          <th>Work Location type</th>
-          <th>Experience</th>
-          <th>No. of openings</th>
-          <th>Applications</th>
-          <th>Date Range</th>
-          <th></th>
-        </tr>
-      </thead>
-
-      <tbody>
-        <tr *ngFor="let job of jobs">
-          <td><input type="checkbox"></td>
-          
-          <td class="job-title">{{ job.title }}</td>
-          <td class="job-type">{{ job.type }}</td>
-          <td  class="job-location">{{ job.location }}</td>
-          <td class="job-exp">{{ job.exp }}</td>
-          <td class="job.opening">{{ job.openings }}</td>
-          
-          <td>
-            <a href="job-form" class="job-applied">{{ job.applied }}</a>
-          </td>
-          <td>
-            <span class="status" [ngClass]="job.status.toLowerCase()">
-              {{ job.status }}
-            </span>
-            <div class="date">{{ job.date }}</div>
-          </td>
-          <td class="actions">
-           <i class="bi bi-eye"></i>
-          <i class="bi bi-pencil-square"></i>
-          <i class="bi bi-trash"></i>
-          </td>
-        </tr>
-      </tbody>
-    </table>
+@if (showBulkDeleteModal) {
+<div class="modal-overlay">
+  <div class="modal-box">
+    <h3>Delete Selected</h3>
+    <p>Delete <strong>{{ selectedIds.size }}</strong> career(s)? This cannot be undone.</p>
+    <div class="modal-actions">
+      <button class="btn cancel" (click)="cancelBulkDelete()">Cancel</button>
+      <button class="btn delete" (click)="confirmBulkDelete()">Yes, Delete</button>
+    </div>
   </div>
+</div>
+}
+
+@if (showDeleteAllModal) {
+<div class="modal-overlay">
+  <div class="modal-box">
+    <h3>Delete All Careers</h3>
+    <p>This will permanently delete <strong>ALL</strong> careers. This cannot be undone.</p>
+    <div class="modal-actions">
+      <button class="btn cancel" (click)="cancelDeleteAll()">Cancel</button>
+      <button class="btn delete" (click)="confirmDeleteAll()">Yes, Delete All</button>
+    </div>
+  </div>
+</div>
+} -->
+
+<div class="top-header">
+  <h2>Career</h2>
+  <div class="action-buttons">
+    <button class="btn delete-all-btn" (click)="openDeleteAllModal()">
+      <i class="bi bi-trash3"></i> Delete All
+    </button>
+    <button class="btn add-btn" routerLink="/add-job-post">
+      <i class="bi bi-plus-lg"></i> Add Career
+    </button>
+  </div>
+</div>
+
+<div class="table-wrapper">
+  <table>
+    <thead>
+      <tr>
+        <th></th>
+        <th>Title</th>
+        <th>Job Type</th>
+        <th>Location</th>
+        <th>Experience</th>
+        <th>Salary</th>
+        <th>Openings</th>
+        <th>Applications</th>
+
+        <th class="status-header">
+          <div class="status-inline">
+            <span>Status</span>
+            <select (change)="onStatusFilterChange($event)">
+              <option value="">All</option>
+              <option value="Open">Open</option>
+              <option value="Closed">Closed</option>
+              <option value="Scheduled">Scheduled</option>
+            </select>
+          </div>
+        </th>
+
+        <th>Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      @for (career of filteredCareers; track career._id) {
+      <tr>
+
+        <td></td>
+        <td>{{ career.title }}</td>
+        <td>{{ career.jobType }}</td>
+        <td>{{ career.city }}, {{ career.state }}</td>
+        <td>{{ career.experienceLevel }}</td>
+        <td>{{ career.minCTC }}k – {{ career.maxCTC }}k</td>
+        <td>{{ career.openings }}</td>
+
+        <td>
+          <span class="app-count"
+                (click)="viewApplications(career._id)">
+            {{ career.applicantsCount || 0 }}
+          </span>
+        </td>
+
+        <td>{{ career.status }}</td>
+
+        <td class="actions">
+          <i class="bi bi-pencil-square"
+             (click)="edit(career._id)"></i>
+
+          <i class="bi bi-trash"
+             (click)="openDeleteModal(career._id)"></i>
+        </td>
+
+      </tr>
+      }
+    </tbody>
+  </table>
+</div>
+
+<!-- APPLICATION MODAL -->
+@if (showApplicationsModal) {
+<div class="modal-overlay" (click)="showApplicationsModal=false">
+
+  <div class="modal-box large"
+       (click)="$event.stopPropagation()">
+
+    <div class="modal-header">
+      <h3>Applications</h3>
+      <span class="close-btn"
+            (click)="showApplicationsModal=false">&times;</span>
+    </div>
+
+    <app-application
+      [careerId]="selectedCareerId">
+    </app-application>
+
+  </div>
+</div>
+}

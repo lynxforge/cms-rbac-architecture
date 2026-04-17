@@ -3,158 +3,214 @@
   <!-- HEADER -->
   <div class="page-header">
     <div class="left">
-      <i class="bi bi-arrow-left"></i>
+      <i class="bi bi-arrow-left" (click)="onCancel()"></i>
       <h2>Add New</h2>
     </div>
 
     <div class="right">
-      <button class="btn cancel">Cancel</button>
-      <button class="btn publish">Publish</button>
+      <button class="btn cancel" type="button" (click)="onCancel()">Cancel</button>
+      <button 
+        class="btn publish" 
+        type="button" 
+        (click)="onSubmit()"
+        [disabled]="isSubmitting()">
+        {{ isSubmitting() ? 'Publishing...' : 'Publish' }}
+      </button>
     </div>
   </div>
 
   <div class="content">
 
     <div class="form-card">
+      <form [formGroup]="form">
 
-      <!-- PROFILE -->
-      <div class="profile-row">
-       
-        <div class="avatar"></div>
+        <!-- PROFILE -->
+        <div class="profile-row">
 
-        <div class="upload-info">
-          <button class="upload-btn">Upload profile</button>
-          <p>JPG, or PNG Max size of 800K</p>
-           <!-- DROPDOWN MENU -->
-    <div class="upload-menu" *ngIf="showMenu">
-      <button class="menu-btn">Upload new profile</button>
-      <button class="menu-btn delete">Delete</button>
-    </div>
+          <div class="avatar" [style.background-image]="uploadedFile() ? 'url(' + uploadedFile()!.preview + ')' : 'none'">
+            @if (!uploadedFile()) {
+              <i class="bi bi-person"></i>
+            }
+          </div>
+
+          <div class="upload-info">
+            <input 
+              type="file" 
+              id="profileImageInput"
+              accept="image/jpeg,image/png,image/webp"
+              (change)="onFileSelect($event)"
+              style="display: none;">
+            
+            <button 
+              class="upload-btn" 
+              type="button"
+              (click)="uploadedFile() ? toggleUploadMenu() : triggerFileInput()">
+              {{ uploadedFile() ? 'Change profile' : 'Upload profile' }}
+            </button>
+            <p>JPG, PNG, or WEBP. Max size of 800K</p>
+            
+            <!-- DROPDOWN MENU -->
+            @if (showMenu()) {
+              <div class="upload-menu">
+                <button class="menu-btn" type="button" (click)="triggerFileInput()">Upload new profile</button>
+                <button class="menu-btn delete" type="button" (click)="deleteUploadedFile()">Delete</button>
+              </div>
+            }
+          </div>
         </div>
-      </div>
 
-      <!-- CLIENT NAME -->
-      <div class="form-group">
-        <label>Client name <span>*</span></label>
-        <input type="text" placeholder="Enter name" />
-      </div>
-
-      <!-- DESIGNATION + COMPANY -->
-      <div class="form-row two-col">
+        <!-- CLIENT NAME -->
         <div class="form-group">
-          <label>Designation</label>
-          <input type="text" placeholder="Enter designation" />
+          <label>Client name <span class="required">*</span></label>
+          <input 
+            type="text" 
+            placeholder="Enter name" 
+            formControlName="clientName"
+            [class.error]="isFieldInvalid('clientName')" />
+          @if (getFieldError('clientName')) {
+            <span class="error-message">{{ getFieldError('clientName') }}</span>
+          }
         </div>
 
+        <!-- DESIGNATION + COMPANY -->
+        <div class="form-row two-col">
+          <div class="form-group">
+            <label>Designation <span class="required">*</span></label>
+            <input 
+              type="text" 
+              placeholder="Enter designation" 
+              formControlName="designation"
+              [class.error]="isFieldInvalid('designation')" />
+            @if (getFieldError('designation')) {
+              <span class="error-message">{{ getFieldError('designation') }}</span>
+            }
+          </div>
+
+          <div class="form-group">
+            <label>Company name (Optional)</label>
+            <input 
+              type="text" 
+              placeholder="Enter company name" 
+              formControlName="companyName" />
+          </div>
+        </div>
+
+        <!-- SLUG -->
         <div class="form-group">
-          <label>Company name (Optional)</label>
-          <input type="text" placeholder="Enter company name" />
-        </div>
-      </div>
-
-      <!-- SLUG -->
-      <div class="form-group">
-        <label>Slug</label>
-        <input type="text" placeholder="Slug xyz" />
-      </div>
-
-      <!-- PROJECTS -->
-      <div class="form-group">
-        <label>Projects <span>*</span></label>
-        <select>
-          <option>Select projects</option>
-          <option> Project name </option>
-        </select>
-      </div>
-
-      <!-- DESCRIPTION -->
-      <div class="form-group">
-        <!-- <label>Description</label> -->
-
-        <!-- <div class="editor-toolbar">
-          <span>Paragraph</span>
-          <i class="bi bi-type-bold"></i>
-          <i class="bi bi-type-italic"></i>
-          <i class="bi bi-type-underline"></i>
-          <i class="bi bi-list-ul"></i>
-          <i class="bi bi-list-ol"></i>
-          <i class="bi bi-link-45deg"></i>
-          <i class="bi bi-image"></i>
-          <i class="bi bi-grid"></i>
-          <i class="bi bi-three-dots"></i>
-        </div> --><div class="description-wrapper">
-  <label class="desc-label">Description</label>
-
-  <div class="editor-container">
-    <!-- Toolbar -->
-    <div class="editor-toolbar">
-      <div class="toolbar-left">
-        <div class="dropdown">
-          <span>Paragraph</span>
-          <i class="bi bi-chevron-down"></i>
+          <label>Slug <span class="required">*</span></label>
+          <input 
+            type="text" 
+            placeholder="slug-xyz" 
+            formControlName="slug"
+            [class.error]="isFieldInvalid('slug')" />
+          @if (getFieldError('slug')) {
+            <span class="error-message">{{ getFieldError('slug') }}</span>
+          }
+          <small class="helper-text">Only lowercase letters, numbers, and hyphens allowed</small>
         </div>
 
-        <div class="divider"></div>
+        <!-- PROJECTS -->
+        <div class="form-group">
+          <label>Projects <span class="required">*</span></label>
+          <select 
+            formControlName="projects"
+            [class.error]="isFieldInvalid('projects')">
+            <option value="" disabled>Select projects</option>
+            @for (project of projects; track project.id) {
+              <option [value]="project.id">{{ project.name }}</option>
+            }
+          </select>
+          @if (getFieldError('projects')) {
+            <span class="error-message">{{ getFieldError('projects') }}</span>
+          }
+        </div>
 
-        <button><b>B</b></button>
-        <button><i>I</i></button>
-        <button><u>U</u></button>
+        <!-- DESCRIPTION -->
+        <div class="form-group">
+          <div class="description-wrapper">
+            <label class="desc-label">Description <span class="required">*</span></label>
 
-        <div class="divider"></div>
+            <div class="editor-container">
+              <!-- Toolbar -->
+              <div class="editor-toolbar">
+                <div class="toolbar-left">
+                  <div class="dropdown">
+                    <span>Paragraph</span>
+                    <i class="bi bi-chevron-down"></i>
+                  </div>
 
-        <button><i class="bi bi-list-ul"></i></button>
-        <button><i class="bi bi-list-ol"></i></button>
-        <button><i class="bi bi-text-left"></i></button>
+                  <div class="divider"></div>
 
-        <div class="divider"></div>
+                  <button type="button"><b>B</b></button>
+                  <button type="button"><i>I</i></button>
+                  <button type="button"><u>U</u></button>
 
-        <button><i class="bi bi-link-45deg"></i></button>
-        <button><i class="bi bi-image"></i></button>
-        <button><i class="bi bi-grid-3x3-gap"></i></button>
-      </div>
+                  <div class="divider"></div>
 
-      <button class="more-btn">
-        <i class="bi bi-three-dots"></i>
-      </button>
+                  <button type="button"><i class="bi bi-list-ul"></i></button>
+                  <button type="button"><i class="bi bi-list-ol"></i></button>
+                  <button type="button"><i class="bi bi-text-left"></i></button>
+
+                  <div class="divider"></div>
+
+                  <button type="button"><i class="bi bi-link-45deg"></i></button>
+                  <button type="button"><i class="bi bi-image"></i></button>
+                  <button type="button"><i class="bi bi-grid-3x3-gap"></i></button>
+                </div>
+
+                <button class="more-btn" type="button">
+                  <i class="bi bi-three-dots"></i>
+                </button>
+              </div>
+
+              <!-- Textarea -->
+              <textarea 
+                placeholder="Write description..." 
+                class="editor-textarea"
+                formControlName="description"
+                [class.error]="isFieldInvalid('description')"></textarea>
+
+              <div class="word-count">Word count: {{ wordCount() }}</div>
+              @if (getFieldError('description')) {
+                <span class="error-message">{{ getFieldError('description') }}</span>
+              }
+            </div>
+          </div>
+        </div>
+
+      </form>
     </div>
 
-    <!-- Textarea -->
-    <textarea
-      placeholder="Write description..."
-      class="editor-textarea"
-    ></textarea>
-
-    <div class="word-count">Word count : 0</div>
-  </div>
-</div>
-
-
-        <!-- <textarea placeholder="Write description..."></textarea>
-        <div class="word-count">Word count : 0</div> -->
-      </div>
-
-    </div>
+    <!-- RIGHT CARD -->
     <div class="right-card">
-  <div class="form-group">
-    <label>Status <span class="required">*</span></label>
-    <select [(ngModel)]="selectedProject">
-      <option value="" disabled>Select status</option>
-      <option *ngFor="let project of projects" [value]="project.name">
-        {{ project.name }}
-      </option>
-    </select>
-  </div>
-  <div class="form-group">
-    <label>Publish date <span class="required">*</span></label>
-    <input
-      type="datetime-local"
-      [(ngModel)]="publishDate"
-    />
-  </div>
+      <form [formGroup]="form">
+        
+        <div class="form-group">
+          <label>Status <span class="required">*</span></label>
+          <select formControlName="status">
+            @for (status of statusOptions; track status.value) {
+              <option [value]="status.value">{{ status.label }}</option>
+            }
+          </select>
+        </div>
 
+        <div class="form-group">
+          <label>Publish date 
+            @if (form.get('status')?.value === 'Scheduled') {
+              <span class="required">*</span>
+            }
+          </label>
+          <input 
+            type="datetime-local" 
+            formControlName="publishDate"
+            [class.error]="isFieldInvalid('publishDate')" />
+          @if (getFieldError('publishDate')) {
+            <span class="error-message">{{ getFieldError('publishDate') }}</span>
+          }
+        </div>
+
+      </form>
+    </div>
+
+  </div>
 </div>
-
-
-  </div>
-</div>
-

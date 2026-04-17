@@ -1,31 +1,236 @@
-import { Component } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
+import { ReactiveFormsModule, FormBuilder, Validators, FormGroup } from '@angular/forms';
+import { Router } from '@angular/router';
+import { ClientInsightService } from '../../../apiservice/client-insight.service';
+
+interface Project {
+  id: string;
+  name: string;
+}
+
+interface UploadedFile {
+  file: File;
+  preview: string;
+}
 
 @Component({
   selector: 'app-add-insight',
   standalone: true,
-  imports: [
-    CommonModule,
-    FormsModule
-  ],
+  imports: [CommonModule, ReactiveFormsModule],
   templateUrl: './add-insight.component.html',
   styleUrl: './add-insight.component.scss'
 })
-export class AddInsightComponent {
-projects = [
-    { id: 1, name: 'Website Development' },
-    { id: 2, name: 'Mobile App Design' },
-    { id: 3, name: 'CRM Dashboard' },
-    { id: 4, name: 'E-commerce Platform' }
+export class AddInsightComponent implements OnInit {
+  form!: FormGroup;
+  
+  // Signals for reactive state management
+  showMenu = signal(false);
+  uploadedFile = signal<UploadedFile | null>(null);
+  isSubmitting = signal(false);
+  wordCount = signal(0);
+  
+  projects: Project[] = [
+    { id: '65a1', name: 'Website Development' },
+    { id: '65a2', name: 'Mobile App Design' },
+    { id: '65a3', name: 'CRM Dashboard' }
   ];
 
-  selectedProject = '';
-  publishDate = '';
-  showMenu = false;
+  statusOptions = [
+    { value: 'Draft', label: 'Draft' },
+    { value: 'Published', label: 'Published' },
+    { value: 'Scheduled', label: 'Scheduled' }
+  ];
 
-toggleMenu() {
-  this.showMenu = !this.showMenu;
-}
-}
+  constructor(
+    private fb: FormBuilder,
+    private service: ClientInsightService,
+    private router: Router
+  ) {
+    this.initializeForm();
+  }
 
+  ngOnInit(): void {
+    this.setupDescriptionListener();
+  }
+
+  private initializeForm(): void {
+    this.form = this.fb.group({
+      clientName: ['', [Validators.required, Validators.minLength(2)]],
+      designation: ['', [Validators.required]],
+      companyName: [''],
+      slug: ['', [Validators.required, Validators.pattern(/^[a-z0-9-]+$/)]],
+      projects: ['', [Validators.required]],
+      description: ['', [Validators.required, Validators.minLength(10)]],
+      status: ['Draft', [Validators.required]],
+      publishDate: ['']
+    });
+
+    // Auto-generate slug from client name
+    this.form.get('clientName')?.valueChanges.subscribe(value => {
+      if (value && !this.form.get('slug')?.dirty) {
+        const slug = this.generateSlug(value);
+        this.form.patchValue({ slug }, { emitEvent: false });
+      }
+    });
+
+    // Validate publish date for scheduled status
+    this.form.get('status')?.valueChanges.subscribe(status => {
+      const publishDateControl = this.form.get('publishDate');
+      if (status === 'Scheduled') {
+        publishDateControl?.setValidators([Validators.required]);
+      } else {
+        publishDateControl?.clearValidators();
+      }
+      publishDateControl?.updateValueAndValidity();
+    });
+  }
+
+  private setupDescriptionListener(): void {
+    this.form.get('description')?.valueChanges.subscribe(value => {
+      this.wordCount.set(this.countWords(value || ''));
+    });
+  }
+
+  private generateSlug(text: string): string {
+    return text
+      .toLowerCase()
+      .trim()
+      .replace(/[^\w\s-]/g, '')
+      .replace(/\s+/g, '-')
+      .replace(/-+/g, '-');
+  }
+
+  private countWords(text: string): number {
+    return text.trim().split(/\s+/).filter(word => word.length > 0).length;
+  }
+
+  onFileSelect(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    if (input.files && input.files.length > 0) {
+      const file = input.files[0];
+      
+      // Validate file type
+      const allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
+      if (!allowedTypes.includes(file.type)) {
+        alert('Please upload JPG, PNG, or WEBP files only');
+        return;
+      }
+
+      // Validate file size (800KB)
+      if (file.size > 800 * 1024) {
+        alert('File size must be less than 800KB');
+        return;
+      }
+
+      // Create preview
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        this.uploadedFile.set({
+          file,
+          preview: e.target?.result as string
+        });
+      };
+      reader.readAsDataURL(file);
+    }
+  }
+
+  deleteUploadedFile(): void {
+    this.uploadedFile.set(null);
+    this.showMenu.set(false);
+  }
+
+  toggleUploadMenu(): void {
+    this.showMenu.update(current => !current);
+  }
+
+  triggerFileInput(): void {
+    const fileInput = document.getElementById('profileImageInput') as HTMLInputElement;
+    fileInput?.click();
+  }
+
+  getFieldError(fieldName: string): string | null {
+    const control = this.form.get(fieldName);
+    if (control?.invalid && (control?.dirty || control?.touched)) {
+      if (control.errors?.['required']) {
+        return `${this.getFieldLabel(fieldName)} is required`;
+      }
+      if (control.errors?.['minlength']) {
+        return `${this.getFieldLabel(fieldName)} must be at least ${control.errors['minlength'].requiredLength} characters`;
+      }
+      if (control.errors?.['pattern']) {
+        return 'Slug must contain only lowercase letters, numbers, and hyphens';
+      }
+    }
+    return null;
+  }
+
+  private getFieldLabel(fieldName: string): string {
+    const labels: Record<string, string> = {
+      clientName: 'Client name',
+      designation: 'Designation',
+      slug: 'Slug',
+      projects: 'Projects',
+      description: 'Description',
+      status: 'Status',
+      publishDate: 'Publish date'
+    };
+    return labels[fieldName] || fieldName;
+  }
+
+  isFieldInvalid(fieldName: string): boolean {
+    const control = this.form.get(fieldName);
+    return !!(control?.invalid && (control?.dirty || control?.touched));
+  }
+
+  onCancel(): void {
+    if (confirm('Are you sure you want to cancel? All unsaved changes will be lost.')) {
+      this.router.navigate(['/client-insight']);
+    }
+  }
+
+  onSubmit(): void {
+    // Mark all fields as touched to show validation errors
+    Object.keys(this.form.controls).forEach(key => {
+      this.form.get(key)?.markAsTouched();
+    });
+
+    if (this.form.invalid) {
+      alert('Please fill in all required fields correctly');
+      return;
+    }
+
+    this.isSubmitting.set(true);
+
+    const formData = new FormData();
+
+    // Append form values
+    Object.entries(this.form.value).forEach(([key, value]) => {
+      if (value !== null && value !== undefined && value !== '') {
+        formData.append(key, value as string);
+      }
+    });
+
+    // Append profile image if uploaded
+    const uploadedFileData = this.uploadedFile();
+    if (uploadedFileData) {
+      formData.append('profileImage', uploadedFileData.file);
+    }
+
+    this.service.createInsight(formData).subscribe({
+      next: (res: any) => {
+        console.log('Created:', res);
+        alert('Client insight created successfully!');
+        this.router.navigate(['/client-insight']);
+      },
+      error: (err: any) => {
+        console.error('Error creating insight:', err);
+        alert(err?.error?.message || 'Error creating insight. Please try again.');
+        this.isSubmitting.set(false);
+      },
+      complete: () => {
+        this.isSubmitting.set(false);
+      }
+    });
+  }
+}

@@ -43,9 +43,17 @@
                     <a href="forgot-password">Forgot Password?</a>
                 </div>
 
-                <button class="login-btn text-black">
-                    Sign in
+                <button class="login-btn text-black" type="button" (click)="onLogin()" [disabled]="isLoading">
+                    @if (isLoading) { Please wait... } @else { Sign in }
                 </button>
+
+                @if (errorMsg) {
+                    <p class="error-text">{{ errorMsg }}</p>
+                }
+
+                @if (successMsg) {
+                    <p class="succes-text">{{ successMsg }}</p>
+                }
 
                 <div class="divider">
                     <hr />

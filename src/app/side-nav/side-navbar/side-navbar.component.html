@@ -1,69 +1,34 @@
-<div class="layout-container">
-  <aside
-    class="sidenav-wrapper"
-    [ngClass]="expanded ? 'expanded' : 'collapsed'"
-    (mouseenter)="onMouseEnter()"
-    (mouseleave)="onMouseLeave()"
-  >
-    <div class="logo-section">
-      <img
-        *ngIf="!expanded"
-        src="assets/Frame 1000003640.png"
-        alt=""
-        class="logo-small"
-      />
-      <img
-        *ngIf="expanded"
-        src="assets/Logo png 1.png"
-        alt=""
-        class="logo-full"
-      />
-    </div>
+<aside class="sidenav-wrapper" [ngClass]="expanded ? 'expanded' : 'collapsed'" (mouseenter)="onMouseEnter()"
+  (mouseleave)="onMouseLeave()">
+  <div class="logo-section">
+    <img *ngIf="!expanded" src="assets/Frame 1000003640.png" alt="" class="logo-small" />
+    <img *ngIf="expanded" src="assets/Logo png 1.png" alt="" class="logo-full" />
+  </div>
 
-    <mat-nav-list>
-      <ng-container *ngFor="let item of navItems">
+  <mat-nav-list>
+    <ng-container *ngFor="let item of navItems">
 
-        <div
-          class="sidenav-item"
-          [class.active]="item.expanded"
-          (click)="item.children ? toggle(item) : null"
-          [routerLink]="!item.children ? item.link : null"
-          routerLinkActive="active"
-        >
-          <mat-icon class="icon">{{ item.icon }}</mat-icon>
+      <div class="sidenav-item" [class.active]="item.expanded" (click)="item.children ? toggle(item) : null"
+        [routerLink]="!item.children ? item.link : null" routerLinkActive="active">
+        <mat-icon class="icon">{{ item.icon }}</mat-icon>
 
-          <span class="label" *ngIf="expanded">
-            {{ item.label }}
-          </span>
+        <span class="label" *ngIf="expanded">
+          {{ item.label }}
+        </span>
 
-          <mat-icon
-            class="arrow"
-            *ngIf="item.children && expanded"
-          >
-            {{ item.expanded ? 'expand_less' : 'expand_more' }}
-          </mat-icon>
-        </div>
+        <mat-icon class="arrow" *ngIf="item.children && expanded">
+          {{ item.expanded ? 'expand_less' : 'expand_more' }}
+        </mat-icon>
+      </div>
 
-        <div
-          class="submenu"
-          *ngIf="item.children && item.expanded && expanded"
-        >
-          <a
-            *ngFor="let child of item.children"
-            class="submenu-item"
-            [routerLink]="child.link"
-            routerLinkActive="submenu-active"
-          >
-            {{ child.label }}
-          </a>
-        </div>
+      <div class="submenu" *ngIf="item.children && item.expanded && expanded">
+        <a *ngFor="let child of item.children" class="submenu-item" [routerLink]="child.link"
+          routerLinkActive="submenu-active">
+          {{ child.label }}
+        </a>
+      </div>
 
-      </ng-container>
-    </mat-nav-list>
+    </ng-container>
+  </mat-nav-list>
 
-  </aside>
-
-  <main class="main-wrapper">
-    <router-outlet></router-outlet>
-  </main>
-</div>
+</aside>

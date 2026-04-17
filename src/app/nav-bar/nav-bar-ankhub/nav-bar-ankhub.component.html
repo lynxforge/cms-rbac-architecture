@@ -1,18 +1,14 @@
 <nav class="navbar" [ngClass]="{ 'expanded': sidenavExpanded }">
     <div class="navbar-left">
-  <div class="search-box">
-    <mat-icon class="search-icon">search</mat-icon>
-    <input
-      type="text"
-      placeholder="Search here..."
-      class="search-input"
-    />
-  </div>
-</div>
+        <div class="search-box">
+            <mat-icon class="search-icon">search</mat-icon>
+            <input type="text" placeholder="Search here..." class="search-input" />
+        </div>
+    </div>
 
 
     <div class="navbar-right">
-        <button class="icon-btn" (click)="openNotifications()">
+        <button mat-icon-button (click)="toggleNotification()">
             <mat-icon>notifications</mat-icon>
         </button>
 
@@ -23,11 +19,11 @@
             </button>
 
             <div class="dropdown-menu" *ngIf="dropdownOpen">
-                <a class="dropdown-item" routerLink="/profile">
+                <a class="dropdown-item" routerLink="/settings/profile-settings">
                     <mat-icon>person_outline</mat-icon>
                     Profile
                 </a>
-                <a class="dropdown-item" routerLink="/settings">
+                <a class="dropdown-item" routerLink="/settings/profile-settings">
                     <mat-icon>settings</mat-icon>
                     Settings
                 </a>
