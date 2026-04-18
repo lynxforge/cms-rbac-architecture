@@ -90,15 +90,16 @@
                 <td mat-cell *matCellDef="let row">{{ row.tags }}</td>
             </ng-container>
 
-            <ng-container matColumnDef="comments">
-                <th mat-header-cell *matHeaderCellDef>Comments</th>
-                <td mat-cell *matCellDef="let row" class="comment">{{ row.comments }}</td>
+            <ng-container matColumnDef="status">
+                <th mat-header-cell *matHeaderCellDef>Status</th>
+                <td mat-cell *matCellDef="let row">
+                    <strong>{{ row.status }}</strong>
+                </td>
             </ng-container>
 
             <ng-container matColumnDef="date">
                 <th mat-header-cell *matHeaderCellDef>Date</th>
                 <td mat-cell *matCellDef="let row">
-                    <strong>{{ row.status }}</strong><br />
                     <span class="date">{{ row.date }}</span>
                 </td>
             </ng-container>
@@ -106,9 +107,9 @@
             <ng-container matColumnDef="actions">
                 <th mat-header-cell *matHeaderCellDef></th>
                 <td mat-cell *matCellDef="let row" class="actions">
-                    <i class="bi bi-eye" [routerLink]="['/post/edit-post', row.title]"></i>
-                    <i class="bi bi-pencil" [routerLink]="['/post/edit-post', row.title]"></i>
-                    <i class="bi bi-trash text-danger"></i>
+                    <i class="bi bi-eye" (click)="editPost(row)"></i>
+                    <i class="bi bi-pencil" (click)="editPost(row)"></i>
+                    <i class="bi bi-trash text-danger" (click)="deletePost(row._id)"></i>
                 </td>
             </ng-container>
 

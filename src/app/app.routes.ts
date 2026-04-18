@@ -555,6 +555,7 @@ export const routes: Routes = [
       { path: 'pod-tags', loadComponent: () => import('./home/podcast-tags/pod-tags/pod-tags.component').then(m => m.PodTagsComponent) },
 
       { path: 'add-post', loadComponent: () => import('./home/post/add-post/add-post.component').then(m => m.AddPostComponent) },
+      { path: 'post/edit/:id', loadComponent: () => import('./home/post/add-post/add-post.component').then(m => m.AddPostComponent) },
       { path: 'all-post-grid', loadComponent: () => import('./home/post/all-post-grid/all-post-grid.component').then(m => m.AllPostGridComponent) },
       { path: 'all-post-list', loadComponent: () => import('./home/post/all-post-list/all-post-list.component').then(m => m.AllPostListComponent) },
       { path: 'comments-post', loadComponent: () => import('./home/post/comments-post/comments-post.component').then(m => m.CommentsPostComponent) },
