@@ -9,10 +9,10 @@
   <form [formGroup]="form" class="drawer-body">
 
     <label>Parent Category Name <span>*</span></label>
-    <input type="text" formControlName="parentCategory" />
-
+    <input type="text" formControlName="parentCategory" readonly />
+ 
     <label>Subcategory Name <span>*</span></label>
-    <input type="text" formControlName="subCategory" />
+    <input type="text" formControlName="subCategory" readonly />
 
     <label>Sub-subcategory Name <span>*</span></label>
     <input type="text" placeholder="Enter name" formControlName="subSubCategory" />
@@ -20,8 +20,8 @@
     <label>Status <span>*</span></label>
     <select formControlName="status">
       <option value="" disabled>Select status</option>
-      <option value="active">Active</option>
-      <option value="inactive">Inactive</option>
+      <option value="Active">Active</option>
+      <option value="Inactive">Inactive</option>
     </select>
 
     <label>Description</label>

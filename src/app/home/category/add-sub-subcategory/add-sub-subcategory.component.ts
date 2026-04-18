@@ -47,7 +47,7 @@ export class AddSubSubcategoryComponent {
 
     const payload = {
       name: this.form.value.subSubCategory,
-      status: this.form.value.status === 'active' ? 'Active' : 'Inactive',
+      status: this.form.value.status,
       description: this.form.value.description,
       parentId: this.data.subCategory._id
     };

@@ -80,6 +80,10 @@ export class PostCategoryComponent implements OnInit {
         category: item
       }
     });
+
+    ref.afterClosed().subscribe(res => {
+      if (res) this.loadCategories();
+    });
   }
 
   openAddSubSubCategory(item: any) {

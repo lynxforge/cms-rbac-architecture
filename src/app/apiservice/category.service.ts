@@ -11,6 +11,10 @@ export class CategoryService {
         return this.http.get(this.api);
     }
 
+    getById(id: string) {
+        return this.http.get(`${this.api}/${id}`);
+    }
+
     create(data: any) {
         return this.http.post(this.api, data);
     }
@@ -21,5 +25,9 @@ export class CategoryService {
 
     delete(id: string) {
         return this.http.delete(`${this.api}/${id}`);
+    }
+
+    bulkDelete(ids: string[]) {
+        return this.http.request('delete', `${this.api}/bulk`, { body: { ids } });
     }
 }
