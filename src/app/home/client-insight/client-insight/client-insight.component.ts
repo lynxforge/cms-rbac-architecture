@@ -1,8 +1,9 @@
-import { Component, OnInit, signal, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ReactiveFormsModule, FormControl } from '@angular/forms';
+import { Component, computed, OnInit, signal } from '@angular/core';
+import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ClientInsightService } from '../../../apiservice/client-insight.service';
+
 
 interface ClientInsight {
   _id: string;
@@ -10,15 +11,10 @@ interface ClientInsight {
   designation: string;
   company: string;
   description: string;
-  status: 'Active' | 'Inactive';
+  status: 'Draft' | 'Published' | 'Scheduled';
   profileImage?: string;
   clientName?: string;
   companyName?: string;
-}
-
-interface FilterParams {
-  status?: string;
-  search?: string;
 }
 
 @Component({
@@ -29,32 +25,34 @@ interface FilterParams {
   styleUrl: './client-insight.component.scss'
 })
 export class ClientInsightComponent implements OnInit {
-  
-  // Signals for reactive state management
+
+  // STATE
   insights = signal<ClientInsight[]>([]);
   loading = signal(false);
   selectedInsights = signal<Set<string>>(new Set());
-  
-  // Filters
-  activeFilter = signal<'all' | 'active' | 'inactive'>('all');
+
+  // FILTERS
+  activeFilter = signal<'all' | 'draft' | 'published' | 'scheduled'>('all');
   searchQuery = signal('');
-  
-  // Computed values
+
+  // COMPUTED FILTERED DATA
   filteredInsights = computed(() => {
     const filter = this.activeFilter();
     const search = this.searchQuery().toLowerCase();
     let result = this.insights();
 
-    // Filter by status
-    if (filter === 'active') {
-      result = result.filter(i => i.status === 'Active');
-    } else if (filter === 'inactive') {
-      result = result.filter(i => i.status === 'Inactive');
+    // Status filter
+    if (filter === 'draft') {
+      result = result.filter(i => i.status === 'Draft');
+    } else if (filter === 'published') {
+      result = result.filter(i => i.status === 'Published');
+    } else if (filter === 'scheduled') {
+      result = result.filter(i => i.status === 'Scheduled');
     }
 
-    // Filter by search
+    // Search filter
     if (search) {
-      result = result.filter(i => 
+      result = result.filter(i =>
         i.name?.toLowerCase().includes(search) ||
         i.clientName?.toLowerCase().includes(search) ||
         i.designation?.toLowerCase().includes(search) ||
@@ -66,18 +64,21 @@ export class ClientInsightComponent implements OnInit {
     return result;
   });
 
+  // COUNTS
   totalCount = computed(() => this.insights().length);
-  activeCount = computed(() => this.insights().filter(i => i.status === 'Active').length);
-  inactiveCount = computed(() => this.insights().filter(i => i.status === 'Inactive').length);
-  
+  draftCount = computed(() => this.insights().filter(i => i.status === 'Draft').length);
+  publishedCount = computed(() => this.insights().filter(i => i.status === 'Published').length);
+  scheduledCount = computed(() => this.insights().filter(i => i.status === 'Scheduled').length);
+
+  // SELECT ALL CHECK
   allSelected = computed(() => {
     const filtered = this.filteredInsights();
     const selected = this.selectedInsights();
     return filtered.length > 0 && filtered.every(i => selected.has(i._id));
   });
 
-  // Form controls for individual status changes
-  statusControls = new Map<string, FormControl<'Active' | 'Inactive'>>();
+  // STATUS CONTROLS
+  statusControls = new Map<string, FormControl<'Draft' | 'Published' | 'Scheduled'>>();
 
   constructor(
     private service: ClientInsightService,
@@ -88,6 +89,7 @@ export class ClientInsightComponent implements OnInit {
     this.loadInsights();
   }
 
+  // LOAD DATA
   loadInsights(): void {
     this.loading.set(true);
 
@@ -95,10 +97,10 @@ export class ClientInsightComponent implements OnInit {
       next: (res: any) => {
         const insightsData = (res.insights || []).map((insight: any) => ({
           ...insight,
-          name: insight.clientName || insight.name,
-          company: insight.companyName || insight.company || '-'
+          name: insight.clientName,
+          company: insight.companyName || '-'
         }));
-        
+
         this.insights.set(insightsData);
         this.initializeStatusControls(insightsData);
         this.loading.set(false);
@@ -111,24 +113,31 @@ export class ClientInsightComponent implements OnInit {
     });
   }
 
+  // INIT STATUS CONTROLS
   private initializeStatusControls(insights: ClientInsight[]): void {
+    this.statusControls.clear();
+
     insights.forEach(insight => {
-      const control = new FormControl<'Active' | 'Inactive'>(insight.status, { nonNullable: true });
-      
-      // Subscribe to changes
+      const control = new FormControl<'Draft' | 'Published' | 'Scheduled'>(
+        insight.status,
+        { nonNullable: true }
+      );
+
       control.valueChanges.subscribe(newStatus => {
         this.updateInsightStatus(insight._id, newStatus);
       });
-      
+
       this.statusControls.set(insight._id, control);
     });
   }
 
-  getStatusControl(insightId: string): FormControl<'Active' | 'Inactive'> {
-    return this.statusControls.get(insightId) || new FormControl<'Active' | 'Inactive'>('Active', { nonNullable: true });
+  getStatusControl(insightId: string): FormControl<'Draft' | 'Published' | 'Scheduled'> {
+    return this.statusControls.get(insightId)
+      || new FormControl<'Draft'>('Draft', { nonNullable: true });
   }
 
-  setFilter(filter: 'all' | 'active' | 'inactive'): void {
+  // FILTER
+  setFilter(filter: 'all' | 'draft' | 'published' | 'scheduled'): void {
     this.activeFilter.set(filter);
   }
 
@@ -137,138 +146,110 @@ export class ClientInsightComponent implements OnInit {
     this.searchQuery.set(input.value);
   }
 
+  // SELECT LOGIC
   toggleSelectAll(): void {
     const filtered = this.filteredInsights();
-    const selected = this.selectedInsights();
-    
-    if (this.allSelected()) {
-      // Deselect all
-      const newSelected = new Set(selected);
-      filtered.forEach(i => newSelected.delete(i._id));
-      this.selectedInsights.set(newSelected);
-    } else {
-      // Select all
-      const newSelected = new Set(selected);
-      filtered.forEach(i => newSelected.add(i._id));
-      this.selectedInsights.set(newSelected);
-    }
-  }
-
-  toggleSelectInsight(insightId: string): void {
     const selected = new Set(this.selectedInsights());
-    if (selected.has(insightId)) {
-      selected.delete(insightId);
+
+    if (this.allSelected()) {
+      filtered.forEach(i => selected.delete(i._id));
     } else {
-      selected.add(insightId);
+      filtered.forEach(i => selected.add(i._id));
     }
+
     this.selectedInsights.set(selected);
   }
 
-  isSelected(insightId: string): boolean {
-    return this.selectedInsights().has(insightId);
+  toggleSelectInsight(id: string): void {
+    const selected = new Set(this.selectedInsights());
+
+    if (selected.has(id)) selected.delete(id);
+    else selected.add(id);
+
+    this.selectedInsights.set(selected);
   }
 
-  updateInsightStatus(id: string, newStatus: 'Active' | 'Inactive'): void {
+  isSelected(id: string): boolean {
+    return this.selectedInsights().has(id);
+  }
+
+  // UPDATE STATUS
+  updateInsightStatus(id: string, newStatus: 'Draft' | 'Published' | 'Scheduled'): void {
     this.service.updateInsight(id, { status: newStatus }).subscribe({
       next: () => {
-        console.log('Status updated successfully');
-        // Update local state
-        this.insights.update(insights => 
+        this.insights.update(insights =>
           insights.map(i => i._id === id ? { ...i, status: newStatus } : i)
         );
       },
       error: (err) => {
         console.error('Error updating status:', err);
-        alert('Failed to update status. Please try again.');
-        // Revert the control value
+        alert('Failed to update status');
+
         const control = this.statusControls.get(id);
-        const currentInsight = this.insights().find(i => i._id === id);
-        if (control && currentInsight) {
-          control.setValue(currentInsight.status, { emitEvent: false });
+        const original = this.insights().find(i => i._id === id);
+
+        if (control && original) {
+          control.setValue(original.status, { emitEvent: false });
         }
       }
     });
   }
 
+  // VIEW / EDIT
   viewInsight(insight: ClientInsight): void {
-    // Navigate to view page
     this.router.navigate(['/client-insight', insight._id]);
   }
 
   editInsight(insight: ClientInsight): void {
-    // Navigate to edit page
     this.router.navigate(['/client-insight/edit', insight._id]);
   }
 
+  // DELETE SINGLE
   deleteInsight(insight: ClientInsight): void {
-    if (!confirm(`Are you sure you want to delete "${insight.name}"? This action cannot be undone.`)) {
-      return;
-    }
+    if (!confirm(`Delete "${insight.name}"?`)) return;
 
     this.service.deleteInsight(insight._id).subscribe({
       next: () => {
-        console.log('Insight deleted successfully');
-        alert('Insight deleted successfully');
+        alert('Deleted successfully');
         this.loadInsights();
       },
       error: (err) => {
-        console.error('Error deleting insight:', err);
-        alert('Failed to delete insight. Please try again.');
+        console.error(err);
+        alert('Delete failed');
       }
     });
   }
 
+  // DELETE MULTIPLE (BULK)
   deleteSelected(): void {
     const selected = Array.from(this.selectedInsights());
+
     if (selected.length === 0) {
-      alert('Please select at least one insight to delete');
+      alert('Please select at least one insight');
       return;
     }
 
-    if (!confirm(`Are you sure you want to delete ${selected.length} insight(s)? This action cannot be undone.`)) {
-      return;
-    }
+    if (!confirm(`Delete ${selected.length} insights?`)) return;
 
-    // Delete all selected insights
-    let successCount = 0;
-    let errorCount = 0;
-
-    selected.forEach((id, index) => {
-      this.service.deleteInsight(id).subscribe({
-        next: () => {
-          successCount++;
-          if (index === selected.length - 1) {
-            this.handleBulkDeleteComplete(successCount, errorCount);
-          }
-        },
-        error: () => {
-          errorCount++;
-          if (index === selected.length - 1) {
-            this.handleBulkDeleteComplete(successCount, errorCount);
-          }
-        }
-      });
+    this.service.bulkDelete(selected).subscribe({
+      next: () => {
+        alert(`${selected.length} insights deleted`);
+        this.selectedInsights.set(new Set());
+        this.loadInsights();
+      },
+      error: (err: any) => {
+        console.error(err);
+        alert('Bulk delete failed');
+      }
     });
   }
 
-  private handleBulkDeleteComplete(successCount: number, errorCount: number): void {
-    if (successCount > 0) {
-      alert(`${successCount} insight(s) deleted successfully`);
-      this.selectedInsights.set(new Set());
-      this.loadInsights();
-    }
-    if (errorCount > 0) {
-      alert(`Failed to delete ${errorCount} insight(s)`);
-    }
-  }
-
+  // NAVIGATION
   navigateToAdd(): void {
-    this.router.navigate(['/client-insight/add']);
+    this.router.navigate(['/add-insight']);
   }
 
   exportData(): void {
-    // Implement export functionality
-    console.log('Export functionality to be implemented');
-    alert('Export feature coming soon!');
+    alert('Export coming soon!');
   }
 }
