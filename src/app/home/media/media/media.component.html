@@ -1,100 +1,94 @@
 <div class="top-header">
-    <h2>Media  </h2>
-    <div class="action-buttons">
-        <div class="view-toggle">
- 
-<div class="list-box">
-  <span class="list-icon">
-    <span></span>
-    <span></span>
-    <span></span>
-  </span>
-</div>
-  <a href="career-grid" class="grid-icon">
-    <span></span>
-    <span></span>
-    <span></span>
-    <span></span>
-</a>
- 
-</div>
+  <h2>Media</h2>
+  <div class="action-buttons">
+    <div class="view-toggle">
+      <a routerLink="/media" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+        <i class="bi bi-list"></i>
+      </a>
 
-  <button class="btn export-btn">
-    <i class="bi bi-upload"></i>
-    Export
-    <i class="bi bi-chevron-down"></i>
-  </button>
-  
-  <button class="btn add-btn">
-    <i class="bi bi-plus-lg"></i>
-    
-    <a href="" class="add-user-link" >Add Media </a>
-    
-  </button>
-</div>
-  </div>
-
- <div class="tabs-row">
-    <div class="tabs">
-      <span class="active">All Users (34)</span>
-       <span class="divider">|</span>
-      <span class="adm">Administrator (21)</span>
-       <span class="divider">|</span>
-      <span class="adm">Author (34)</span>
-      <span class="divider">|</span>
-      <span class="adm">Contributor (3)</span>
-       <span class="divider">|</span>
-      <span class="adm">Subscriber (21)</span>
-      
+      <a routerLink="/media-two" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+        <i class="bi bi-grid"></i>
+      </a>
     </div>
-    <div class="tab-actions">
-            <button class="icon-action">
-                <i class="bi bi-search"></i>
-                <span class="icon">
-                    <svg width="18" height="18" viewBox="0 0 24 24">
 
-                        <line x1="4" y1="6" x2="20" y2="6" stroke="#0e162b" stroke-width="2" stroke-linecap="round" />
+    <button class="btn export-btn">
+      <i class="bi bi-upload"></i>
+      Export
+      <i class="bi bi-chevron-down"></i>
+    </button>
 
-                        <line x1="7" y1="12" x2="18" y2="12" stroke="#0e162b" stroke-width="2" stroke-linecap="round" />
+    <button class="btn add-btn" routerLink="/add-image">
+      <i class="bi bi-plus-lg"></i>
+      Add Media
+    </button>
 
-                        <line x1="10" y1="18" x2="16" y2="18" stroke="#0e162b" stroke-width="2"
-                            stroke-linecap="round" />
-                    </svg>
-                </span>
-            </button>
-
-            <button class="icon-action">
-                <i class="bi bi-arrow-down-up"></i>
-            </button>
-        </div>
   </div>
+</div>
 
-  
+@if (isLoading) { <div class="loading-state">Loading...</div> }
+@if (errorMsg) { <div class="error-box">{{ errorMsg }}</div> }
+
+<div class="tabs-row">
+  <div class="tabs">
+    <span class="active">All Users (34)</span>
+    <span class="divider">|</span>
+    <span class="adm">Administrator (21)</span>
+    <span class="divider">|</span>
+    <span class="adm">Author (34)</span>
+    <span class="divider">|</span>
+    <span class="adm">Contributor (3)</span>
+    <span class="divider">|</span>
+    <span class="adm">Subscriber (21)</span>
+
+  </div>
+  <div class="tab-actions">
+    <button class="icon-action">
+      <i class="bi bi-search"></i>
+      <span class="icon">
+        <svg width="18" height="18" viewBox="0 0 24 24">
+
+          <line x1="4" y1="6" x2="20" y2="6" stroke="#0e162b" stroke-width="2" stroke-linecap="round" />
+
+          <line x1="7" y1="12" x2="18" y2="12" stroke="#0e162b" stroke-width="2" stroke-linecap="round" />
+
+          <line x1="10" y1="18" x2="16" y2="18" stroke="#0e162b" stroke-width="2" stroke-linecap="round" />
+        </svg>
+      </span>
+    </button>
+
+    <button class="icon-action">
+      <i class="bi bi-arrow-down-up"></i>
+    </button>
+  </div>
+</div>
+
+
 <div class="file-table">
   <div class="table-header">
-  <div class="col checkbox">
-    <label class="custom-checkbox">
-      <input type="checkbox">
-      <span class="checkmark"></span>
-    </label>
+    <div class="col checkbox">
+      <label class="custom-checkbox">
+        <input type="checkbox">
+        <span class="checkmark"></span>
+      </label>
+    </div>
+
+    <div class="col title">Title</div>
+    <div class="col role">Role</div>
+    <div class="col actions"></div>
   </div>
 
-  <div class="col title">Title</div>
-  <div class="col role">Role</div>
-  <div class="col actions"></div>
-</div>
+  @for (item of files; track item._id) {
+  <div class="table-row">
 
-
-  <div class="table-row" *ngFor="let item of files">
     <div class="col checkbox">
       <input type="checkbox" />
     </div>
 
     <div class="col title">
-      <img src="assets/Female-logo.png" alt="img" />
+      <img [src]="item.image" alt="img" />
       <div class="text">
-        <p class="name">Image name</p>
-        <span>Imagename.png</span>
+        <p class="name">Media Image</p>
+        <span>{{ item.image }}</span>
       </div>
     </div>
 
@@ -103,10 +97,69 @@
     </div>
 
     <div class="col actions">
-      <i class="bi bi-download"></i>
-      <i class="bi bi-eye"></i>
-      <i class="bi bi-pencil"></i>
-      <i class="bi bi-trash text-danger"></i>
+      <i class="bi bi-download" (click)="downloadImage(item.image)"></i>
+      <!-- <i class="bi bi-eye"></i>
+      <i class="bi bi-pencil"></i> -->
+      <i class="bi bi-trash text-danger" (click)="deleteMedia(item._id)"></i>
+    </div>
+
+  </div>
+  }
+
+</div>
+
+<!-- @if (showApplicationsModal) {
+<div class="modal-overlay" (click)="showApplicationsModal=false">
+
+  <div class="modal-box large" (click)="$event.stopPropagation()">
+
+    <div class="modal-header">
+      <h3>Applications</h3>
+      <span class="close-btn" (click)="showApplicationsModal=false">&times;</span>
+    </div>
+
+    <app-application [careerId]="selectedCareerId">
+    </app-application>
+
+  </div>
+</div>
+}
+
+@if (showDeleteModal) {
+<div class="modal-overlay">
+  <div class="modal-box">
+    <h3>Delete Career</h3>
+    <p>Are you sure? This cannot be undone.</p>
+    <div class="modal-actions">
+      <button class="btn cancel" (click)="cancelDelete()">Cancel</button>
+      <button class="btn delete" (click)="confirmDelete()">Yes, Delete</button>
     </div>
   </div>
 </div>
+}
+
+@if (showBulkDeleteModal) {
+<div class="modal-overlay">
+  <div class="modal-box">
+    <h3>Delete Selected</h3>
+    <p>Delete <strong>{{ selectedIds.size }}</strong> career(s)? This cannot be undone.</p>
+    <div class="modal-actions">
+      <button class="btn cancel" (click)="cancelBulkDelete()">Cancel</button>
+      <button class="btn delete" (click)="confirmBulkDelete()">Yes, Delete</button>
+    </div>
+  </div>
+</div>
+}
+
+@if (showDeleteAllModal) {
+<div class="modal-overlay">
+  <div class="modal-box">
+    <h3>Delete All Careers</h3>
+    <p>This will permanently delete <strong>ALL</strong> careers. This cannot be undone.</p>
+    <div class="modal-actions">
+      <button class="btn cancel" (click)="cancelDeleteAll()">Cancel</button>
+      <button class="btn delete" (click)="confirmDeleteAll()">Yes, Delete All</button>
+    </div>
+  </div>
+</div>
+} -->

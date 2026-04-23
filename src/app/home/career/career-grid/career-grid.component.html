@@ -1,45 +1,57 @@
 <div class="top-header">
-  <h4>Career</h4>
+  <h2>Career</h2>
   <div class="action-buttons">
+
+    <div class="view-toggle">
+      <a routerLink="/career-list" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+        <i class="bi bi-list"></i>
+      </a>
+
+      <a routerLink="/career-grid" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+        <i class="bi bi-grid"></i>
+      </a>
+    </div>
+
     <button class="btn add-btn" routerLink="/add-job-post">
       <i class="bi bi-plus-lg"></i>
       Add Career
     </button>
+
   </div>
 </div>
 
 @if (isLoading) { <div class="loading-state">Loading...</div> }
-@if (errorMsg)  { <div class="error-box">{{ errorMsg }}</div> }
+@if (errorMsg) { <div class="error-box">{{ errorMsg }}</div> }
 
 <div class="container py-3">
   <div class="row g-4">
     @for (career of careers; track career._id) {
-      <div class="col-lg-4 col-md-6">
-        <div class="job-card">
-          <h5 class="title">{{ career.title }}</h5>
-          <p class="schedule">
-            {{ career.publishDate | date:'mediumDate' }} - {{ career.expiryDate | date:'mediumDate' }}
-          </p>
-          <ul class="meta">
-            <li><i class="bi bi-briefcase"></i> {{ career.experienceLevel }}</li>
-            <li><i class="bi bi-geo-alt"></i> {{ career.city }}, {{ career.state }}</li>
-          </ul>
-          <div class="badges">
-            <span class="badge">{{ career.jobType }}</span>
-            <span class="badge">{{ career.workLocationType }}</span>
-          </div>
-          <div class="salary">
-            @if (career.hideSalary) { Salary Hidden }
-            @else { {{ career.minCTC }}k - {{ career.maxCTC }}k }
-          </div>
-          <div class="footer">
-            <span class="status">{{ career.status }}</span>
-            <span>{{ career.openings }} Opening(s)</span>
-          </div>
+    <div class="col-lg-4 col-md-6">
+      <div class="job-card">
+        <h5 class="title">{{ career.title }}</h5>
+        <p class="schedule">
+          {{ career.publishDate | date:'mediumDate' }} - {{ career.expiryDate | date:'mediumDate' }}
+        </p>
+        <ul class="meta">
+          <li><i class="bi bi-briefcase"></i> {{ career.experienceLevel }}</li>
+          <li><i class="bi bi-geo-alt"></i> {{ career.city }}, {{ career.state }}</li>
+        </ul>
+        <div class="badges">
+          <span class="badge">{{ career.jobType }}</span>
+          <span class="badge">{{ career.workLocationType }}</span>
+        </div>
+        <div class="salary">
+          @if (career.hideSalary) { Salary Hidden }
+          @else { {{ career.minCTC }}k - {{ career.maxCTC }}k }
+        </div>
+        <div class="footer">
+          <span class="status">{{ career.status }}</span>
+          <span>{{ career.openings }} Opening(s)</span>
         </div>
       </div>
+    </div>
     } @empty {
-      <p style="text-align:center; padding:2rem;">No careers found.</p>
+    <p style="text-align:center; padding:2rem;">No careers found.</p>
     }
   </div>
 </div>

@@ -1,1 +1,21 @@
-<p>add-image works!</p>
+<div class="add-media-container">
+    <h2>Add Media</h2>
+
+    <div class="upload-box">
+        <input type="file" (change)="onFileSelect($event)" hidden #fileInput />
+
+        <button class="upload-btn" (click)="fileInput.click()">
+            Upload Image
+        </button>
+
+        @if (selectedFile) { <div>{{ selectedFile.name }}</div> }
+    </div>
+
+    <button class="submit-btn" (click)="uploadImage()" [disabled]="!selectedFile">
+        Submit
+    </button>
+
+    @if (successMsg) { <div class="success">{{ successMsg }}</div> }
+    @if (errorMsg) { <div class="error">{{ errorMsg }}</div> }
+
+</div>

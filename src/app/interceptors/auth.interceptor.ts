@@ -5,7 +5,7 @@ import { inject, PLATFORM_ID } from '@angular/core';
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
     const platformId = inject(PLATFORM_ID);
 
-    let token = null;
+    let token: string | null = null;
 
     if (isPlatformBrowser(platformId)) {
         token = sessionStorage.getItem('token');

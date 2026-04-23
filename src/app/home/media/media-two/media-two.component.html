@@ -1,38 +1,30 @@
 <div class="top-header">
-    <h2>Media  </h2>
-    <div class="action-buttons">
-        <div class="view-toggle">
- 
-<div class="list-box">
-  <span class="list-icon">
-    <span></span>
-    <span></span>
-    <span></span>
-  </span>
-</div>
-  <a href="career-grid" class="grid-icon">
-    <span></span>
-    <span></span>
-    <span></span>
-    <span></span>
-</a>
- 
-</div>
+  <h2>Media</h2>
+  <div class="action-buttons">
+    <div class="view-toggle">
+      <a routerLink="/media" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+        <i class="bi bi-list"></i>
+      </a>
 
-  <button class="btn export-btn">
-    <i class="bi bi-upload"></i>
-    Export
-    <i class="bi bi-chevron-down"></i>
-  </button>
-  
-  <button class="btn add-btn">
-    <i class="bi bi-plus-lg"></i>
-    
-    <a href=" add-image" class="add-user-link" >Add Media </a>
-    
-  </button>
-</div>
+      <a routerLink="/media-two" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+        <i class="bi bi-grid"></i>
+      </a>
+    </div>
+
+    <button class="btn export-btn">
+      <i class="bi bi-upload"></i>
+      Export
+      <i class="bi bi-chevron-down"></i>
+    </button>
+
+    <button class="btn add-btn">
+      <i class="bi bi-plus-lg"></i>
+
+      <a href="add-image" class="add-user-link">Add Media </a>
+
+    </button>
   </div>
+</div>
 
 <div class="gallery-container">
 
@@ -46,10 +38,10 @@
     <div class="actions">
 
       <button class="filter-btn">
-  <i class="bi bi-filters"></i>
-  <span>Filter</span>
-  <i class="bi bi-chevron-down"></i>
-</button>
+        <i class="bi bi-filters"></i>
+        <span>Filter</span>
+        <i class="bi bi-chevron-down"></i>
+      </button>
 
 
       <button>

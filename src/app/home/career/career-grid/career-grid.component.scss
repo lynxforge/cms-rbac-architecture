@@ -2,184 +2,53 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-top: 100px;
+
   h2 {
     font-size: 22px;
     font-weight: 600;
   }
 }
+
 .action-buttons {
   display: flex;
   gap: 12px;
   align-items: center;
 }
-// .view-toggle {
-//   display: flex;
-//   background: #ffffff;
-//   padding: 2px;
-//   border-radius: 9px;
-//   width: 80px;
-//   height: 40px;
-// }
-
-// .toggle-btn {
-//   width: 40px;
-//   height: 36px;
-//   border-radius: 8px;
-//   border: none;
-//   background: transparent;
-//   cursor: pointer;
-//   display: flex;
-//   align-items: center;
-//   justify-content: center;
-// }
-
-// .toggle-btn.active {
-//   background: white; // exact green
-// }
-
-// /* List icon */
-// .list-icon {
-//   width: 16px;
-//   height: 12px;
-//   position: relative;
- 
-
-//   &::before,
-//   &::after {
-//     content: '';
-//     position: absolute;
-//     left: 0;
-//     right: 0;
-//     height: 2px;
-//     background: #000;
-//     border-radius: 2px;
-//   }
-
-//   &::before {
-//     top: 0;
-//     box-shadow: 0 4px 0 #000, 0 8px 0 #000;
-//   }
-// }
 
 
-// /* GRID ICON */
-// .grid-icon {
-//   width: 12px;
-//   height: 12px;
-//   display: grid;
-//   grid-template-columns: repeat(2, 1fr);
-//   gap: 2px;
-//   margin-top: 9px;
-//   margin-left: 9px;
-//   margin-right: 9px;
-  
-// }
-
-// .grid-icon span {
-//   width: 7px;
-//   height: 7px;
-//   border: 2px solid #000;
-//   border-radius: 3px;
-//   background: transparent;
-//   color: #d7f54c; 
-// }
 .view-toggle {
   display: flex;
-  background: #ffffff;
-  padding: 2px;
-  border-radius: 9px;
-  width: 80px;
-  height: 40px;
+  background: #f1f3f6;
+  border-radius: 10px;
+  padding: 4px;
+
+  a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 8px 12px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: #555;
+
+    transition: all 0.25s ease;
+
+    i {
+      font-size: 16px;
+    }
+  }
+
+  a.active {
+    background: #b7df3a;
+    color: #000;
+    transform: scale(1.05);
+  }
+
+  a:hover {
+    background: #e9ecef;
+  }
 }
-
-// .toggle-btn {
-//   width: 40px;
-//   height: 36px;
-//   border-radius: 8px;
-//   border: none;
-//   background: transparent;
-//   cursor: pointer;
-//   display: flex;
-//   align-items: center;
-//   justify-content: center;
-// }
-
-// .toggle-btn.active {
-//   background: #d7f54c; // exact green
-// }
-
-// /* List icon */
-// .list-icon {
-//   width: 16px;
-//   height: 12px;
-//   position: relative;
- 
-
-//   &::before,
-//   &::after {
-//     content: '';
-//     position: absolute;
-//     left: 0;
-//     right: 0;
-//     height: 2px;
-//     background: #000;
-//     border-radius: 2px;
-//   }
-
-//   &::before {
-//     top: 0;
-//     box-shadow: 0 4px 0 #000, 0 8px 0 #000;
-//   }
-// }
-
-.list-box {
-  width: 35px;
-  height: 35px;
-  background: #d7f54c;
-  border-radius: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-/* ICON */
-.list-icon {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.list-icon span {
-  width: 15px;
-  height: 2px;
-  background: #000;
-  border-radius: 2px;
-  // display: block;
-}
-
-/* GRID ICON */
-.grid-icon {
-  width: 12px;
-  height: 12px;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 2px;
-  margin-top: 9px;
-  margin-left: 9px;
-  margin-right: 9px;
-}
-
-.grid-icon span {
-  width: 7px;
-  height: 7px;
-  border: 2px solid #000;
-  border-radius: 3px;
-//   box-sizing: border-box;
-  background: transparent;
-}
-
-
 
 .btn {
   display: inline-flex;
@@ -195,41 +64,21 @@
   transition: all 0.2s ease;
 }
 
-.export-btn {
-  color: #222;
-
-  i {
-    font-size: 16px;
-  }
-
-  &:hover {
-    background-color: #f5f5f5;
-  }
-}
-.add-user-link {
-  color: #000;
-  text-decoration: none; 
-}
 .add-btn {
   background-color: #d8f275;
   color: #000;
   border: none;
   font-weight: 600;
 
-
-  i {
-    font-size: 16px;
-  }
-
   &:hover {
     background-color: #cfee5e;
   }
 }
+
 .job-card {
   background: #fff;
   border-radius: 14px;
   padding: 18px;
-  // margin-top: 50px;
 }
 
 .title {

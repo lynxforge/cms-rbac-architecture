@@ -1,14 +1,22 @@
-<!-- <div class="top-header">
+<div class="top-header">
   <h2>Career</h2>
   <div class="action-buttons">
-    <button class="btn delete-all-btn" (click)="openDeleteAllModal()">
-      <i class="bi bi-trash3"></i>
-      Delete All
-    </button>
+
+    <div class="view-toggle">
+      <a routerLink="/career-list" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+        <i class="bi bi-list"></i>
+      </a>
+
+      <a routerLink="/career-grid" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+        <i class="bi bi-grid"></i>
+      </a>
+    </div>
+
     <button class="btn add-btn" routerLink="/add-job-post">
       <i class="bi bi-plus-lg"></i>
       Add Career
     </button>
+
   </div>
 </div>
 
@@ -19,7 +27,7 @@
   <table>
     <thead>
       <tr>
-        <th>
+        <th class="checkbox-col">
           <input type="checkbox" [checked]="isAllSelected" [indeterminate]="isIndeterminate"
             (change)="toggleAll($event)" />
         </th>
@@ -31,11 +39,10 @@
         <th>Openings</th>
         <th>Applications</th>
 
-        <th class="status-header">
-          <div class="status-inline">
-            <span>Status</span>
+        <th>
+          <div class="status-filter">
             <select (change)="onStatusFilterChange($event)">
-              <option value="">All</option>
+              <option value="">All Status</option>
               <option value="Open">Open</option>
               <option value="Closed">Closed</option>
               <option value="Scheduled">Scheduled</option>
@@ -43,27 +50,20 @@
           </div>
         </th>
 
-        <th>
-          @if (selectedIds.size > 0) {
-          <i class="bi bi-trash"
-             title="Delete Selected ({{ selectedIds.size }})"
-             (click)="openBulkDeleteModal()"
-             style="cursor:pointer; color:red; font-size:1.2rem;"></i>
-          } @else {
-          Actions
-          }
+        <th class="action-col">
+          <i class="bi bi-trash" [class.disabled]="selectedIds.size === 0"
+            (click)="selectedIds.size > 0 && openBulkDeleteModal()">
+          </i>
         </th>
       </tr>
     </thead>
 
     <tbody>
       @for (career of filteredCareers; track career._id) {
-      <tr>
+      <tr class="table-row">
 
-        <td>
-          <input type="checkbox"
-            [checked]="isSelected(career._id)"
-            (change)="toggleOne(career._id, $event)" />
+        <td class="checkbox-col">
+          <input type="checkbox" [checked]="isSelected(career._id)" (change)="toggleOne(career._id, $event)" />
         </td>
 
         <td>{{ career.title }}</td>
@@ -82,7 +82,7 @@
         <td>{{ career.openings }}</td>
 
         <td>
-          <span (click)="viewApplications(career._id)">
+          <span class="app-count" (click)="viewApplications(career._id)">
             {{ career.applicantsCount || 0 }}
           </span>
         </td>
@@ -90,13 +90,11 @@
         <td>{{ career.status }}</td>
 
         <td class="actions">
-          <i class="bi bi-pencil-square"
-             (click)="edit(career._id)"
-             title="Edit"></i>
+          <div class="action-icons">
+            <i class="bi bi-pencil-square" (click)="edit(career._id)" title="Edit"></i>
 
-          <i class="bi bi-trash"
-             (click)="openDeleteModal(career._id)"
-             title="Delete"></i>
+            <i class="bi bi-trash" (click)="openDeleteModal(career._id)" title="Delete"></i>
+          </div>
         </td>
 
       </tr>
@@ -104,6 +102,23 @@
     </tbody>
   </table>
 </div>
+
+@if (showApplicationsModal) {
+<div class="modal-overlay" (click)="showApplicationsModal=false">
+
+  <div class="modal-box large" (click)="$event.stopPropagation()">
+
+    <div class="modal-header">
+      <h3>Applications</h3>
+      <span class="close-btn" (click)="showApplicationsModal=false">&times;</span>
+    </div>
+
+    <app-application [careerId]="selectedCareerId">
+    </app-application>
+
+  </div>
+</div>
+}
 
 @if (showDeleteModal) {
 <div class="modal-overlay">
@@ -140,103 +155,6 @@
       <button class="btn cancel" (click)="cancelDeleteAll()">Cancel</button>
       <button class="btn delete" (click)="confirmDeleteAll()">Yes, Delete All</button>
     </div>
-  </div>
-</div>
-} -->
-
-<div class="top-header">
-  <h2>Career</h2>
-  <div class="action-buttons">
-    <button class="btn delete-all-btn" (click)="openDeleteAllModal()">
-      <i class="bi bi-trash3"></i> Delete All
-    </button>
-    <button class="btn add-btn" routerLink="/add-job-post">
-      <i class="bi bi-plus-lg"></i> Add Career
-    </button>
-  </div>
-</div>
-
-<div class="table-wrapper">
-  <table>
-    <thead>
-      <tr>
-        <th></th>
-        <th>Title</th>
-        <th>Job Type</th>
-        <th>Location</th>
-        <th>Experience</th>
-        <th>Salary</th>
-        <th>Openings</th>
-        <th>Applications</th>
-
-        <th class="status-header">
-          <div class="status-inline">
-            <span>Status</span>
-            <select (change)="onStatusFilterChange($event)">
-              <option value="">All</option>
-              <option value="Open">Open</option>
-              <option value="Closed">Closed</option>
-              <option value="Scheduled">Scheduled</option>
-            </select>
-          </div>
-        </th>
-
-        <th>Actions</th>
-      </tr>
-    </thead>
-
-    <tbody>
-      @for (career of filteredCareers; track career._id) {
-      <tr>
-
-        <td></td>
-        <td>{{ career.title }}</td>
-        <td>{{ career.jobType }}</td>
-        <td>{{ career.city }}, {{ career.state }}</td>
-        <td>{{ career.experienceLevel }}</td>
-        <td>{{ career.minCTC }}k – {{ career.maxCTC }}k</td>
-        <td>{{ career.openings }}</td>
-
-        <td>
-          <span class="app-count"
-                (click)="viewApplications(career._id)">
-            {{ career.applicantsCount || 0 }}
-          </span>
-        </td>
-
-        <td>{{ career.status }}</td>
-
-        <td class="actions">
-          <i class="bi bi-pencil-square"
-             (click)="edit(career._id)"></i>
-
-          <i class="bi bi-trash"
-             (click)="openDeleteModal(career._id)"></i>
-        </td>
-
-      </tr>
-      }
-    </tbody>
-  </table>
-</div>
-
-<!-- APPLICATION MODAL -->
-@if (showApplicationsModal) {
-<div class="modal-overlay" (click)="showApplicationsModal=false">
-
-  <div class="modal-box large"
-       (click)="$event.stopPropagation()">
-
-    <div class="modal-header">
-      <h3>Applications</h3>
-      <span class="close-btn"
-            (click)="showApplicationsModal=false">&times;</span>
-    </div>
-
-    <app-application
-      [careerId]="selectedCareerId">
-    </app-application>
-
   </div>
 </div>
 }

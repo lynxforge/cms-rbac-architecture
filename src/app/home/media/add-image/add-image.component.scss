@@ -1,0 +1,43 @@
+.add-media-container {
+    padding: 20px;
+
+    h2 {
+        margin-bottom: 20px;
+    }
+
+    .upload-box {
+        border: 2px dashed #ccc;
+        padding: 30px;
+        text-align: center;
+        border-radius: 10px;
+        margin-bottom: 20px;
+    }
+
+    .upload-btn {
+        background: #0e162b;
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+    }
+
+    .submit-btn {
+        background: green;
+        color: white;
+        padding: 10px 25px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+    }
+
+    .success {
+        color: green;
+        margin-top: 10px;
+    }
+
+    .error {
+        color: red;
+        margin-top: 10px;
+    }
+}

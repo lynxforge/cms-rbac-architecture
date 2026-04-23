@@ -49,6 +49,11 @@ export class SideNavbarComponent {
       link: '/dashboard'
     },
     {
+      label: 'Media',
+      icon: 'image',
+      link: '/media'
+    },
+    {
       label: 'Post',
       icon: 'article',
       expanded: true,
@@ -105,11 +110,6 @@ export class SideNavbarComponent {
       label: 'Announcement',
       icon: 'campaign',
       link: '/announcement'
-    },
-    {
-      label: 'Media',
-      icon: 'image',
-      link: '/media'
     },
     {
       label: 'Users',
