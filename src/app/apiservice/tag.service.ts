@@ -10,4 +10,16 @@ export class TagService {
     getAllTags() {
         return this.http.get<any[]>(this.api);
     }
+
+    createTag(data: any) {
+        return this.http.post(this.api, data);
+    }
+
+    updateTag(id: string, data: any) {
+        return this.http.put(`${this.api}/${id}`, data);
+    }
+
+    deleteTag(id: string) {
+        return this.http.delete(`${this.api}/${id}`);
+    }
 }

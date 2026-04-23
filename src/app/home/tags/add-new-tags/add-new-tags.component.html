@@ -1,1 +1,29 @@
-<p>add-new-tags works!</p>
+<div class="dialog-container">
+  <div class="dialog-header">
+    <h2>{{ isEditMode ? 'Edit Tags' : 'Add New Tags' }}</h2>
+    <button class="close-btn" (click)="cancel()">✕</button>
+  </div>
+
+  <form [formGroup]="tagForm">
+    <label>Tag Name <span>*</span></label>
+    <input type="text" placeholder="Enter name" formControlName="name" />
+
+    <label>Slug <span>*</span></label>
+    <input type="text" placeholder="Slug xyz" formControlName="slug" />
+    <p class="field-hint">
+      The "slug" is the URL-friendly version of the name. It is usually all lowercase and contains only letters, numbers and hyphens.
+    </p>
+
+    <label>Description</label>
+    <textarea rows="4" placeholder="Write description..." formControlName="description"></textarea>
+
+    <div class="dialog-footer">
+      <button type="button" class="cancel-btn" (click)="cancel()">Cancel</button>
+      <button type="button" class="save-btn" (click)="onSubmit()" [disabled]="isLoading">
+        Save
+      </button>
+    </div>
+
+    <p *ngIf="errorMsg" class="error-text">{{ errorMsg }}</p>
+  </form>
+</div>

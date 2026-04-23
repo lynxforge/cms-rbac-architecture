@@ -74,6 +74,10 @@
                 <p class="description">
                     {{ post.description }}
                 </p>
+                
+                <div class="tags-row" *ngIf="post.tagsList && post.tagsList.length > 0">
+                    <span class="grid-tag" *ngFor="let tag of post.tagsList">#{{ tag }}</span>
+                </div>
 
             </div>
 

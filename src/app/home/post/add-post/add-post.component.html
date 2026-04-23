@@ -157,8 +157,20 @@
           <input
             type="text"
             placeholder="Add tags"
+            (input)="onTagInput($event)"
             (keydown.enter)="addTag($event)"
           />
+
+          <!-- Suggestion List -->
+          <div class="tag-suggestions" *ngIf="filteredTags.length > 0">
+            <div 
+              class="suggestion-item" 
+              *ngFor="let tag of filteredTags" 
+              (click)="selectSuggestedTag(tag)"
+            >
+              {{ tag.name }}
+            </div>
+          </div>
         </div>
 
         <p class="hint">

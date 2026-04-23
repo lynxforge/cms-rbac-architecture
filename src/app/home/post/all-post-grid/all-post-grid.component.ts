@@ -47,6 +47,7 @@ export class AllPostGridComponent implements OnInit {
           comments: p.commentsCount || 0,
           title: p.title,
           description: this.stripHtml(p.description),
+          tagsList: p.tags?.map((t: any) => t.name) || [],
           author: p.author?.fullName || p.author?.name || (typeof p.author === 'string' ? p.author : 'AnkHub'),
           authorImage: 'assets/card-image.png', // Placeholder (Admin model has no image)
           status: p.status,

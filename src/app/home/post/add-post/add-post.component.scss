@@ -172,6 +172,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
+  position: relative;
 
   .tag {
     background: #eef2ff;
@@ -185,6 +186,31 @@
     outline: none;
     flex: 1;
     min-width: 100px;
+  }
+
+  .tag-suggestions {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    z-index: 1000;
+    max-height: 200px;
+    overflow-y: auto;
+    margin-top: 5px;
+
+    .suggestion-item {
+      padding: 10px 14px;
+      font-size: 14px;
+      cursor: pointer;
+
+      &:hover {
+        background: #f3f4f6;
+      }
+    }
   }
 }
 

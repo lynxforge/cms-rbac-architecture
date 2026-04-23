@@ -38,6 +38,8 @@ export class AddPostComponent implements OnInit {
 
   selectedCategory: string = '';
   selectedTags: any[] = [];
+  filteredTags: any[] = [];
+  tagSearch: string = '';
 
   constructor(
     private postService: PostService,
@@ -79,7 +81,9 @@ export class AddPostComponent implements OnInit {
 
   loadTags() {
     this.tagService.getAllTags().subscribe({
-      next: (res: any) => this.availableTags = res,
+      next: (res: any) => {
+        this.availableTags = Array.isArray(res) ? res : (res.tags || []);
+      },
       error: (err) => console.error('Error loading tags', err)
     });
   }
@@ -173,6 +177,29 @@ export class AddPostComponent implements OnInit {
   }
 
   // ================= TAGS =================
+  onTagInput(event: any) {
+    const value = event.target.value.trim().toLowerCase();
+    this.tagSearch = value;
+    if (!value) {
+      this.filteredTags = [];
+      return;
+    }
+    this.filteredTags = this.availableTags.filter(t => 
+      t.name.toLowerCase().includes(value) && 
+      !this.selectedTags.some(st => st.name === t.name)
+    ).slice(0, 5); // Limit to 5 suggestions
+  }
+
+  selectSuggestedTag(tag: any) {
+    if (!this.selectedTags.some(t => t.name === tag.name)) {
+      this.selectedTags.push(tag);
+    }
+    this.tagSearch = '';
+    this.filteredTags = [];
+    const input = document.querySelector('.tags input') as HTMLInputElement;
+    if (input) input.value = '';
+  }
+
   addTag(event: any) {
     event.preventDefault();
 
@@ -181,9 +208,13 @@ export class AddPostComponent implements OnInit {
 
     // Check if tag already exists in selection
     if (!this.selectedTags.some(t => t.name === value)) {
-      this.selectedTags.push({ name: value });
+      // Check if it's in available tags to get its ID
+      const existing = this.availableTags.find(t => t.name.toLowerCase() === value.toLowerCase());
+      this.selectedTags.push(existing || { name: value });
     }
     event.target.value = '';
+    this.tagSearch = '';
+    this.filteredTags = [];
   }
 
   removeTag(index: number) {

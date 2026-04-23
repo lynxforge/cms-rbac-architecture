@@ -1,1 +1,68 @@
-<p>pfbnjunhfjvfk</p>
+<div class="page-bg">
+
+  <div class="header">
+    <h1>Tags</h1>
+
+    <div class="header-actions">
+      <div class="export-dropdown">
+        <button class="export">
+          Export <i class="bi bi-chevron-down"></i>
+        </button>
+      </div>
+
+      <button class="btn add-tag-btn" (click)="openAddTag()">
+        + Add New Tags
+      </button>
+    </div>
+  </div>
+
+  <div class="card">
+
+    <div class="tabs">
+      <span class="tab active">
+        All Tags <span class="count">({{ tags.length }})</span>
+      </span>
+
+      <div class="dotted-divider"></div>
+
+      <div class="tab-icons">
+        <button class="icon-btn"><i class="bi bi-search"></i></button>
+        <button class="icon-btn"><i class="bi bi-arrow-down-up"></i></button>
+      </div>
+    </div>
+
+    <div class="table-wrapper">
+      <table>
+        <thead class="cat">
+          <tr>
+            <th><mat-checkbox></mat-checkbox></th>
+            <th>Name</th>
+            <th>Description</th>
+            <th>Slug</th>
+            <th>Count</th>
+            <th></th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let tag of tags">
+            <td><mat-checkbox></mat-checkbox></td>
+            <td class="overtable">
+              <span class="tag-name">{{ tag.name }}</span>
+            </td>
+            <td class="desc">{{ tag.description || '-' }}</td>
+            <td class="slug-cell">{{ tag.slug }}</td>
+            <td class="count-cell">{{ tag.totalCount || 0 }}</td>
+            <td class="actions">
+              <i class="bi bi-pencil" (click)="openEditTag(tag)"></i>
+              <i class="bi bi-trash" (click)="deleteTag(tag._id)"></i>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+   
+
+  </div>
+</div>

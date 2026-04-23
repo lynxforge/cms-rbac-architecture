@@ -14,6 +14,7 @@ interface PostData {
   author: string;
   category: string;
   tags: string;
+  tagsList?: string[];
   comments: number;
   status: string;
   date: string;
@@ -86,6 +87,7 @@ export class AllPostListComponent implements OnInit {
           title: p.title,
           author: p.author?.fullName || p.author?.name || (typeof p.author === 'string' ? p.author : 'AnkHub'),
           category: p.category?.name || '-',
+          tagsList: p.tags?.map((t: any) => t.name) || [],
           tags: p.tags?.map((t: any) => t.name).join(', ') || '-',
           comments: p.commentsCount || 0,
           status: p.status,
