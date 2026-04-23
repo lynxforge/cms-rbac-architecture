@@ -3,10 +3,11 @@ import { Component, OnInit, signal } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ClientInsightService } from '../../../apiservice/client-insight.service';
+import { ProjectService } from '../../../apiservice/project.service';
 
 interface Project {
-  id: string;
-  name: string;
+  _id: string;
+  projectTitle: string;
 }
 
 interface UploadedFile {
@@ -30,11 +31,7 @@ export class AddInsightComponent implements OnInit {
   isSubmitting = signal(false);
   wordCount = signal(0);
 
-  projects: Project[] = [
-    { id: '65a1', name: 'Website Development' },
-    { id: '65a2', name: 'Mobile App Design' },
-    { id: '65a3', name: 'CRM Dashboard' }
-  ];
+  projects: Project[] = [];
 
   statusOptions = [
     { value: 'Draft', label: 'Draft' },
@@ -45,6 +42,7 @@ export class AddInsightComponent implements OnInit {
   constructor(
     private fb: FormBuilder,
     private service: ClientInsightService,
+    private projectService: ProjectService,
     private router: Router
   ) {
     this.initializeForm();
@@ -52,6 +50,18 @@ export class AddInsightComponent implements OnInit {
 
   ngOnInit(): void {
     this.setupDescriptionListener();
+    this.loadProjects();
+  }
+
+  private loadProjects(): void {
+    this.projectService.getAllProjects().subscribe({
+      next: (res: any) => {
+        this.projects = res.projects;
+      },
+      error: (err: any) => {
+        console.error('Error fetching projects:', err);
+      }
+    });
   }
 
   private initializeForm(): void {

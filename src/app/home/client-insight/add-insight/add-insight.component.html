@@ -140,8 +140,8 @@
           <label>Projects (Optional)</label>
 
           <select formControlName="projects" multiple>
-            @for (project of projects; track project.id) {
-              <option [value]="project.id">{{ project.name }}</option>
+            @for (project of projects; track project._id) {
+              <option [value]="project._id">{{ project.projectTitle }}</option>
             }
           </select>
 
