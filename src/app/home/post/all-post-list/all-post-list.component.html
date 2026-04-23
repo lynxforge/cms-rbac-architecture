@@ -67,8 +67,9 @@
             <ng-container matColumnDef="title">
                 <th mat-header-cell *matHeaderCellDef>Title</th>
                 <td mat-cell *matCellDef="let row">
-                    <div class="title-cell">
-                        <div class="thumb"><mat-icon>photo_camera</mat-icon>
+                    <div class="title-cell" style="cursor: pointer;" (click)="editPost(row)">
+                        <div class="thumb">
+                            <img [src]="row.image" alt="thumb" style="width: 100%; height: 100%; object-fit: cover; border-radius: 6px;" />
                         </div>
                         {{ row.title }}
                     </div>

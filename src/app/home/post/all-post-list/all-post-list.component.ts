@@ -1,5 +1,5 @@
-import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, OnInit, Inject, PLATFORM_ID } from '@angular/core';
+import { isPlatformBrowser, CommonModule } from '@angular/common';
 import { MatTableModule } from '@angular/material/table';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatButtonModule } from '@angular/material/button';
@@ -17,6 +17,7 @@ interface PostData {
   comments: number;
   status: string;
   date: string;
+  image?: string;
 }
 
 @Component({
@@ -66,11 +67,14 @@ export class AllPostListComponent implements OnInit {
 
   constructor(
     private postService: PostService,
-    private router: Router
+    private router: Router,
+    @Inject(PLATFORM_ID) private platformId: Object
   ) {}
 
   ngOnInit() {
-    this.refreshPosts();
+    if (isPlatformBrowser(this.platformId)) {
+      this.refreshPosts();
+    }
   }
 
   refreshPosts() {
@@ -80,12 +84,13 @@ export class AllPostListComponent implements OnInit {
         this.allPosts = posts.map((p: any) => ({
           _id: p._id,
           title: p.title,
-          author: p.author?.name || 'Unknown',
+          author: p.author?.fullName || p.author?.name || (typeof p.author === 'string' ? p.author : 'AnkHub'),
           category: p.category?.name || '-',
           tags: p.tags?.map((t: any) => t.name).join(', ') || '-',
-          comments: 0, // Placeholder as backend doesn't have comments yet
+          comments: p.commentsCount || 0,
           status: p.status,
           date: new Date(p.createdAt).toLocaleDateString() + ' at ' + new Date(p.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+          image: p.featureImage || 'assets/card-top-img.png',
         }));
         
         this.totalResults = this.allPosts.length;

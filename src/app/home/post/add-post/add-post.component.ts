@@ -1,5 +1,5 @@
-import { Component, ViewChild, ElementRef, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, ViewChild, ElementRef, OnInit, Inject, PLATFORM_ID } from '@angular/core';
+import { isPlatformBrowser, CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { PostService } from '../../../services/posts/post.service';
@@ -45,18 +45,21 @@ export class AddPostComponent implements OnInit {
     private userService: UserService,
     private tagService: TagService,
     private route: ActivatedRoute,
-    public router: Router
+    public router: Router,
+    @Inject(PLATFORM_ID) private platformId: Object
   ) {}
 
   ngOnInit() {
-    this.loadCategories();
-    this.loadAuthors();
-    this.loadTags();
+    if (isPlatformBrowser(this.platformId)) {
+      this.loadCategories();
+      this.loadAuthors();
+      this.loadTags();
 
-    this.postId = this.route.snapshot.paramMap.get('id');
-    if (this.postId) {
-      this.isEditMode = true;
-      this.loadPostData(this.postId);
+      this.postId = this.route.snapshot.paramMap.get('id');
+      if (this.postId) {
+        this.isEditMode = true;
+        this.loadPostData(this.postId);
+      }
     }
   }
 
@@ -87,7 +90,13 @@ export class AddPostComponent implements OnInit {
         this.title = post.title;
         this.slug = post.slug;
         this.status = post.status;
-        this.publishDate = post.publishDate ? new Date(post.publishDate).toISOString().substring(0, 10) : '';
+        if (post.publishDate) {
+          const date = new Date(post.publishDate);
+          const offset = date.getTimezoneOffset() * 60000;
+          this.publishDate = new Date(date.getTime() - offset).toISOString().substring(0, 16);
+        } else {
+          this.publishDate = '';
+        }
         this.author = post.author?._id || post.author || '';
         this.selectedCategory = post.category?._id || post.category || '';
         this.selectedTags = post.tags || [];
@@ -183,6 +192,11 @@ export class AddPostComponent implements OnInit {
 
   // ================= SUBMIT =================
   submitPost() {
+    if (this.status === 'Scheduled' && !this.publishDate) {
+      alert('Please select a publish date and time for scheduled posts.');
+      return;
+    }
+
     const formData = new FormData();
 
     formData.append('title', this.title);

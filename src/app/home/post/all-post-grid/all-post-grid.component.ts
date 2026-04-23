@@ -1,5 +1,5 @@
-import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, OnInit, Inject, PLATFORM_ID } from '@angular/core';
+import { isPlatformBrowser, CommonModule } from '@angular/common';
 import { MatTableModule } from '@angular/material/table';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatButtonModule } from '@angular/material/button';
@@ -26,11 +26,14 @@ export class AllPostGridComponent implements OnInit {
 
   constructor(
     private postService: PostService,
-    private router: Router
+    private router: Router,
+    @Inject(PLATFORM_ID) private platformId: Object
   ) {}
 
   ngOnInit() {
-    this.loadPosts();
+    if (isPlatformBrowser(this.platformId)) {
+      this.loadPosts();
+    }
   }
 
   loadPosts() {
@@ -41,11 +44,12 @@ export class AllPostGridComponent implements OnInit {
           _id: p._id,
           image: p.featureImage || 'assets/card-top-img.png',
           category: p.category?.name || 'Uncategorized',
-          comments: 0,
+          comments: p.commentsCount || 0,
           title: p.title,
           description: this.stripHtml(p.description),
-          author: p.author?.name || 'Admin',
-          authorImage: 'assets/card-image.png', // Placeholder
+          author: p.author?.fullName || p.author?.name || (typeof p.author === 'string' ? p.author : 'AnkHub'),
+          authorImage: 'assets/card-image.png', // Placeholder (Admin model has no image)
+          status: p.status,
           date: new Date(p.createdAt).toLocaleDateString() + ' at ' + new Date(p.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
         }));
       },

@@ -110,7 +110,7 @@
 
         <!-- PUBLISH DATE -->
         <div class="form-group">
-          <label>Publish date</label>
+          <label>Publish date <span *ngIf="status === 'Scheduled'">*</span></label>
           <input type="datetime-local" [(ngModel)]="publishDate" />
         </div>
 
@@ -118,9 +118,9 @@
         <div class="form-group">
           <label>Author</label>
           <select [(ngModel)]="author">
-            <option value="">Select author</option>
+            <option value="">AnkHub (Default)</option>
             <option *ngFor="let a of authors" [value]="a._id">
-              {{ a.name }}
+              {{ a.fullName }}
             </option>
           </select>
         </div>

@@ -1,6 +1,6 @@
 .post-container {
   font-family: "Inter", sans-serif;
-  margin-top: 60px;
+  margin-top: 40px;
 }
 
 .header {
@@ -181,6 +181,27 @@
   padding: 4px 10px;
   border-radius: 20px;
   font-size: 16px;
+}
+
+.status-badge {
+  font-size: 12px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-weight: 500;
+  text-transform: capitalize;
+
+  &.published {
+    background: #e6f9ed;
+    color: #1a7f37;
+  }
+  &.draft {
+    background: #f1f1f1;
+    color: #666;
+  }
+  &.scheduled {
+    background: #fff8e1;
+    color: #b78103;
+  }
 }
 
 .bi-chat-left-text {
