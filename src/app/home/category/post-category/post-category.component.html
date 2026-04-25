@@ -18,20 +18,20 @@
 
     <div class="tabs">
 
-      <span class="tab active">
-        All Podcast <span class="count">(34)</span>
+      <span class="tab" [class.active]="activeTab === 'All'" (click)="setTab('All')">
+        All Categories <span class="count">({{ totalCount }})</span>
       </span>
 
       <span class="divider">|</span>
 
-      <span class="tab">
-        Active <span class="count">(21)</span>
+      <span class="tab" [class.active]="activeTab === 'Active'" (click)="setTab('Active')">
+        Active <span class="count">({{ activeCount }})</span>
       </span>
 
       <span class="divider">|</span>
 
-      <span class="tab">
-        Inactive <span class="count">(34)</span>
+      <span class="tab" [class.active]="activeTab === 'Inactive'" (click)="setTab('Inactive')">
+        Inactive <span class="count">({{ inactiveCount }})</span>
       </span>
 
       <div class="dotted-divider"></div>
@@ -56,75 +56,85 @@
 
       <tbody>
         @for (item of categories; track item._id) {
-          <tr>
+          @if (isVisible(item)) {
+            <tr [class]="'level-' + item.level" [class.is-expanded]="isExpanded(item)">
 
-            <td><mat-checkbox></mat-checkbox></td>
+              <td><mat-checkbox></mat-checkbox></td>
 
-            <td class="overtable">
-              <div
-                class="tree"
-                [class.l1]="item.level === 1"
-                [class.l2]="item.level === 2"
-                [class.l3]="item.level === 3"
-              >
-                <i *ngIf="item.expandable" class="bi bi-dash-circle"></i>
-                <span>{{ item.name }}</span>
-              </div>
-            </td>
+              <td class="overtable" (click)="toggleExpand(item)" style="cursor: pointer;">
+                <div
+                  class="tree-node"
+                  [class.l1]="item.level === 1"
+                  [class.l2]="item.level === 2"
+                  [class.l3]="item.level === 3"
+                >
+                  <span class="connector" *ngIf="item.level > 1"></span>
+                  
+                  <!-- Expand/Collapse Icon -->
+                  <i *ngIf="item.level < 3" class="bi" 
+                     [class.bi-plus-square]="!isExpanded(item)" 
+                     [class.bi-dash-square]="isExpanded(item)">
+                  </i>
+                  
+                  <i *ngIf="item.level === 3" class="bi bi-dot"></i>
+                  
+                  <span class="node-name">{{ item.name }}</span>
+                </div>
+              </td>
 
-            <td class="desc">
-              {{ item.description || '—' }}
-            </td>
+              <td class="desc">
+                {{ item.description || '—' }}
+              </td>
 
-            <td class="count">—</td>
+              <td class="count">—</td>
 
-            <td>
-              <span class="status" [class.active]="item.status === 'Active'">
-                {{ item.status }}
-                <i class="bi bi-chevron-down"></i>
-              </span>
-            </td>
+              <td>
+                <span class="status-pill" 
+                      [class.active]="item.status === 'Active'"
+                      (click)="toggleStatus(item)"
+                      title="Click to toggle status">
+                  {{ item.status }}
+                </span>
+              </td>
 
-            <td class="actions">
+              <td class="actions">
+                <div class="action-buttons-wrapper">
+                  <!-- LEVEL 1 → Category -->
+                  <button
+                    *ngIf="item.level === 1"
+                    class="btn-add-sub"
+                    (click)="$event.stopPropagation(); openAddSubCategory(item)"
+                    title="Add Subcategory"
+                  >
+                    <i class="bi bi-plus-lg"></i> Subcategory
+                  </button>
 
-              <!-- LEVEL 1 → Category -->
-              <button
-                *ngIf="item.level === 1"
-                class="add"
-                (click)="openAddSubCategory(item)"
-              >
-                + Add Subcategory
-              </button>
+                  <!-- LEVEL 2 → Subcategory -->
+                  <button
+                    *ngIf="item.level === 2"
+                    class="btn-add-sub-sub"
+                    (click)="$event.stopPropagation(); openAddSubSubCategory(item)"
+                    title="Add Sub-subcategory"
+                  >
+                    <i class="bi bi-plus-lg"></i> Sub-sub
+                  </button>
 
-              <!-- LEVEL 2 → Subcategory -->
-              <button
-                *ngIf="item.level === 2"
-                class="add-sub-btn"
-                (click)="openAddSubSubCategory(item)"
-              >
-                + Add Sub-subcategory
-              </button>
+                  <!-- LEVEL 3 → No further -->
+                  <div *ngIf="item.level === 3" class="action-spacer"></div>
 
-              <!-- LEVEL 3 → No further -->
-              <button *ngIf="item.level === 3" class="placeholder-btn">
-                &nbsp;
-              </button>
+                  <div class="crud-actions">
+                    <button class="icon-btn edit" (click)="$event.stopPropagation(); openEditCategory(item)" title="Edit">
+                      <i class="bi bi-pencil"></i>
+                    </button>
+                    <button class="icon-btn delete" (click)="$event.stopPropagation(); delete(item._id)" title="Delete">
+                      <i class="bi bi-trash"></i>
+                    </button>
+                  </div>
+                </div>
+              </td>
 
-              <!-- EDIT -->
-              <i
-                class="bi bi-pencil"
-                (click)="openEditCategory(item)"
-              ></i>
-
-              <!-- DELETE -->
-              <i
-                class="bi bi-trash"
-                (click)="delete(item._id)"
-              ></i>
-
-            </td>
-
-          </tr>
+            </tr>
+          }
         }
       </tbody>
     </table>

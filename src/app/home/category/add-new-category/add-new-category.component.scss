@@ -1,38 +1,46 @@
 .dialog-container {
   padding: 24px;
   background: #fff;
+  display: flex;
   flex-direction: column;
-  margin-top: 50px;
+  height: 100vh;
+  margin-top: 0px; // Removed redundancy
 }
 
 .dialog-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  padding-bottom: 16px;
   margin-bottom: 24px;
   border-bottom: 1.5px dotted #E9EBEC; 
 
   h2 {
-    font-size: 16px;
+    font-size: 18px;
     font-weight: 600;
+    margin: 0;
+    color: #101828;
   }
 
   .close-btn {
     background: none;
     border: none;
-    font-size: 18px;
+    font-size: 20px;
+    cursor: pointer;
+    color: #667085;
+    &:hover { color: #111; }
   }
 }
 
 label {
   font-size: 14px;
-  font-weight: 400;
+  font-weight: 500;
   margin-top: 16px;
   display: block;
-  color: #111111;
+  color: #344054;
 
   span {
-    color: red;
+    color: #f04438;
   }
 }
 
@@ -41,19 +49,35 @@ input, select, textarea {
   padding: 10px 12px;
   margin-top: 6px;
   border-radius: 8px;
-  border: 1px solid #e0e0e0;
+  border: 1px solid #d0d5dd;
   font-size: 14px;
+  color: #101828;
+  outline: none;
+  transition: border-color 0.2s ease;
+
+  &:focus {
+    border-color: #465FFF;
+    box-shadow: 0 0 0 4px rgba(70, 95, 255, 0.1);
+  }
 }
 
 textarea {
   resize: none;
+  min-height: 120px;
 }
 
 .sub-link {
   display: inline-block;
-  margin-top: 8px;
-  font-size: 13px;
+  margin-top: 10px;
+  font-size: 14px;
+  font-weight: 500;
   color: #465FFF;
+  text-decoration: none;
+  cursor: pointer;
+  
+  &:hover {
+    text-decoration: underline;
+  }
 }
 
 .dialog-footer {
@@ -63,25 +87,32 @@ textarea {
   gap: 12px;
   padding-top: 24px;
 
-  .cancel-btn {
-    padding: 8px 18px;
+  button {
+    padding: 10px 18px;
     border-radius: 8px;
-    border: 1px solid #ccc;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .cancel-btn {
+    border: 1px solid #d0d5dd;
     background: #fff;
-    color: #757575;
+    color: #344054;
+    &:hover { background: #f9fafb; }
   }
 
   .save-btn {
-    padding: 8px 18px;
-    border-radius: 8px;
     border: none;
-    background: #D2F55B;
-    font-weight: 400;
-
+    background: #D9F275;
+    color: #111;
+    &:hover { background: darken(#D9F275, 5%); }
   }
 }
 
-::ng-deep .right-side-dialog .mat-dialog-container {
-  padding: 0;
-  border-radius: 0;
+.error-text {
+  color: #f04438;
+  font-size: 12px;
+  margin-top: 8px;
 }
