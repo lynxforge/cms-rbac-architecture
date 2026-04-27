@@ -1,130 +1,32 @@
-<div class="users-wrapper">
+<app-data-page title="All Users" [showHeader]="true" [showTabs]="true" [showPagination]="true" [tabs]="tabs"
+  [activeTab]="activeTab" [pagination]="pagination" (tabChange)="handleTabChange($event)"
+  (pageChange)="handlePageChange($event)">
 
-  <!-- Header -->
-  <div class="top-header">
-    <h2>All Users</h2>
-    <div class="action-buttons">
-  <button class="btn export-btn">
+  <button header-actions class="btn-export">
     <i class="bi bi-upload"></i>
     Export
     <i class="bi bi-chevron-down"></i>
   </button>
-  
-  <button class="btn add-btn">
+
+  <button header-actions class="btn-add">
     <i class="bi bi-plus-lg"></i>
-    
-    <a href="add-users" class="add-user-link" >Add New Users </a>
-    
+    Add New Users
   </button>
-</div>
 
+  <button tab-actions class="icon-btn" title="Search">
+    <i class="bi bi-search"></i>
+  </button>
+  <!-- <button class="icon-btn" title="Filter">
+      <i class="bi bi-sliders2"></i>
+    </button> -->
+  <button tab-actions class="icon-btn" title="Sort">
+    <i class="bi bi-arrow-down-up"></i>
+  </button>
+
+  <div table>
+    <app-data-table [data]="filteredUsers" [columns]="columns" [actions]="actions" (actionClick)="handleAction($event)"
+      (selectionChange)="handleSelectionChange($event)">
+    </app-data-table>
   </div>
 
-  <!-- Tabs -->
-  <div class="tabs-row">
-    <div class="tabs">
-      <span class="active">All Users (34)</span>
-       <span class="divider">|</span>
-      <span class="adm">Administrator (21)</span>
-       <span class="divider">|</span>
-      <span class="adm">Author (34)</span>
-       <span class="divider">|</span>
-      <span class="adm">Contributor (3)</span>
-       <span class="divider">|</span>
-      <span class="adm">Subscriber (21)</span>
-    </div>
-<div class="tab-actions">
-            <button class="icon-action">
-                <i class="bi bi-search"></i>
-                <span class="icon">
-                    <svg width="18" height="18" viewBox="0 0 24 24">
-
-                        <line x1="4" y1="6" x2="20" y2="6" stroke="#0e162b" stroke-width="2" stroke-linecap="round" />
-
-                        <line x1="7" y1="12" x2="18" y2="12" stroke="#0e162b" stroke-width="2" stroke-linecap="round" />
-
-                        <line x1="10" y1="18" x2="16" y2="18" stroke="#0e162b" stroke-width="2"
-                            stroke-linecap="round" />
-                    </svg>
-                </span>
-            </button>
-
-            <button class="icon-action">
-                <i class="bi bi-arrow-down-up"></i>
-            </button>
-        </div>
-    
-  </div>
-
- 
-  <div class="table-card">
-    <table>
-      <thead>
-        <tr>
-          <th><input type="checkbox"></th>
-          <th>Name</th>
-          <th>Username</th>
-          <th>Email id</th>
-          <th>Mobile no</th>
-          <th>Role</th>
-          <th>Status</th>
-          <th></th>
-        </tr>
-      </thead>
-
-      <tbody>
-        <tr *ngFor="let user of users">
-          <td><input type="checkbox"></td>
-
-          <td class="name-cell">
-            <span>{{ user.name }}</span>
-          </td>
-
-          <td>{{ user.username }}</td>
-          <td>{{ user.email }}</td>
-          <td>{{ user.mobile }}</td>
-          <td>{{ user.role }}</td>
-
-          <!-- ✅ Status column -->
-          <td class="status-cell">
-            <span
-              class="status-pill"
-              [ngClass]="user.status.toLowerCase()"
-            >
-              <span class="dot"></span>
-              {{ user.status }}
-            </span>
-          </td>
-
-          <!-- ✅ Actions column -->
-          <td class="actions-col">
-            <!-- <i class="bi bi-eye"></i> -->
-              <i class="bi bi-pencil-square"></i>
-            <i class="bi bi-trash"></i>
-          </td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-<div class="pagination-container">
-            <div class="pagination-info">
-                Showing {{ showingNumber }} of {{ totalResults }} Results
-            </div>
-            <div class="pagination-controls">
-                <button class="pagination-arrow" [disabled]="currentPage === 1" (click)="changePage(currentPage - 1)"
-                    aria-label="Previous Page">
-                    <span class="material-icons">chevron_left</span>
-                </button>
-
-                <button *ngFor="let page of pageNumbers" (click)="changePage(page)"
-                    [class.paginationbtn]="currentPage === page" class="pagination-btn">
-                    {{ page }}
-                </button>
-
-                <button class="pagination-arrow" [disabled]="currentPage === totalPages"
-                    (click)="changePage(currentPage + 1)" aria-label="Next Page">
-                    <span class="material-icons">chevron_right</span>
-                </button>
-            </div>
-        </div>
-</div>
+</app-data-page>

@@ -1,0 +1,107 @@
+import { CommonModule } from '@angular/common';
+import { Component, Input, Output, EventEmitter } from '@angular/core';
+
+export type ColumnType = 'text' | 'status' | 'avatar';
+
+export interface Column<T = any> {
+  field: keyof T;
+  header: string;
+  type?: ColumnType;
+  avatarField?: keyof T;
+  classMap?: Record<string, string>;
+}
+
+export interface Action {
+  iconClass: string;
+  action: string;
+  label?: string;
+  danger?: boolean;
+}
+
+export interface ActionEvent<T = any> {
+  action: string;
+  row: T;
+}
+
+export interface HasId {
+  id: number | string;
+}
+
+@Component({
+  selector: 'app-data-table',
+  standalone: true,
+  imports: [CommonModule],
+  templateUrl: './data-table.component.html',
+  styleUrls: ['./data-table.component.scss']
+})
+export class DataTableComponent<T extends HasId> {
+
+  @Input() data: T[] = [];
+
+  @Input() columns: Column<T>[] = [];
+
+  @Input() actions: Action[] = [];
+
+  @Output() actionClick = new EventEmitter<ActionEvent<T>>();
+
+  @Output() selectionChange = new EventEmitter<T[]>();
+
+  @Output() deleteChange = new EventEmitter<number[]>();
+
+  selected = new Set<number | string>();
+
+  toggleSelection(row: T): void {
+    this.selected.has(row.id)
+      ? this.selected.delete(row.id)
+      : this.selected.add(row.id);
+    this.emitSelection();
+  }
+
+  isSelected(row: T): boolean {
+    return this.selected.has(row.id);
+  }
+
+  isAllSelected(): boolean {
+    return this.data.length > 0 && this.selected.size === this.data.length;
+  }
+
+  isIndeterminate(): boolean {
+    return this.selected.size > 0 && this.selected.size < this.data.length;
+  }
+
+  toggleAll(event: Event): void {
+    const checked = (event.target as HTMLInputElement).checked;
+    if (checked) {
+      this.data.forEach(r => this.selected.add(r.id));
+    } else {
+      this.selected.clear();
+    }
+    this.emitSelection();
+  }
+
+  getCellValue(row: T, field: keyof T): any {
+    return row[field];
+  }
+
+  getCellClass(col: Column<T>, value: any): string {
+    return col.classMap?.[value]?.toLowerCase() ?? '';
+  }
+
+  getInitials(name: string): string {
+    if (!name) return '?';
+    return name
+      .split(' ')
+      .slice(0, 2)
+      .map(n => n[0])
+      .join('')
+      .toUpperCase();
+  }
+
+  handleAction(action: string, row: T): void {
+    this.actionClick.emit({ action, row });
+  }
+
+  private emitSelection(): void {
+    this.selectionChange.emit(this.data.filter(r => this.selected.has(r.id)));
+  }
+}
