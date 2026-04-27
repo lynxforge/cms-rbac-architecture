@@ -1,24 +1,94 @@
-.users-wrapper {
-  padding: 20px;
-  background: #f7f8fa;
-  font-family: Arial, sans-serif;
+.user-container {
+  font-family: "Inter", sans-serif;
+  margin-top: 0px;
 }
-.top-header {
+
+.header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-top: 50px;
+  margin-bottom: 15px;
+}
 
-  h2 {
-    font-size: 22px;
-    font-weight: 600;
+.header h2 {
+  font-weight: 500;
+  font-size: 32px;
+}
+
+.header-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.icon-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  border: none;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+
+  i {
+    font-size: 18px;
+    color: #000;
   }
 }
-.action-buttons {
-  display: flex;
-  gap: 12px;
-  align-items: center;
+
+.icon-btn.active {
+  background: #d2f55b;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+
+  i {
+    color: #000;
+  }
 }
+
+.export-btn {
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 8px 14px;
+}
+
+.add-btn {
+  background: #d2f55b;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 16px;
+}
+
+.tabs-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #ffffff;
+  padding: 10px 16px;
+  border-bottom: 2px dashed #e5e7eb;
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+}
+
+.tabs {
+  display: flex;
+  gap: 18px;
+
+  span {
+    font-size: 14px;
+    cursor: pointer;
+    color: #6b7280;
+    position: relative;
+
+    &.active {
+      color: #2563eb;
+      font-weight: 600;
+    }
+  }
+}
+
 .tab-actions {
   display: flex;
   gap: 8px;
@@ -44,397 +114,95 @@
     background: #f3f4f6;
   }
 }
-.btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 16px;
-  font-size: 14px;
-  font-weight: 500;
-  border-radius: 10px;
-  border: 1px solid #e5e5e5;
-  background-color: #fff;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
 
-.export-btn {
-  color: #222;
-
-  i {
-    font-size: 16px;
-  }
-
-  &:hover {
-    background-color: #f5f5f5;
-  }
-}
-.add-user-link {
-  color: #000;
-  text-decoration: none; 
-}
-.add-btn {
-  background-color: #d8f275;
-  color: #000;
-  border: none;
-  font-weight: 600;
-
-  i {
-    font-size: 16px;
-  }
-
-  &:hover {
-    background-color: #cfee5e;
-  }
-}
-
-
-.tabs-row {
-  
-   border-bottom: 2px dashed #ddd;
-  background: #fff;
-  padding: 14px;
-  border-radius: 12px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.tabs {
-  display: flex;
-  gap: 22px;
-
-  span {
-    color: #666;
-    cursor: pointer;
-    font-size: 14px;
-
-    &.active {
-      color: black;
-      font-weight: 600;
-    }
-  }
-  .adm{
-    color: blue;
-  }
-}
-
-
-.table-card {
-  background: #fff;
-  border-radius: 14px;
-  overflow: hidden;
+.table-wrapper {
+  background: white;
+  border-bottom-left-radius: 8px;
+  border-bottom-right-radius: 8px;
+  overflow-x: auto;
 }
 
 table {
   width: 100%;
-  border-collapse: collapse;
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+  background-color: #fff;
+  border-bottom: 1px solid #e0e0e0;
 
+  i {
+    font-size: 20px;
+  }
+}
+
+th,
+td {
+  padding: 8px;
+  text-align: left;
+  border-bottom-color: #e0e0e0;
+}
+
+.mat-mdc-header-row {
+  background-color: #fafbfb;
   th {
-    padding: 16px;
-    text-align: left;
-    font-size: 13px;
-    color: #777;
-    background-color: #FAFBFB;
-    border-bottom: 1px solid #eee;
-  }
-
-  td {
-    padding: 16px;
+    color: #45526d;
     font-size: 14px;
-    border-bottom: none; 
   }
+}
 
-  tbody tr {
-    border-bottom: 1px solid #eee; 
-  }
+::ng-deep .small-checkbox {
+  transform: scale(0.85);
+  font-size: 12px;
+}
+
+::ng-deep .small-checkbox .mat-checkbox-inner-container {
+  width: 14px;
+  height: 14px;
+}
+
+::ng-deep .small-checkbox .mat-checkbox-layout {
+  font-size: 10px;
+  height: 20px;
 }
 
 .name-cell {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
+}
+
+.thumb {
+  width: 34px;
+  height: 34px;
+  background: #f1f1f1;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
 
   img {
-    width: 38px;
-    height: 38px;
-    border-radius: 6px;
+    width: 100%;
+    height: 100%;
     object-fit: cover;
   }
 }
-.actions {
-  font-size: 16px;
-  cursor: pointer;
-}
-.status-cell {
-  padding-left: 8px;  
-  text-align: left;
-}
-
 
 .status-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 14px;
-  font-size: 13px;
-  font-weight: 500;
-  border-radius: 20px;
-  min-width: 90px;
-  justify-content: flex-start;
-  
-}
-
-
-.status-pill .dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-}
-
-
-.status-pill.active {
-  background-color: #e8f7a8;
-  color: #2f4f00;
-
-  .dot {
-    background-color: #9acd32;
-  }
-}
-
-.status-pill.inactive {
-  background-color: #f1f1f1;
-  color: #666;
-
-  .dot {
-    background-color: #bdbdbd;
-  }
-}
-.actions-col {
-  display: flex;
-  gap: 12px;
-}
-
-
-  button[mat-icon-button] {
-   
-
-    i {
-      font-size: 30px;
-    }
-  }
-
-  .bi-pencil-square {
-    color: #111111;
-    font-size: large;
-  }
-  .bi-trash {
-    color: #f44336;
-    font-size: large;
-  }
-.pagination-container {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  background-color: white;
-  height: 70px;
-  border-bottom-left-radius: 10px;
-  border-bottom-right-radius: 10px;
-  font-family: "Inter", sans-serif;
-  padding: 20px;
-}
-
-.pagination-info {
-  font-size: 13px;
-  color: #666;
-}
-
-.pagination-controls {
-  display: flex;
-  gap: 6px;
-
-  .page-btn {
-    padding: 6px 12px;
-    border: 1px solid #ccc;
-    background-color: white;
-    border-radius: 4px;
-    cursor: pointer;
-    min-width: 36px;
-    text-align: center;
-    font-size: 14px;
-
-    &:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
-
-    &.active {
-      background-color: #d4f141;
-      font-weight: bold;
-      border-color: #d4f141;
-    }
-
-    mat-icon {
-      vertical-align: middle;
-    }
-  }
-}
-
-.pagination-container:hover {
-  background-color: #fafafa;
-}
-
-.pagination-controls .pagination-btn {
-  background-color: white;
-  color: black;
-  border: 1px solid #ccc;
-  height: 32px;
-  width: 32px;
-  text-align: center;
+  padding: 4px 12px;
+  border-radius: 16px;
   font-size: 12px;
   font-weight: 500;
-  border-radius: 4px;
-  transition: all 0.2s ease-in-out;
-  padding: 0;
+  background: #f2f4f7;
+  color: #344054;
+  display: inline-block;
+
+  &.active {
+    background: #ecfdf3;
+    color: #027a48;
+  }
 }
 
-.pagination-controls button.paginationbtn {
-  background-color: black;
-  font-weight: bold;
-  color: white;
-}
-
-.pagination-controls button:hover {
-  background-color: #000;
-  color: white;
-  border-color: #000;
-}
-
-.pagination-arrow{
-    background: none; 
-  border: none;   
-  padding: 0;     
-  margin: 0;  
-  font: inherit; 
-  color: inherit; 
-  cursor: pointer; 
-  outline: none; 
-}
-
-@media (max-width: 1024px) and (min-width: 768px) {
-
-  .users-wrapper {
-    padding: 16px;
-  }
-
-  /* HEADER */
-  .top-header {
-    flex-wrap: wrap;
-    gap: 12px;
-
-    h2 {
-      font-size: 20px;
-    }
-  }
-
-  .action-buttons {
-    gap: 8px;
-
-    .btn {
-      padding: 8px 12px;
-      font-size: 13px;
-    }
-  }
-
-  /* TABS */
-  .tabs-row {
-    padding: 10px;
-    gap: 12px;
-  }
-
-  .tabs {
-    gap: 14px;
-
-    span {
-      font-size: 13px;
-    }
-  }
-
-  /* TABLE */
-  .table-card {
-    border-radius: 12px;
-  }
-
-  table {
-
-    th {
-      padding: 12px;
-      font-size: 12px;
-    }
-
-    td {
-      padding: 12px;
-      font-size: 13px;
-    }
-  }
-
-  .name-cell {
-    gap: 10px;
-
-    img {
-      width: 32px;
-      height: 32px;
-    }
-  }
-
-  /* STATUS */
-  .status-pill {
-    padding: 5px 12px;
-    font-size: 12px;
-    min-width: 80px;
-
-    .dot {
-      width: 7px;
-      height: 7px;
-    }
-  }
-
-  /* ACTION ICONS */
-  .actions-col {
-    gap: 8px;
-
-    button[mat-icon-button] {
-      i {
-        font-size: 22px;
-      }
-    }
-  }
-
-  .bi-pencil-square,
-  .bi-trash {
-    font-size: 18px;
-  }
-
-  /* PAGINATION */
-  .pagination-container {
-    padding: 14px;
-    height: auto;
-    gap: 8px;
-  }
-
-  .pagination-info {
-    font-size: 12px;
-  }
-
-  .pagination-controls {
-    gap: 4px;
-
-    .page-btn {
-      padding: 5px 10px;
-      font-size: 13px;
-      min-width: 30px;
-    }
-  }
+.actions i {
+  margin-right: 10px;
+  cursor: pointer;
 }

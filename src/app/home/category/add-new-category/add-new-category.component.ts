@@ -59,13 +59,24 @@ export class AddNewCategoryComponent {
   //   }
   // }
 
+  generateSlug(name: string): string {
+    return name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+  }
+
   onSubmit() {
     if (this.categoryForm.invalid) return;
 
     this.isLoading = true;
 
+    const formValues = this.categoryForm.value;
+    const payload = { 
+      ...formValues, 
+      slug: this.generateSlug(formValues.name),
+      module: 'post' 
+    };
+
     if (this.isEditMode) {
-      this.categoryService.update(this.data.category._id, this.categoryForm.value).subscribe({
+      this.categoryService.update(this.data.category._id, payload).subscribe({
         next: (res: any) => {
           this.dialogRef.close(true);
         },
@@ -75,7 +86,7 @@ export class AddNewCategoryComponent {
         }
       });
     } else {
-      this.categoryService.create(this.categoryForm.value).subscribe({
+      this.categoryService.create(payload).subscribe({
         next: (res: any) => {
           this.dialogRef.close(true);
         },

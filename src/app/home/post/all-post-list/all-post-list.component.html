@@ -67,8 +67,9 @@
             <ng-container matColumnDef="title">
                 <th mat-header-cell *matHeaderCellDef>Title</th>
                 <td mat-cell *matCellDef="let row">
-                    <div class="title-cell">
-                        <div class="thumb"><mat-icon>photo_camera</mat-icon>
+                    <div class="title-cell" style="cursor: pointer;" (click)="editPost(row)">
+                        <div class="thumb">
+                            <img [src]="row.image" alt="thumb" style="width: 100%; height: 100%; object-fit: cover; border-radius: 6px;" />
                         </div>
                         {{ row.title }}
                     </div>
@@ -87,18 +88,26 @@
 
             <ng-container matColumnDef="tags">
                 <th mat-header-cell *matHeaderCellDef>Tags</th>
-                <td mat-cell *matCellDef="let row">{{ row.tags }}</td>
+                <td mat-cell *matCellDef="let row">
+                  <div class="tag-container">
+                    <span class="tag-badge" *ngFor="let tag of row.tagsList">{{ tag }}</span>
+                    <span *ngIf="!row.tagsList || row.tagsList.length === 0">-</span>
+                  </div>
+                </td>
             </ng-container>
 
-            <ng-container matColumnDef="comments">
-                <th mat-header-cell *matHeaderCellDef>Comments</th>
-                <td mat-cell *matCellDef="let row" class="comment">{{ row.comments }}</td>
+            <ng-container matColumnDef="status">
+                <th mat-header-cell *matHeaderCellDef>Status</th>
+                <td mat-cell *matCellDef="let row">
+                    <span class="status-badge" [ngClass]="row.status.toLowerCase().replace(' ', '-')">
+                        {{ row.status }}
+                    </span>
+                </td>
             </ng-container>
 
             <ng-container matColumnDef="date">
                 <th mat-header-cell *matHeaderCellDef>Date</th>
                 <td mat-cell *matCellDef="let row">
-                    <strong>{{ row.status }}</strong><br />
                     <span class="date">{{ row.date }}</span>
                 </td>
             </ng-container>
@@ -106,9 +115,9 @@
             <ng-container matColumnDef="actions">
                 <th mat-header-cell *matHeaderCellDef></th>
                 <td mat-cell *matCellDef="let row" class="actions">
-                    <i class="bi bi-eye" [routerLink]="['/post/edit-post', row.title]"></i>
-                    <i class="bi bi-pencil" [routerLink]="['/post/edit-post', row.title]"></i>
-                    <i class="bi bi-trash text-danger"></i>
+                    <i class="bi bi-eye" (click)="editPost(row)"></i>
+                    <i class="bi bi-pencil" (click)="editPost(row)"></i>
+                    <i class="bi bi-trash text-danger" (click)="deletePost(row._id)"></i>
                 </td>
             </ng-container>
 

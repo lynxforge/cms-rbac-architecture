@@ -38,7 +38,10 @@ export class AddSubSubcategoryPodComponent {
 
   save(): void {
     if (this.form.valid) {
-      this.dialogRef.close(this.form.value);
+      this.dialogRef.close({
+        ...this.form.value,
+        module: 'podcast'
+      });
     }
   }
 }

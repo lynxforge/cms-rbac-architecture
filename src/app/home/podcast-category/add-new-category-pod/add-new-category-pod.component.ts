@@ -49,6 +49,7 @@ export class AddNewCategoryPodComponent {
     if (this.categoryForm.valid) {
       this.dialogRef.close({
         ...this.categoryForm.value,
+        module: 'podcast',
         mode: this.isEditMode ? 'edit' : 'add'
       });
     }
