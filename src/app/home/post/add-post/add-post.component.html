@@ -7,7 +7,9 @@
  
     <div class="actions">
       <button class="cancel-btn" (click)="resetForm()">Cancel</button>
-      <button class="publish-btn" (click)="submitPost()">{{ isEditMode ? 'Save Changes' : 'Publish' }}</button>
+      <button class="publish-btn" (click)="submitPost()">
+        {{ isEditMode ? 'Save Changes' : (isContributor ? 'Submit for Review' : 'Publish') }}
+      </button>
     </div>
   </div>
 
@@ -103,8 +105,9 @@
           <label>Status <span>*</span></label>
           <select [(ngModel)]="status">
             <option value="Draft">Draft</option>
-            <option value="Published">Published</option>
-            <option value="Scheduled">Scheduled</option>
+            <option value="Pending Review">Pending Review</option>
+            <option value="Published" [disabled]="isContributor">Published</option>
+            <option value="Scheduled" [disabled]="isContributor">Scheduled</option>
           </select>
         </div>
 

@@ -66,7 +66,8 @@ export class PostTagsComponent implements OnInit {
     });
   }
 
-  deleteTag(id: string) {
+  deleteTag(id: string | undefined) {
+    if (!id) return;
     if (confirm('Are you sure you want to delete this tag?')) {
       this.tagService.deleteTag(id).subscribe({
         next: () => this.loadTags(),

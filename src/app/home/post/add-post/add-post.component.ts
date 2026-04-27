@@ -6,6 +6,7 @@ import { PostService } from '../../../services/posts/post.service';
 import { CategoryService } from '../../../apiservice/category.service';
 import { UserService } from '../../../apiservice/user.service';
 import { TagService } from '../../../apiservice/tag.service';
+import { AuthService } from '../../../apiservice/auth.service';
 
 @Component({
   selector: 'app-add-post',
@@ -41,11 +42,15 @@ export class AddPostComponent implements OnInit {
   filteredTags: any[] = [];
   tagSearch: string = '';
 
+  isAdmin = false;
+  isContributor = false;
+
   constructor(
     private postService: PostService,
     private categoryService: CategoryService,
     private userService: UserService,
     private tagService: TagService,
+    private auth: AuthService,
     private route: ActivatedRoute,
     public router: Router,
     @Inject(PLATFORM_ID) private platformId: Object
@@ -53,6 +58,14 @@ export class AddPostComponent implements OnInit {
 
   ngOnInit() {
     if (isPlatformBrowser(this.platformId)) {
+      const role = (this.auth.getRole() || '').toLowerCase();
+      this.isAdmin = role === 'admin' || role === 'editor';
+      this.isContributor = ['contributor', 'author', 'manager'].includes(role); // Specific roles that need review
+
+      if (this.isContributor) {
+        this.status = 'Pending Review';
+      }
+
       this.loadCategories();
       this.loadAuthors();
       this.loadTags();
@@ -280,7 +293,7 @@ export class AddPostComponent implements OnInit {
   resetForm() {
     this.title = '';
     this.slug = '';
-    this.status = 'Draft';
+    this.status = this.isContributor ? 'Pending Review' : 'Draft';
     this.publishDate = '';
     this.author = '';
     this.selectedCategory = '';

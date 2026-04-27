@@ -22,33 +22,39 @@ export class RolesSettingsComponent {
 
   roles = [
     {
-      name: 'Super Admin',
-      userImage: '',
-      permissions: 'Manage Orders, Create Products, View xyz ...',
+      name: 'Admin',
+      userImage: null,
+      permissions: 'Full Access: System Management, Users, Settings, and Publishing.',
       status: 'Active'
     },
     {
-      name: 'Admin',
-      userImage: '',
-      permissions: 'Manage Orders, Create Products, View xyz ...',
-      status: 'Inactive'
+      name: 'Editor',
+      userImage: null,
+      permissions: 'Full Access: Content Management and Publishing.',
+      status: 'Active'
     },
     {
       name: 'Manager',
       userImage: null,
-      permissions: 'Manage Orders, Create Products, View xyz ...',
+      permissions: 'Full Access: Management modules, Dashboard, and Reports.',
       status: 'Active'
     },
     {
-      name: 'HR',
-      userImage: '',
-      permissions: 'Manage Orders, Create Products, View xyz ...',
+      name: 'Author',
+      userImage: null,
+      permissions: 'Limited Access: Add/Edit Posts (Pending Review), Media.',
       status: 'Active'
     },
     {
-      name: 'Other',
-      userImage: '',
-      permissions: 'Manage Orders, Create Products, View xyz ...',
+      name: 'Contributor',
+      userImage: null,
+      permissions: 'Limited Access: Add/Edit Posts (Pending Review), Media.',
+      status: 'Active'
+    },
+    {
+      name: 'User',
+      userImage: null,
+      permissions: 'Restricted Access: Dashboard viewing only.',
       status: 'Active'
     }
   ];

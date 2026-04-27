@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import { MatListModule } from '@angular/material/list';
+import { AuthService } from '../../apiservice/auth.service';
 // import { LayoutService } from '../../layout.service';
 
 @Component({
@@ -42,6 +43,51 @@ export class SideNavbarComponent {
     item.expanded = !item.expanded;
   }
 
+  constructor(private auth: AuthService) {
+    const role = (this.auth.getRole() || '').toLowerCase();
+    const permissions = this.auth.getPermissions();
+    
+    // 1. If Custom Permissions exist, use them
+    if (permissions.length > 0) {
+      this.navItems = this.navItems.filter(item => this.hasPermission(item, permissions));
+    } 
+    // 2. Otherwise, fall back to Role-based defaults
+    else if (['author', 'contributor'].includes(role)) {
+      this.navItems = this.navItems.filter(item => 
+        ['Dashboard', 'Post', 'Media'].includes(item.label)
+      );
+    } else if (role === 'user') {
+       this.navItems = this.navItems.filter(item => item.label === 'Dashboard');
+    }
+    // Admin, Editor, Manager see all items by default
+  }
+
+  hasPermission(item: any, permissions: string[]): boolean {
+    const keyMap: any = {
+      'Dashboard': 'dashboard',
+      'Post': ['posts', 'categories', 'tags'],
+      'Comments': 'comments',
+      'Services': ['services', 'faqs'],
+      'Career': 'careers',
+      'Podcast': 'podcasts',
+      'Client Insight': 'clientInsight',
+      'Forms': 'forms',
+      'Announcement': 'announcements',
+      'Media': 'media',
+      'Users': 'users',
+      'Settings': 'settings'
+    };
+
+    const key = keyMap[item.label];
+    if (!key) return true; // Default show if no key defined
+
+    if (Array.isArray(key)) {
+      return key.some(k => permissions.includes(k));
+    }
+
+    return permissions.includes(key);
+  }
+
   navItems = [
     {
       label: 'Dashboard',
@@ -51,7 +97,7 @@ export class SideNavbarComponent {
     {
       label: 'Post',
       icon: 'article',
-      expanded: true,
+      expanded: false,
       children: [
         { label: 'All Post', link: '/all-post-list' },
         { label: 'Add Post', link: '/add-post' },
@@ -118,7 +164,7 @@ export class SideNavbarComponent {
     },
     {
       label: 'Settings',
-      icon: 'group',
+      icon: 'settings',
       link: '/settings/profile-settings'
     }
   ];

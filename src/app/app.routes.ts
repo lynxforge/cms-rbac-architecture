@@ -120,6 +120,7 @@ export const routes: Routes = [
       { path: 'post-tags', loadComponent: () => import('./home/tags/post-tags/post-tags.component').then(m => m.PostTagsComponent) },
 
       { path: 'add-users', loadComponent: () => import('./home/users/add-users/add-users.component').then(m => m.AddUsersComponent) },
+      { path: 'users/edit/:id', loadComponent: () => import('./home/users/add-users/add-users.component').then(m => m.AddUsersComponent) },
       { path: 'all-users', loadComponent: () => import('./home/users/all-users/all-users.component').then(m => m.AllUsersComponent) },
 
       { path: 'notification', loadComponent: () => import('./nav-bar/notification/notification.component').then(m => m.NotificationComponent) },

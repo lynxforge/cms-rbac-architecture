@@ -142,7 +142,8 @@ export class AllPostListComponent implements OnInit {
     }
   }
 
-  deletePost(id: string) {
+  deletePost(id: string | undefined) {
+    if (!id) return;
     if (confirm('Are you sure you want to delete this post?')) {
       this.postService.deletePost(id).subscribe({
         next: () => {

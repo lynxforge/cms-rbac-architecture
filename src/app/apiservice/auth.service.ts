@@ -58,6 +58,21 @@ export class AuthService {
     return null;
   }
 
+  getRole(): string | null {
+    if (isPlatformBrowser(this.platformId)) {
+      return sessionStorage.getItem('role');
+    }
+    return null;
+  }
+
+  getPermissions(): string[] {
+    if (isPlatformBrowser(this.platformId)) {
+      const p = sessionStorage.getItem('permissions');
+      return p ? JSON.parse(p) : [];
+    }
+    return [];
+  }
+
   isLoggedIn(): boolean {
     if (isPlatformBrowser(this.platformId)) {
       return !!sessionStorage.getItem('token');
