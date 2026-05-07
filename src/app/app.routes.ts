@@ -6,6 +6,9 @@ import { NotificationSettingsComponent } from './home/settings/notification-sett
 import { PasswordSettingsComponent } from './home/settings/password-settings/password-settings.component';
 import { AuthGuard } from './guards/auth.guard';
 import { LayoutComponent } from './layout/layout.component';
+import { ClientInsightComponent } from './home/client-insight/client-insight/client-insight.component';
+import { AddInsightComponent } from './home/client-insight/add-insight/add-insight.component';
+
 
 export const routes: Routes = [
 
@@ -87,6 +90,7 @@ export const routes: Routes = [
       { path: 'pod-tags', loadComponent: () => import('./home/podcast-tags/pod-tags/pod-tags.component').then(m => m.PodTagsComponent) },
 
       { path: 'add-post', loadComponent: () => import('./home/post/add-post/add-post.component').then(m => m.AddPostComponent) },
+      { path: 'post/edit/:id', loadComponent: () => import('./home/post/add-post/add-post.component').then(m => m.AddPostComponent) },
       { path: 'all-post-grid', loadComponent: () => import('./home/post/all-post-grid/all-post-grid.component').then(m => m.AllPostGridComponent) },
       { path: 'all-post-list', loadComponent: () => import('./home/post/all-post-list/all-post-list.component').then(m => m.AllPostListComponent) },
       { path: 'comments-post', loadComponent: () => import('./home/post/comments-post/comments-post.component').then(m => m.CommentsPostComponent) },
@@ -113,9 +117,23 @@ export const routes: Routes = [
       { path: 'post-tags', loadComponent: () => import('./home/tags/post-tags/post-tags.component').then(m => m.PostTagsComponent) },
 
       { path: 'add-users', loadComponent: () => import('./home/users/add-users/add-users.component').then(m => m.AddUsersComponent) },
+      { path: 'users/edit/:id', loadComponent: () => import('./home/users/add-users/add-users.component').then(m => m.AddUsersComponent) },
       { path: 'all-users', loadComponent: () => import('./home/users/all-users/all-users.component').then(m => m.AllUsersComponent) },
 
       { path: 'notification', loadComponent: () => import('./nav-bar/notification/notification.component').then(m => m.NotificationComponent) },
+
+      {
+    path: 'client-insight',
+    loadComponent: () => import('./home/client-insight/client-insight/client-insight.component')
+      .then(m => m.ClientInsightComponent)
+  },
+
+  // 🔥 ADD THIS
+  {
+    path: 'client-insight/add',
+    loadComponent: () => import('./home/client-insight/add-insight/add-insight.component')
+      .then(m => m.AddInsightComponent)
+  }
 
     ]
   }

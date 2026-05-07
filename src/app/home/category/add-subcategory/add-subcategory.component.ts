@@ -43,6 +43,10 @@ export class AddSubcategoryComponent {
     this.dialogRef.close();
   }
 
+  generateSlug(name: string): string {
+    return name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+  }
+
   save() {
     if (this.subCategoryForm.invalid) return;
 
@@ -50,9 +54,11 @@ export class AddSubcategoryComponent {
 
     const payload = {
       name: this.subCategoryForm.value.name,
+      slug: this.generateSlug(this.subCategoryForm.value.name),
       status: this.subCategoryForm.value.status,
       description: this.subCategoryForm.value.description,
-      parentId: this.data.category._id
+      parentId: this.data.category._id,
+      module: 'post'
     };
 
     this.categoryService.create(payload).subscribe({

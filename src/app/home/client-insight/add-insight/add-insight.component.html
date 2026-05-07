@@ -1,5 +1,4 @@
 <div class="add-page">
-
   <!-- HEADER -->
   <div class="page-header">
     <div class="left">
@@ -8,52 +7,71 @@
     </div>
 
     <div class="right">
-      <button class="btn cancel" type="button" (click)="onCancel()">Cancel</button>
-      <button 
-        class="btn publish" 
-        type="button" 
+      <button class="btn cancel" type="button" (click)="onCancel()">
+        Cancel
+      </button>
+      <button
+        class="btn publish"
+        type="button"
         (click)="onSubmit()"
-        [disabled]="isSubmitting()">
-        {{ isSubmitting() ? 'Publishing...' : 'Publish' }}
+        [disabled]="isSubmitting()"
+      >
+        {{ isSubmitting() ? "Publishing..." : "Publish" }}
       </button>
     </div>
   </div>
 
   <div class="content">
-
     <div class="form-card">
       <form [formGroup]="form">
-
         <!-- PROFILE -->
         <div class="profile-row">
-
-          <div class="avatar" [style.background-image]="uploadedFile() ? 'url(' + uploadedFile()!.preview + ')' : 'none'">
+          <div
+            class="avatar"
+            [style.background-image]="
+              uploadedFile() ? 'url(' + uploadedFile()!.preview + ')' : 'none'
+            "
+          >
             @if (!uploadedFile()) {
               <i class="bi bi-person"></i>
             }
           </div>
 
           <div class="upload-info">
-            <input 
-              type="file" 
+            <input
+              type="file"
               id="profileImageInput"
               accept="image/jpeg,image/png,image/webp"
               (change)="onFileSelect($event)"
-              style="display: none;">
-            
-            <button 
-              class="upload-btn" 
+              style="display: none"
+            />
+
+            <button
+              class="upload-btn"
               type="button"
-              (click)="uploadedFile() ? toggleUploadMenu() : triggerFileInput()">
-              {{ uploadedFile() ? 'Change profile' : 'Upload profile' }}
+              (click)="uploadedFile() ? toggleUploadMenu() : triggerFileInput()"
+            >
+              {{ uploadedFile() ? "Change profile" : "Upload profile" }}
             </button>
             <p>JPG, PNG, or WEBP. Max size of 800K</p>
-            
+
             <!-- DROPDOWN MENU -->
             @if (showMenu()) {
               <div class="upload-menu">
-                <button class="menu-btn" type="button" (click)="triggerFileInput()">Upload new profile</button>
-                <button class="menu-btn delete" type="button" (click)="deleteUploadedFile()">Delete</button>
+                <button
+                  class="menu-btn"
+                  type="button"
+                  (click)="triggerFileInput()"
+                >
+                  Upload new profile
+                </button>
+                <button
+                  class="menu-btn delete"
+                  type="button"
+                  (click)="deleteUploadedFile()"
+                >
+                  Delete
+                </button>
               </div>
             }
           </div>
@@ -62,13 +80,14 @@
         <!-- CLIENT NAME -->
         <div class="form-group">
           <label>Client name <span class="required">*</span></label>
-          <input 
-            type="text" 
-            placeholder="Enter name" 
+          <input
+            type="text"
+            placeholder="Enter name"
             formControlName="clientName"
-            [class.error]="isFieldInvalid('clientName')" />
-          @if (getFieldError('clientName')) {
-            <span class="error-message">{{ getFieldError('clientName') }}</span>
+            [class.error]="isFieldInvalid('clientName')"
+          />
+          @if (getFieldError("clientName")) {
+            <span class="error-message">{{ getFieldError("clientName") }}</span>
           }
         </div>
 
@@ -76,59 +95,67 @@
         <div class="form-row two-col">
           <div class="form-group">
             <label>Designation <span class="required">*</span></label>
-            <input 
-              type="text" 
-              placeholder="Enter designation" 
+            <input
+              type="text"
+              placeholder="Enter designation"
               formControlName="designation"
-              [class.error]="isFieldInvalid('designation')" />
-            @if (getFieldError('designation')) {
-              <span class="error-message">{{ getFieldError('designation') }}</span>
+              [class.error]="isFieldInvalid('designation')"
+            />
+            @if (getFieldError("designation")) {
+              <span class="error-message">{{
+                getFieldError("designation")
+              }}</span>
             }
           </div>
 
           <div class="form-group">
             <label>Company name (Optional)</label>
-            <input 
-              type="text" 
-              placeholder="Enter company name" 
-              formControlName="companyName" />
+            <input
+              type="text"
+              placeholder="Enter company name"
+              formControlName="companyName"
+            />
           </div>
         </div>
 
         <!-- SLUG -->
         <div class="form-group">
           <label>Slug <span class="required">*</span></label>
-          <input 
-            type="text" 
-            placeholder="slug-xyz" 
+          <input
+            type="text"
+            placeholder="slug-xyz"
             formControlName="slug"
-            [class.error]="isFieldInvalid('slug')" />
-          @if (getFieldError('slug')) {
-            <span class="error-message">{{ getFieldError('slug') }}</span>
+            [class.error]="isFieldInvalid('slug')"
+          />
+          @if (getFieldError("slug")) {
+            <span class="error-message">{{ getFieldError("slug") }}</span>
           }
-          <small class="helper-text">Only lowercase letters, numbers, and hyphens allowed</small>
+          <small class="helper-text"
+            >Only lowercase letters, numbers, and hyphens allowed</small
+          >
         </div>
 
         <!-- PROJECTS -->
         <div class="form-group">
-          <label>Projects <span class="required">*</span></label>
-          <select 
-            formControlName="projects"
-            [class.error]="isFieldInvalid('projects')">
-            <option value="" disabled>Select projects</option>
-            @for (project of projects; track project.id) {
-              <option [value]="project.id">{{ project.name }}</option>
+          <label>Projects (Optional)</label>
+
+          <select formControlName="projects" multiple>
+            @for (project of projects; track project._id) {
+              <option [value]="project._id">{{ project.projectTitle }}</option>
             }
           </select>
-          @if (getFieldError('projects')) {
-            <span class="error-message">{{ getFieldError('projects') }}</span>
+
+          @if (getFieldError("projects")) {
+            <span class="error-message">{{ getFieldError("projects") }}</span>
           }
         </div>
 
         <!-- DESCRIPTION -->
         <div class="form-group">
           <div class="description-wrapper">
-            <label class="desc-label">Description <span class="required">*</span></label>
+            <label class="desc-label"
+              >Description <span class="required">*</span></label
+            >
 
             <div class="editor-container">
               <!-- Toolbar -->
@@ -153,9 +180,13 @@
 
                   <div class="divider"></div>
 
-                  <button type="button"><i class="bi bi-link-45deg"></i></button>
+                  <button type="button">
+                    <i class="bi bi-link-45deg"></i>
+                  </button>
                   <button type="button"><i class="bi bi-image"></i></button>
-                  <button type="button"><i class="bi bi-grid-3x3-gap"></i></button>
+                  <button type="button">
+                    <i class="bi bi-grid-3x3-gap"></i>
+                  </button>
                 </div>
 
                 <button class="more-btn" type="button">
@@ -164,27 +195,28 @@
               </div>
 
               <!-- Textarea -->
-              <textarea 
-                placeholder="Write description..." 
+              <textarea
+                placeholder="Write description..."
                 class="editor-textarea"
                 formControlName="description"
-                [class.error]="isFieldInvalid('description')"></textarea>
+                [class.error]="isFieldInvalid('description')"
+              ></textarea>
 
               <div class="word-count">Word count: {{ wordCount() }}</div>
-              @if (getFieldError('description')) {
-                <span class="error-message">{{ getFieldError('description') }}</span>
+              @if (getFieldError("description")) {
+                <span class="error-message">{{
+                  getFieldError("description")
+                }}</span>
               }
             </div>
           </div>
         </div>
-
       </form>
     </div>
 
     <!-- RIGHT CARD -->
     <div class="right-card">
       <form [formGroup]="form">
-        
         <div class="form-group">
           <label>Status <span class="required">*</span></label>
           <select formControlName="status">
@@ -195,22 +227,24 @@
         </div>
 
         <div class="form-group">
-          <label>Publish date 
-            @if (form.get('status')?.value === 'Scheduled') {
+          <label
+            >Publish date
+            @if (form.get("status")?.value === "Scheduled") {
               <span class="required">*</span>
             }
           </label>
-          <input 
-            type="datetime-local" 
+          <input
+            type="datetime-local"
             formControlName="publishDate"
-            [class.error]="isFieldInvalid('publishDate')" />
-          @if (getFieldError('publishDate')) {
-            <span class="error-message">{{ getFieldError('publishDate') }}</span>
+            [class.error]="isFieldInvalid('publishDate')"
+          />
+          @if (getFieldError("publishDate")) {
+            <span class="error-message">{{
+              getFieldError("publishDate")
+            }}</span>
           }
         </div>
-
       </form>
     </div>
-
   </div>
 </div>

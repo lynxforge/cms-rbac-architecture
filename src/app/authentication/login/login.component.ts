@@ -74,7 +74,9 @@ export class LoginComponent {
         this.isLoading = false;
 
         sessionStorage.setItem('token', res.token);
-        sessionStorage.setItem('email', this.loginForm.value.email)
+        sessionStorage.setItem('email', this.loginForm.value.email);
+        sessionStorage.setItem('role', res.admin.role);
+        sessionStorage.setItem('permissions', JSON.stringify(res.admin.permissions || []));
 
         this.auth.setLoginState(true);
 
