@@ -19,7 +19,7 @@
 
         <tbody>
             @for (row of data; track row.id) {
-            <tr class="table-row" [class.selected]="isSelected(row)">
+            <tr class="table-row" [class.selected]="isSelected(row)" (click)="$event.stopPropagation()">
 
                 <td class="checkbox-col">
                     <input type="checkbox" class="custom-checkbox" [checked]="isSelected(row)"
@@ -42,7 +42,7 @@
                     }
 
                     @else if (col.type === 'status') {
-                    <span [class]="'status-pill status-' + getCellClass(col, getCellValue(row, col.field))">
+                    <span [class]="'status-pill status-' + getCellClass(col, getCellValue(row, col.field))" (click)="statusClick(row); $event.stopPropagation()">
                         <span class="status-dot"></span>
                         {{ getCellValue(row, col.field) }}
                     </span>
@@ -60,7 +60,7 @@
                     <div class="actions-col-inner">
                         @for (action of actions; track action.action) {
                         <button class="action-btn" [class.danger]="action.danger"
-                            [title]="action.label || action.action" (click)="handleAction(action.action, row)">
+                            [title]="action.label || action.action" (click)="handleAction(action.action, row, $event)">
                             <i [class]="action.iconClass"></i>
                         </button>
                         }

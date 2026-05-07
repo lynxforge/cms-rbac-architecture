@@ -1,15 +1,29 @@
-<div class="page-wrapper">
+<form class="page-wrapper" [formGroup]="form" (ngSubmit)="submit()">
 
 
   <div class="page-header">
     <div class="title">
-      <i class="bi bi-arrow-left"></i>
+      <i class="bi bi-arrow-left" (click)="goBack()"></i>
       <h2>Add Forms</h2>
     </div>
 
     <div class="header-actions">
-      <button class="btn cancel">Cancel</button>
-      <button class="btn publish">Publish</button>
+      <button class="btn cancel" (click)="goBack()">Cancel</button>
+      <button (click)="submit()" class="btn publish" [disabled]="isSubmitting">
+        <span class="d-flex align-items-center gap-2">
+          @if (isSubmitting) {
+          <span class="spinner-border spinner-border-sm"></span>
+          }
+
+          <span>
+            {{
+            isSubmitting
+            ? (isEditMode ? 'Updating...' : 'Publishing...')
+            : (isEditMode ? 'Update' : 'Publish')
+            }}
+          </span>
+        </span>
+      </button>
     </div>
   </div>
 
@@ -19,29 +33,44 @@
     <div class="left-card">
       <div class="form-group">
         <label>Title <span>*</span></label>
-        <input type="text" placeholder="Enter title" />
+        <input type="text" placeholder="Enter title" formControlName="title" (input)="generateSlug()" />
       </div>
 
       <div class="form-group">
         <label>URL <span>*</span></label>
         <div class="url-input">
-          <input type="text" placeholder="Enter URL" />
+          <input type="text" placeholder="Enter URL" formControlName="url" />
           <i class="bi bi-copy"></i>
         </div>
       </div>
 
       <div class="form-group">
         <label>Slug <span>*</span></label>
-        <input type="text" value="Slug xyz" />
+        <input type="text" value="Slug xyz" type="text" formControlName="slug" />
       </div>
 
       <div class="form-group">
         <label>Feature Image <span>*</span></label>
-        <div class="upload-box">
+        <div class="upload-box" [class.dragging]="isDragging" (dragover)="onDragOver($event)"
+          (dragleave)="onDragLeave($event)" (drop)="onDrop($event)">
           <p>Drop files to upload</p>
           <span>or</span>
-          <button>Select Files</button>
+          <button type="button" (click)="fileInput.click()">Select Files</button>
+
+          <input type="file" hidden #fileInput accept="image/*" (change)="onFileChange($event)" />
+
           <small>Maximum upload file size: 256 MB.</small>
+
+          @if (imagePreview) {
+          <div class="image-preview">
+            <img [src]="imagePreview" />
+
+            <button type="button" class="remove-image" (click)="removeImage()">
+              <i class="bi bi-x-lg"></i>
+            </button>
+          </div>
+          }
+
         </div>
       </div>
     </div>
@@ -51,20 +80,25 @@
       <div class="right-card">
         <div class="form-group">
           <label>Status <span>*</span></label>
-          <select>
-            <option>Select status</option>
+          <select formControlName="status">
+            <option value="Published">Published</option>
+            <option value="Draft">Draft</option>
+            <option value="Scheduled">Scheduled</option>
           </select>
         </div>
 
         <div class="form-group">
           <label>Publish date <span>*</span></label>
-          <input type="text" value="22/12/2025 at 11:00 PM" />
+          <input type="datetime-local" formControlName="publishDate" />
         </div>
 
         <div class="form-group">
-          <label>Display Pages <span>*</span></label>
-          <select>
-            <option>Select pages</option>
+          <label>Display Pages</label>
+          <select formControlName="displayPages">
+            <option value="Home">Home</option>
+            <option value="Contact">Contact</option>
+            <option value="Career">Career</option>
+            <option value="Services">Services</option>
           </select>
         </div>
       </div>
@@ -98,5 +132,4 @@
 
     </div>
   </div>
-</div>
-
+</form>

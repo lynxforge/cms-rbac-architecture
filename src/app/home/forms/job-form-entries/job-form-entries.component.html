@@ -1,93 +1,78 @@
-<div class="page-wrapper">
+<app-data-page 
+  title="Form Entries" 
+  [showHeader]="true" 
+  [showTabs]="true" 
+  [showPagination]="true"
+  [tabs]="tabs"
+  [activeTab]="activeTab"
+  [pagination]="pagination"
+  (pageChange)="handlePageChange($event)">
 
-  <!-- Header -->
-  <div class="page-header">
-    <h2>
-      Form Entries
-<a class="job-link">“Contact Us ”</a>
-    </h2>
-  </div>
-  
-    <a href="view-job-detail" class="view-btn">View Form</a>
- 
-
-   <div class="tabs-row">
-    <div class="tabs">
-      <span class="active">All Form Enteries (34)</span>
-       
-    </div>
-<div class="tab-actions">
-    <div class="contact-wrapper">
-  <button class="contact-btn" (click)="open = !open">
-    Contact Us
-    <span class="caret"></span>
+  <button header-actions class="btn-export">
+    View Form
   </button>
 
-  <div class="menu" *ngIf="open">
-    <div class="menu-item">Email</div>
-    <div class="menu-item">Call</div>
-    <div class="menu-item">WhatsApp</div>
+  <div tab-actions class="filter-dropdown">
+
+    <select
+      class="filter-select"
+      [value]="selectedFormId"
+      (change)="handleFormFilterChange($any($event.target).value)"
+    >
+      <option value="all">
+        All Forms
+      </option>
+
+      @for (form of formOptions; track form.id) {
+        <option [value]="form.id">
+          {{ form.title }}
+        </option>
+      }
+    </select>
+
   </div>
-</div>
 
-            <button class="icon-action">
-                <i class="bi bi-search"></i>
-                <span class="icon">
-                    <svg width="18" height="18" viewBox="0 0 24 24">
+  <button tab-actions class="icon-btn" title="Search">
+    <i class="bi bi-search"></i>
+  </button>
 
-                        <line x1="4" y1="6" x2="20" y2="6" stroke="#0e162b" stroke-width="2" stroke-linecap="round" />
+  <button tab-actions class="icon-btn" title="Sort">
+    <i class="bi bi-arrow-down-up"></i>
+  </button>
 
-                        <line x1="7" y1="12" x2="18" y2="12" stroke="#0e162b" stroke-width="2" stroke-linecap="round" />
-
-                        <line x1="10" y1="18" x2="16" y2="18" stroke="#0e162b" stroke-width="2"
-                            stroke-linecap="round" />
-                    </svg>
-                </span>
-            </button>
-
-            <button class="icon-action">
-                <i class="bi bi-arrow-down-up"></i>
-            </button>
-        </div>
+  <div table>
+    <app-data-table 
+      [data]="filteredFormEntry" 
+      [columns]="columns"
+      [actions]="actions"
+      (rowClick)="openViewFromRow($event)"
+      (actionClick)="handleAction($event)"
+      (selectionChange)="handleSelectionChange($event)"
+      >
+    </app-data-table>
   </div>
-</div>
 
-<!-- <div class="table-wrapper"> -->
-  <table>
-    <thead>
-      <tr>
-        <th><input type="checkbox" /></th>
-        <th>Entries ID</th>
-        <th>Entries Name</th>
-        <th>Email id</th>
-        <th>Mobile no</th>
-        <th>Message</th>
-        <th>Submitted On</th>
-        <th class="action-col"></th>
-      </tr>
-    </thead>
+</app-data-page>
 
-    <tbody>
-      <tr *ngFor="let entry of entries">
-        <td><input type="checkbox" /></td>
+<app-confirm-modal
+  [open]="showDeleteModal"
+  title="Delete Form Entry"
+  message="Are you sure you want to delete this form entry?"
+  (confirm)="confirmDelete()"
+  (close)="showDeleteModal = false">
+</app-confirm-modal>
 
-        <td class="entry-id">{{ entry.id }}</td>
+<app-confirm-modal
+  [open]="showBulkDeleteModal"
+  title="Delete Form Entries"
+  message="Delete selected form entries?"
+  (confirm)="confirmBulkDelete()"
+  (close)="showBulkDeleteModal = false">
+</app-confirm-modal>
 
-        <td>{{ entry.name }}</td>
-
-        <td class="email">{{ entry.email }}</td>
-
-        <td>{{ entry.mobile }}</td>
-
-        <td class="message">{{ entry.message }}</td>
-
-        <td class="date">{{ entry.date }}</td>
-
-        <td class="actions">
-          <i class="bi bi-eye icon view"></i>
-          <i class="bi bi-trash icon delete"></i>
-        </td>
-      </tr>
-    </tbody>
-  </table>
-<!-- </div> -->
+<app-view-modal
+  [open]="showViewModal"
+  [data]="selectedFormEntry"
+  [fields]="viewFields"
+  (close)="showViewModal = false">
+</app-view-modal>

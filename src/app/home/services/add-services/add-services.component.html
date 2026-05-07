@@ -1,139 +1,263 @@
-<form [formGroup]="form" class="page">
-  <div class="header">
-    <div class="left">
-      <mat-icon class="back">arrow_back</mat-icon>
-      <h2>Add Services</h2>
+<form [formGroup]="form" (ngSubmit)="submit()">
+
+  <div class="as-page">
+
+    <div class="as-header">
+      <div class="as-header__left">
+        <button type="button" class="as-back-btn" (click)="goBack()" title="Go back">
+          <i class="bi bi-arrow-left"></i>
+        </button>
+        <h1 class="as-page-title">Add Services</h1>
+      </div>
+      <div class="as-header__right">
+        <button type="button" class="as-btn as-btn--cancel" (click)="goBack()">Cancel</button>
+        <button type="submit" class="as-btn as-btn--publish" [disabled]="isSubmitting">
+          @if (!isSubmitting) {
+            <span>
+              {{ isEditMode ? 'Update' : 'Publish' }}
+            </span>
+          } @else {
+            <span class="as-spinner">
+              <span class="spinner-border spinner-border-sm"></span>
+            </span>
+          }
+        </button>
+      </div>
     </div>
 
-    <div class="right">
-      <button mat-button class="cancel">Cancel</button>
-      <button mat-raised-button class="publish-btn">Publish</button>
+    <div class="row g-4 align-items-start">
+
+      <div class="col-lg-8">
+        <div class="as-card">
+
+          <div class="as-field-group">
+            <label class="as-label as-label--required" for="title">Title</label>
+            <input id="title" type="text" class="as-input" [class.as-input--error]="isInvalid('title')"
+              placeholder="Enter title" formControlName="title" />
+            <span class="as-error-msg" *ngIf="isInvalid('title')">Title is required.</span>
+          </div>
+
+          <div class="as-field-group">
+            <label class="as-label as-label--required" for="slug">Slug</label>
+            <input id="slug" type="text" class="as-input" [class.as-input--error]="isInvalid('slug')"
+              placeholder="Slug xyz" formControlName="slug" />
+            <span class="as-error-msg" *ngIf="isInvalid('slug')">Slug is required.</span>
+          </div>
+
+          <div class="as-field-group">
+            <label class="as-label as-label--required">Short Description</label>
+            <div class="as-editor" [class.as-editor--error]="isInvalid('shortDescription')">
+              <div class="as-editor__toolbar">
+                <div class="as-toolbar__left">
+                  <span class="as-toolbar__para">Paragraph</span>
+                  <i class="bi bi-chevron-down as-toolbar__para-caret"></i>
+                </div>
+                <div class="as-toolbar__divider"></div>
+                <div class="as-toolbar__actions">
+                  <button type="button" class="as-toolbar__btn" title="Bold"><i class="bi bi-type-bold"></i></button>
+                  <button type="button" class="as-toolbar__btn" title="Italic"><i
+                      class="bi bi-type-italic"></i></button>
+                  <button type="button" class="as-toolbar__btn" title="Underline"><i
+                      class="bi bi-type-underline"></i></button>
+                  <button type="button" class="as-toolbar__btn as-toolbar__btn--dropdown" title="Text style"><i
+                      class="bi bi-chevron-down"></i></button>
+                  <div class="as-toolbar__divider"></div>
+                  <button type="button" class="as-toolbar__btn" title="Bullet list"><i
+                      class="bi bi-list-ul"></i></button>
+                  <button type="button" class="as-toolbar__btn" title="Ordered list"><i
+                      class="bi bi-list-ol"></i></button>
+                  <button type="button" class="as-toolbar__btn" title="Align"><i class="bi bi-text-left"></i></button>
+                  <button type="button" class="as-toolbar__btn as-toolbar__btn--dropdown" title="Align options"><i
+                      class="bi bi-chevron-down"></i></button>
+                  <div class="as-toolbar__divider"></div>
+                  <button type="button" class="as-toolbar__btn" title="Insert link"><i
+                      class="bi bi-link-45deg"></i></button>
+                  <button type="button" class="as-toolbar__btn" title="Insert image"><i
+                      class="bi bi-image"></i></button>
+                  <button type="button" class="as-toolbar__btn" title="Insert table"><i
+                      class="bi bi-table"></i></button>
+                  <button type="button" class="as-toolbar__btn as-toolbar__btn--dropdown" title="More"><i
+                      class="bi bi-chevron-down"></i></button>
+                  <div class="as-toolbar__divider"></div>
+                  <button type="button" class="as-toolbar__btn" title="More options"><i
+                      class="bi bi-three-dots"></i></button>
+                </div>
+              </div>
+              <textarea class="as-editor__body" rows="5" placeholder="Write description..." formControlName="shortDescription"
+                (input)="updateWordCount('shortDescription')"></textarea>
+              <div class="as-editor__footer">
+                <span class="as-word-count">Word count : {{ wordCounts['shortDescription'] }}</span>
+                <i class="bi bi-arrows-angle-expand as-editor__resize"></i>
+              </div>
+            </div>
+            <span class="as-error-msg" *ngIf="isInvalid('shortDescription')">Short description is required.</span>
+          </div>
+
+          <div class="as-field-group as-field-group--last">
+            <label class="as-label">Description</label>
+            <div class="as-editor">
+              <div class="as-editor__toolbar">
+                <div class="as-toolbar__left">
+                  <span class="as-toolbar__para">Paragraph</span>
+                  <i class="bi bi-chevron-down as-toolbar__para-caret"></i>
+                </div>
+                <div class="as-toolbar__divider"></div>
+                <div class="as-toolbar__actions">
+                  <button type="button" class="as-toolbar__btn" title="Bold"><i class="bi bi-type-bold"></i></button>
+                  <button type="button" class="as-toolbar__btn" title="Italic"><i
+                      class="bi bi-type-italic"></i></button>
+                  <button type="button" class="as-toolbar__btn" title="Underline"><i
+                      class="bi bi-type-underline"></i></button>
+                  <button type="button" class="as-toolbar__btn as-toolbar__btn--dropdown" title="Text style"><i
+                      class="bi bi-chevron-down"></i></button>
+                  <div class="as-toolbar__divider"></div>
+                  <button type="button" class="as-toolbar__btn" title="Bullet list"><i
+                      class="bi bi-list-ul"></i></button>
+                  <button type="button" class="as-toolbar__btn" title="Ordered list"><i
+                      class="bi bi-list-ol"></i></button>
+                  <button type="button" class="as-toolbar__btn" title="Align"><i class="bi bi-text-left"></i></button>
+                  <button type="button" class="as-toolbar__btn as-toolbar__btn--dropdown" title="Align options"><i
+                      class="bi bi-chevron-down"></i></button>
+                  <div class="as-toolbar__divider"></div>
+                  <button type="button" class="as-toolbar__btn" title="Insert link"><i
+                      class="bi bi-link-45deg"></i></button>
+                  <button type="button" class="as-toolbar__btn" title="Insert image"><i
+                      class="bi bi-image"></i></button>
+                  <button type="button" class="as-toolbar__btn" title="Insert table"><i
+                      class="bi bi-table"></i></button>
+                  <button type="button" class="as-toolbar__btn as-toolbar__btn--dropdown" title="More"><i
+                      class="bi bi-chevron-down"></i></button>
+                  <div class="as-toolbar__divider"></div>
+                  <button type="button" class="as-toolbar__btn" title="More options"><i
+                      class="bi bi-three-dots"></i></button>
+                </div>
+              </div>
+              <textarea class="as-editor__body as-editor__body--lg" rows="9" placeholder="Write description..."
+                formControlName="description" (input)="updateWordCount('desc')"></textarea>
+              <div class="as-editor__footer">
+                <span class="as-word-count">Word count : {{ wordCounts['desc'] }}</span>
+                <i class="bi bi-arrows-angle-expand as-editor__resize"></i>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="col-lg-4">
+        <div class="as-card as-card--sidebar">
+
+          <div class="as-field-group">
+            <label class="as-label as-label--required">Status</label>
+            <div class="as-status-toggle">
+              <button type="button" class="as-status-toggle__btn"
+                [class.as-status-toggle__btn--active]="form.value.status === 'Active'" (click)="setStatus('Active')">
+                <span class="as-status-toggle__dot as-status-toggle__dot--active"></span>
+                Active
+              </button>
+              <button type="button" class="as-status-toggle__btn"
+                [class.as-status-toggle__btn--inactive]="form.value.status === 'Inactive'"
+                (click)="setStatus('Inactive')">
+                <span class="as-status-toggle__dot as-status-toggle__dot--inactive"></span>
+                Inactive
+              </button>
+            </div>
+          </div>
+
+          <div class="as-field-group as-field-group--last">
+            <label class="as-label as-label--required">Feature Image</label>
+
+            <div class="as-upload-box" [class.as-upload-box--dragging]="isDragging"
+              [class.as-upload-box--has-image]="!!imagePreview" (dragover)="onDragOver($event)"
+              (dragleave)="onDragLeave($event)" (drop)="onDrop($event)">
+              <ng-container *ngIf="!imagePreview">
+                <div class="as-upload-box__icon">
+                  <i class="bi bi-cloud-arrow-up"></i>
+                </div>
+                <p class="as-upload-box__label">Drop files to upload</p>
+                <span class="as-upload-box__or">or</span>
+                <input type="file" accept="image/*" class="as-file-input" (change)="onFileChange($event)" #fileInput />
+                <button type="button" class="as-btn as-btn--select" (click)="fileInput.click()">
+                  Select Files
+                </button>
+                <small class="as-upload-box__hint">Maximum upload file size: 256 MB.</small>
+              </ng-container>
+
+              <ng-container *ngIf="imagePreview">
+                <div class="as-upload-preview">
+                  <img [src]="imagePreview" alt="Preview" class="as-upload-preview__img" />
+                  <button type="button" class="as-upload-preview__remove" (click)="removeImage()" title="Remove image">
+                    <i class="bi bi-x-lg"></i>
+                  </button>
+                </div>
+              </ng-container>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
     </div>
-  </div>
 
-  <div class="grid">
+    <div class="as-card as-card--projects mt-4">
+      <h2 class="as-section-heading">Projects</h2>
 
-    <mat-card class="card">
+      <div class="as-table-wrapper">
+        <table class="as-table">
+          <thead>
+            <tr>
+              <th class="as-table__th as-table__th--check">
+                <input type="checkbox" class="as-checkbox" (change)="toggleAllProjects($event)" />
+              </th>
+              <th class="as-table__th">Title</th>
+              <th class="as-table__th">Short Description</th>
+              <th class="as-table__th">Link</th>
+              <th class="as-table__th as-table__th--actions"></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let project of projects; let i = index" class="as-table__row">
+              <td class="as-table__td as-table__td--check">
+                <input type="checkbox" class="as-checkbox" [(ngModel)]="project.selected"
+                  [ngModelOptions]="{standalone: true}" />
+              </td>
+              <td class="as-table__td">
+                <div class="as-project-title">
+                  <div class="as-project-thumb">
+                    <i class="bi bi-camera"></i>
+                  </div>
+                  <span class="as-project-name">{{ project.title }}</span>
+                </div>
+              </td>
+              <td class="as-table__td as-table__td--ellipsis">{{ project.shortDesc }}</td>
+              <td class="as-table__td as-table__td--ellipsis as-table__td--link">{{ project.link }}</td>
+              <td class="as-table__td as-table__td--actions">
+                <button type="button" class="as-action-btn as-action-btn--edit" title="Edit project"
+                  (click)="editProject(i)">
+                  <i class="bi bi-pencil"></i>
+                </button>
+                <button type="button" class="as-action-btn as-action-btn--delete" title="Delete project"
+                  (click)="deleteProject(i)">
+                  <i class="bi bi-trash3"></i>
+                </button>
+              </td>
+            </tr>
 
-      <mat-form-field appearance="outline" class="full">
-        <mat-label>Title *</mat-label>
-        <input matInput placeholder="Enter title" formControlName="title">
-      </mat-form-field>
-
-      <mat-form-field appearance="outline" class="full">
-        <mat-label>Slug *</mat-label>
-        <input matInput placeholder="Slug xyz" formControlName="slug">
-      </mat-form-field>
-
-      <label class="section-label">Short Description *</label>
-
-      <div class="editor">
-        <div class="editor-toolbar">
-          <span>Paragraph</span>
-          <mat-icon>format_bold</mat-icon>
-          <mat-icon>format_italic</mat-icon>
-          <mat-icon>format_underlined</mat-icon>
-          <mat-icon>format_list_bulleted</mat-icon>
-          <mat-icon>format_list_numbered</mat-icon>
-          <mat-icon>link</mat-icon>
-          <mat-icon>image</mat-icon>
-          <mat-icon>more_horiz</mat-icon>
-        </div>
-
-        <textarea rows="4" placeholder="Write description..." formControlName="shortDesc"></textarea>
-        <div class="count">Word count : 0</div>
+            <tr *ngIf="projects.length === 0">
+              <td colspan="5" class="as-table__empty">
+                <i class="bi bi-folder2-open"></i>
+                <span>No projects added yet</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
       </div>
 
-      <label class="section-label">Description</label>
-
-      <div class="editor">
-        <div class="editor-toolbar">
-          <span>Paragraph</span>
-          <mat-icon>format_bold</mat-icon>
-          <mat-icon>format_italic</mat-icon>
-          <mat-icon>format_underlined</mat-icon>
-          <mat-icon>format_list_bulleted</mat-icon>
-          <mat-icon>format_list_numbered</mat-icon>
-          <mat-icon>link</mat-icon>
-          <mat-icon>image</mat-icon>
-          <mat-icon>more_horiz</mat-icon>
-        </div>
-
-        <textarea rows="6" placeholder="Write description..." formControlName="description"></textarea>
-        <div class="count">Word count : 0</div>
-      </div>
-
-    </mat-card>
-
-    <mat-card class="side-card">
-
-      <mat-form-field appearance="outline" class="full">
-        <mat-label>Status *</mat-label>
-        <mat-select formControlName="status">
-          <mat-option value="active">Active</mat-option>
-          <mat-option value="inactive">Inactive</mat-option>
-        </mat-select>
-      </mat-form-field>
-
-      <label class="section-label">Feature Image *</label>
-
-      <div class="upload-box">
-        <p>Drop files to upload</p>
-        <span>or</span>
-        <button mat-stroked-button>Select Files</button>
-        <small>Maximum upload file size: 256 MB.</small>
-      </div>
-
-    </mat-card>
+      <button type="button" class="as-add-project-btn" (click)="addProject()">
+        <i class="bi bi-plus-lg"></i>
+        Add Project
+      </button>
+    </div>
 
   </div>
 </form>
-
-<mat-card class="projects-card">
-
-  <h3>Projects</h3>
-
-  <table class="projects-table">
-    <thead>
-      <tr>
-        <th><input type="checkbox" /></th>
-        <th>Title</th>
-        <th>Short Description</th>
-        <th>Link</th>
-        <th></th>
-      </tr>
-    </thead>
-
-    <tbody>
-      <tr *ngFor="let p of projects; let i = index">
-        <td><input type="checkbox" /></td>
-
-        <td class="title-cell">
-          <div class="thumb">
-            <mat-icon>image</mat-icon>
-          </div>
-          <span>{{ p.title }}</span>
-        </td>
-
-        <td class="desc">
-          {{ p.desc }}
-        </td>
-
-        <td class="link">
-          {{ p.link }}
-        </td>
-
-        <td class="actions">
-          <mat-icon class="edit">edit</mat-icon>
-          <mat-icon class="delete" (click)="deleteProject(i)">delete</mat-icon>
-        </td>
-      </tr>
-    </tbody>
-  </table>
-
-  <button mat-stroked-button class="add-project-btn">
-    + Add Project
-  </button>
-
-</mat-card>
-

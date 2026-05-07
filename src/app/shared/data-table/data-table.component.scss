@@ -119,6 +119,16 @@ tbody tr {
     font-size: 12.5px;
     font-weight: 600;
     white-space: nowrap;
+
+    &:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+    }
+
+    &:active {
+        transform: translateY(0);
+        box-shadow: none;
+    }
 }
 
 .status-dot {
@@ -135,6 +145,11 @@ tbody tr {
     .status-dot {
         background: #22c55e;
     }
+
+    &:hover {
+        background: #dcfce7;
+        color: #14532d;
+    }
 }
 
 .status-pill.status-inactive {
@@ -144,6 +159,11 @@ tbody tr {
     .status-dot {
         background: #94a3b8;
     }
+
+    &:hover {
+        background: #e2e8f0;
+        color: #334155;
+    }
 }
 
 .status-pill.status-pending {
@@ -152,6 +172,11 @@ tbody tr {
 
     .status-dot {
         background: #f59e0b;
+    }
+
+    &:hover {
+        background: #fef3c7;
+        color: #78350f;
     }
 }
 

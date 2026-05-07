@@ -12,18 +12,22 @@ export class MediaService {
     constructor(private http: HttpClient) { }
 
     getAllMedia(): Observable<any> {
-        return this.http.get(this.api);
+        return this.http.get<any>(this.api);
     }
 
     uploadMedia(file: File): Observable<any> {
         const formData = new FormData();
         formData.append('image', file);
 
-        return this.http.post(this.api, formData);
+        return this.http.post<any>(this.api, formData);
     }
 
-    deleteMedia(id: string): Observable<any> {
-        return this.http.delete(`${this.api}/${id}`);
+    deleteMedia(id: string, module: string): Observable<any> {
+        return this.http.delete(`${this.api}/${id}`, {
+            body: {
+                id, module
+            }
+        });
     }
 
     updateMedia(id: string, file: File): Observable<any> {

@@ -1,165 +1,116 @@
 <div class="top-header">
   <h2>Media</h2>
   <div class="action-buttons">
-    <div class="view-toggle">
-      <a routerLink="/media" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
-        <i class="bi bi-list"></i>
-      </a>
-
-      <a routerLink="/media-two" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
-        <i class="bi bi-grid"></i>
-      </a>
-    </div>
-
-    <button class="btn export-btn">
-      <i class="bi bi-upload"></i>
-      Export
-      <i class="bi bi-chevron-down"></i>
-    </button>
 
     <button class="btn add-btn" routerLink="/add-image">
       <i class="bi bi-plus-lg"></i>
       Add Media
     </button>
-
   </div>
 </div>
 
-@if (isLoading) { <div class="loading-state">Loading...</div> }
-@if (errorMsg) { <div class="error-box">{{ errorMsg }}</div> }
+<div class="gallery-container">
 
-<div class="tabs-row">
-  <div class="tabs">
-    <span class="active">All Users (34)</span>
-    <span class="divider">|</span>
-    <span class="adm">Administrator (21)</span>
-    <span class="divider">|</span>
-    <span class="adm">Author (34)</span>
-    <span class="divider">|</span>
-    <span class="adm">Contributor (3)</span>
-    <span class="divider">|</span>
-    <span class="adm">Subscriber (21)</span>
-
-  </div>
-  <div class="tab-actions">
-    <button class="icon-action">
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div class="search-box">
       <i class="bi bi-search"></i>
-      <span class="icon">
-        <svg width="18" height="18" viewBox="0 0 24 24">
-
-          <line x1="4" y1="6" x2="20" y2="6" stroke="#0e162b" stroke-width="2" stroke-linecap="round" />
-
-          <line x1="7" y1="12" x2="18" y2="12" stroke="#0e162b" stroke-width="2" stroke-linecap="round" />
-
-          <line x1="10" y1="18" x2="16" y2="18" stroke="#0e162b" stroke-width="2" stroke-linecap="round" />
-        </svg>
-      </span>
-    </button>
-
-    <button class="icon-action">
-      <i class="bi bi-arrow-down-up"></i>
-    </button>
-  </div>
-</div>
-
-
-<div class="file-table">
-  <div class="table-header">
-    <div class="col checkbox">
-      <label class="custom-checkbox">
-        <input type="checkbox">
-        <span class="checkmark"></span>
-      </label>
+      <input type="text" placeholder="Search here..." [(ngModel)]="search" (input)="handleSearch()" />
     </div>
 
-    <div class="col title">Title</div>
-    <div class="col role">Role</div>
-    <div class="col actions"></div>
+    <div class="actions">
+
+      <button class="filter-btn">
+        <i class="bi bi-funnel"></i>
+        Filter
+      </button>
+
+      <button class="filter-btn">
+        <i class="bi bi-arrow-down-up"></i>
+        Sort By
+      </button>
+
+    </div>
   </div>
 
-  @for (item of files; track item._id) {
-  <div class="table-row">
+  @if (loading) {
+  <div class="loading-wrapper">
+    <div class="spinner-border"></div>
+  </div>
+  } @else {
+  <div class="row g-4">
+    @for (item of filteredMedia; track item._id) {
+    <div class="col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
 
-    <div class="col checkbox">
-      <input type="checkbox" />
-    </div>
+      <div class="media-card" (mouseenter)="hoveredId = item._id" (mouseleave)="hoveredId = null">
 
-    <div class="col title">
-      <img [src]="item.image" alt="img" />
-      <div class="text">
-        <p class="name">Media Image</p>
-        <span>{{ item.image }}</span>
+        <div class="image-wrapper">
+          <img [src]="item.url" [alt]="item.title" />
+
+          @if (editingId !== item._id) {
+          <div class="overlay-actions" [class.show]="hoveredId === item._id">
+
+            <button class="overlay-btn" (click)="renameMedia(item)">
+              <i class="bi bi-pencil"></i>
+            </button>
+
+            <button class="overlay-btn" (click)="cropMedia(item)">
+              <i class="bi bi-crop"></i>
+            </button>
+
+            <button class="overlay-btn delete" (click)="openDeleteModal(item)">
+              <i class="bi bi-trash"></i>
+            </button>
+          </div>
+          } @else {
+          <div class="rename-box">
+            <input type="text" [(ngModel)]="renameText" (blur)="saveRename(item)" (keyup.enter)="saveRename(item)"
+              placeholder="Rename image" />
+          </div>
+          }
+
+        </div>
       </div>
-    </div>
 
-    <div class="col role">
-      {{ item.role }}
-    </div>
+      <div class="media-info">
 
-    <div class="col actions">
-      <i class="bi bi-download" (click)="downloadImage(item.image)"></i>
-      <!-- <i class="bi bi-eye"></i>
-      <i class="bi bi-pencil"></i> -->
-      <i class="bi bi-trash text-danger" (click)="deleteMedia(item._id)"></i>
-    </div>
+        <h6>
+          {{ item.title || 'Untitled' }}
+        </h6>
 
+        <span>
+          {{ item.module }}
+        </span>
+      </div>
+
+    </div>
+    }
   </div>
   }
-
 </div>
 
-<!-- @if (showApplicationsModal) {
-<div class="modal-overlay" (click)="showApplicationsModal=false">
-
-  <div class="modal-box large" (click)="$event.stopPropagation()">
-
-    <div class="modal-header">
-      <h3>Applications</h3>
-      <span class="close-btn" (click)="showApplicationsModal=false">&times;</span>
+@if (showCropModal) {
+<div class="crop-overlay" (click)="showCropModal = false">
+  <div class="crop-modal" (click)="$event.stopPropagation()">
+    <div class="crop-header">
+      <h5>Crop Media</h5>
+      <button class="close-btn" (click)="showCropModal = false">
+        <i class="bi bi-x-lg"></i>
+      </button>
     </div>
 
-    <app-application [careerId]="selectedCareerId">
-    </app-application>
+    <div class="crop-body">
+      <image-cropper [imageURL]="cropImage?.url" [maintainAspectRatio]="false" format="png"></image-cropper>
+    </div>
 
-  </div>
-</div>
-}
-
-@if (showDeleteModal) {
-<div class="modal-overlay">
-  <div class="modal-box">
-    <h3>Delete Career</h3>
-    <p>Are you sure? This cannot be undone.</p>
-    <div class="modal-actions">
-      <button class="btn cancel" (click)="cancelDelete()">Cancel</button>
-      <button class="btn delete" (click)="confirmDelete()">Yes, Delete</button>
+    <div class="crop-footer">
+      <input type="text" placeholder="Rename cropped image" />
+      <button class="save-btn">Save</button>
     </div>
   </div>
 </div>
 }
 
-@if (showBulkDeleteModal) {
-<div class="modal-overlay">
-  <div class="modal-box">
-    <h3>Delete Selected</h3>
-    <p>Delete <strong>{{ selectedIds.size }}</strong> career(s)? This cannot be undone.</p>
-    <div class="modal-actions">
-      <button class="btn cancel" (click)="cancelBulkDelete()">Cancel</button>
-      <button class="btn delete" (click)="confirmBulkDelete()">Yes, Delete</button>
-    </div>
-  </div>
-</div>
-}
-
-@if (showDeleteAllModal) {
-<div class="modal-overlay">
-  <div class="modal-box">
-    <h3>Delete All Careers</h3>
-    <p>This will permanently delete <strong>ALL</strong> careers. This cannot be undone.</p>
-    <div class="modal-actions">
-      <button class="btn cancel" (click)="cancelDeleteAll()">Cancel</button>
-      <button class="btn delete" (click)="confirmDeleteAll()">Yes, Delete All</button>
-    </div>
-  </div>
-</div>
-} -->
+<app-confirm-modal [open]="showDeleteModal" title="Delete Media" message="Are you sure you want to delete this media?"
+  (confirm)="confirmDelete()" (close)="showDeleteModal = false">
+</app-confirm-modal>

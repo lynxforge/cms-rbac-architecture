@@ -44,6 +44,10 @@ export class DataTableComponent<T extends HasId> {
 
   @Output() actionClick = new EventEmitter<ActionEvent<T>>();
 
+  @Output() rowClick = new EventEmitter<any>();
+
+  @Output() statusToggle = new EventEmitter<any>();
+
   @Output() selectionChange = new EventEmitter<T[]>();
 
   @Output() deleteChange = new EventEmitter<number[]>();
@@ -67,6 +71,14 @@ export class DataTableComponent<T extends HasId> {
 
   isIndeterminate(): boolean {
     return this.selected.size > 0 && this.selected.size < this.data.length;
+  }
+
+  onRowClick(row: any) {
+    this.rowClick.emit(row);
+  }
+
+  statusClick(row: any) {
+    this.statusToggle.emit(row);
   }
 
   toggleAll(event: Event): void {
@@ -97,7 +109,8 @@ export class DataTableComponent<T extends HasId> {
       .toUpperCase();
   }
 
-  handleAction(action: string, row: T): void {
+  handleAction(action: string, row: T, event?: Event): void {
+    event?.stopPropagation();
     this.actionClick.emit({ action, row });
   }
 

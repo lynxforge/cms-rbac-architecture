@@ -1,101 +1,75 @@
-  <div class="services-page">
+<app-data-page 
+  title="All Services" 
+  [showHeader]="true" 
+  [showTabs]="true" 
+  [showPagination]="true"
+  [tabs]="tabs"
+  [activeTab]="activeTab"
+  [pagination]="pagination"
+  (tabChange)="handleTabChange($event)"
+  (pageChange)="handlePageChange($event)">
 
-  <div class="page-header">
-    <h2 class="page-title">Services</h2>
+  <button header-actions 
+    class="btn-delete" 
+    [class.active]="selectedIds.length"
+    [disabled]="!selectedIds.length" 
+    (click)="openBulkDelete()"
+  >
+    <i class="bi bi-trash"></i>
+  </button>
 
-    <div class="action-buttons">
-      <button class="export-btn">
-        <i class="bi bi-upload"></i>
-        Export
-        <i class="bi bi-chevron-down"></i>
-      </button>
+  <button header-actions class="btn-export">
+    <i class="bi bi-upload"></i>
+    Export
+    <i class="bi bi-chevron-down"></i>
+  </button>
 
-      <button class="add-btn">
-        + Add New Service
-      </button>
-    </div>
+  <button header-actions class="btn-add" routerLink="/add-services">
+    <i class="bi bi-plus-lg"></i>
+    Add New Services
+  </button>
+
+  <button tab-actions class="icon-btn" title="Search">
+    <i class="bi bi-search"></i>
+  </button>
+
+  <button tab-actions class="icon-btn" title="Sort">
+    <i class="bi bi-arrow-down-up"></i>
+  </button>
+
+  <div table>
+    <app-data-table 
+      [data]="filteredServices" 
+      [columns]="columns"
+      [actions]="actions"
+      (rowClick)="openViewFromRow($event)"
+      (statusToggle)="toggleStatus($event)"
+      (actionClick)="handleAction($event)"
+      (selectionChange)="handleSelectionChange($event)">
+    </app-data-table>
   </div>
 
-  <div class="filter-bar">
-    <div class="tabs">
-      <span class="tab active">All Services <small>(34)</small></span>
-      <span class="tab">Active <small>(21)</small></span>
-      <span class="tab">Inactive <small>(13)</small></span>
-    </div>
+</app-data-page>
 
-    <div class="table-actions">
-      <button class="icon-btn">
-        <i class="bi bi-search"></i>
-      </button>
-      <button class="icon-btn">
-        <i class="bi bi-funnel"></i>
-      </button>
-      <button class="icon-btn">
-        <i class="bi bi-arrow-down-up"></i>
-      </button>
-    </div>
-  </div>
+<app-confirm-modal
+  [open]="showDeleteModal"
+  title="Delete Service"
+  message="Are you sure you want to delete this service?"
+  (confirm)="confirmDelete()"
+  (close)="showDeleteModal = false">
+</app-confirm-modal>
 
-  <div class="table-wrapper">
-    <table>
-      <thead>
-        <tr>
-          <th><input type="checkbox" /></th>
-          <th>Title</th>
-          <th>Short Description</th>
-          <th>Slug</th>
-          <th>Status</th>
-          <th class="text-right">Actions</th>
-        </tr>
-      </thead>
+<app-confirm-modal
+  [open]="showBulkDeleteModal"
+  title="Delete Services"
+  message="Delete selected services?"
+  (confirm)="confirmBulkDelete()"
+  (close)="showBulkDeleteModal = false">
+</app-confirm-modal>
 
-      <tbody>
-        <tr *ngFor="let service of services">
-          <td><input type="checkbox" /></td>
-
-          <td class="title-cell">
-            <div class="img-placeholder">
-              <i class="bi bi-image"></i>
-            </div>
-            {{ service.title }}
-          </td>
-
-          <td class="truncate">
-            {{ service.description }}
-          </td>
-
-          <td class="truncate">
-            {{ service.slug }}
-          </td>
-
-          <td>
-            <select
-              class="status-select"
-              [class.active]="service.status === 'Active'"
-            >
-              <option>Active</option>
-              <option>Inactive</option>
-            </select>
-          </td>
-
-          <td class="actions">
-            <i class="bi bi-eye"></i>
-            <i class="bi bi-pencil"></i>
-            <i class="bi bi-trash text-danger"></i>
-          </td>
-        </tr>
-      </tbody>
-    </table>
-
-    <div class="table-footer">
-      <span>Showing 10 of 125 Results</span>
-
-      <div class="pagination">
-        <button class="page active">1</button>
-        <button class="page">2</button>
-        <button class="page">3</button>
-      </div>
-    </div>
-  </div>
-
-</div>
+<app-view-modal
+  [open]="showViewModal"
+  [data]="selectedService"
+  [fields]="viewFields"
+  (close)="showViewModal = false">
+</app-view-modal>

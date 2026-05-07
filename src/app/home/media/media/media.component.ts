@@ -1,60 +1,122 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { RouterLink, RouterLinkActive } from '@angular/router';
+import { RouterLink } from '@angular/router';
 import { MediaService } from '../../../apiservice/media.service';
+import { ConfirmModalComponent } from '../../../shared/confirm-modal/confirm-modal.component';
+import { ImageCropperComponent } from 'ngx-image-cropper';
 
 @Component({
   selector: 'app-media',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink, RouterLinkActive],
+  imports: [CommonModule, FormsModule, RouterLink, ConfirmModalComponent, ImageCropperComponent],
   templateUrl: './media.component.html',
   styleUrl: './media.component.scss'
 })
+export class MediaComponent implements OnInit {
 
-export class MediaComponent {
-  files: any[] = [];
-  isLoading = false;
-  errorMsg = '';
+  mediaList: any[] = [];
+  filteredMedia: any[] = [];
+  search = '';
+  hoveredId: string | null = null;
+  loading = false;
+
+  showDeleteModal = false;
+  selectedMedia: any = null;
+
+  editingId: string | null = null;
+  renameText = '';
+
+  showCropModal = false;
+  cropImage: any = null;
+  croppedName = '';
 
   constructor(private mediaService: MediaService) { }
 
-  ngOnInit() {
+  ngOnInit(): void {
     this.fetchMedia();
   }
 
   fetchMedia() {
-    this.isLoading = true;
+    this.loading = true;
 
     this.mediaService.getAllMedia().subscribe({
-      next: (res: any) => {
-        this.files = res;
-        this.isLoading = false;
+      next: (res) => {
+        this.mediaList = res;
+        this.filteredMedia = res;
+        this.loading = false;
       },
+
       error: () => {
-        this.errorMsg = 'Failed to load media';
-        this.isLoading = false;
+        this.loading = false;
       }
     });
   }
 
-  downloadImage(url: string) {
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = 'image';
-    link.click();
+  handleSearch() {
+    const value = this.search.toLowerCase();
+
+    this.filteredMedia = this.mediaList.filter(item =>
+      item.title?.toLowerCase().includes(value) || item.module?.toLowerCase().includes(value)
+    );
   }
 
-  deleteMedia(id: string) {
-    if (!confirm('Are you sure you want to delete this image?')) return;
+  openDeleteModal(item: any) {
 
-    this.mediaService.deleteMedia(id).subscribe({
-      next: () => {
-        this.files = this.files.filter(item => item._id !== id);
-      },
-      error: () => {
-        alert('Delete failed');
-      }
+    this.selectedMedia = item;
+
+    this.showDeleteModal = true;
+  }
+
+  confirmDelete() {
+
+    if (!this.selectedMedia) return;
+
+    this.mediaService.deleteMedia(
+      this.selectedMedia._id,
+      this.selectedMedia.module
+    ).subscribe(() => {
+
+      this.mediaList = this.mediaList.filter(
+        media => media._id !== this.selectedMedia._id
+      );
+
+      this.filteredMedia = this.filteredMedia.filter(
+        media => media._id !== this.selectedMedia._id
+      );
+
+      this.showDeleteModal = false;
+      this.selectedMedia = null;
     });
+  }
+
+  renameMedia(item: any) {
+    this.editingId = item._id;
+    this.renameText = item.title || '';
+  }
+
+  saveRename(item: any) {
+    item.title = this.renameText;
+    this.editingId = null;
+    this.renameText = '';
+  }
+
+  cropMedia(item: any) {
+    this.cropImage = item;
+    this.croppedName = item.title || '';
+    this.showCropModal = true;
+  }
+
+  saveCrop() {
+    const newItem = {
+      ...this.cropImage,
+      _id: Date.now().toString(),
+      title: this.croppedName
+    };
+    
+    this.mediaList.unshift(newItem);
+    this.filteredMedia.unshift(newItem);
+    this.showCropModal = false;
+    this.cropImage = null;
   }
 }
