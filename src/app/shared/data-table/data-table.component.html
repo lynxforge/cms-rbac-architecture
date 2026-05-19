@@ -48,6 +48,12 @@
                     </span>
                     }
 
+                    @else if (col.type === 'applications') {
+                        <button class="applications-btn" (click)="handleCellClick(col.field, row, $event)">
+                            {{ getCellValue(row, col.field) }}
+                        </button>
+                    }
+
                     @else {
                     <span class="cell-text">{{ getCellValue(row, col.field) }}</span>
                     }

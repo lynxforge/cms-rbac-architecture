@@ -10,6 +10,7 @@ import { MatDialog, MatDialogRef, MatDialogModule } from '@angular/material/dial
 import { NotificationComponent } from '../notification/notification.component';
 import { LayoutService } from '../../layout.service';
 import { AuthService } from '../../apiservice/auth.service';
+import { AuthUser } from '../../models/auth-user.model';
 
 @Component({
   selector: 'app-nav-bar-ankhub',
@@ -23,6 +24,8 @@ export class NavBarAnkhubComponent implements OnInit {
   sidenavExpanded = false;
   pageTitle = 'Dashboard';
   dropdownOpen = false;
+
+  currentUser: AuthUser | null = null;
 
   private notificationRef: MatDialogRef<NotificationComponent> | null = null;
 
@@ -50,6 +53,12 @@ export class NavBarAnkhubComponent implements OnInit {
   ngOnInit(): void {
     this.layoutService.sidenavExpanded$
       .subscribe(expanded => this.sidenavExpanded = expanded);
+
+    this.auth.currentUser$
+      .subscribe(user => {
+        // console.log('CURRENT USER: ', user);
+        this.currentUser = user;
+      });
   }
 
   toggleNotification() {
@@ -91,9 +100,7 @@ export class NavBarAnkhubComponent implements OnInit {
   }
 
   logout(): void {
-    sessionStorage.removeItem('token');
-    sessionStorage.removeItem('email');
-    this.auth.setLoginState(false);
+    this.auth.logout();
     this.router.navigate(['/login'], { replaceUrl: true });
   }
 }

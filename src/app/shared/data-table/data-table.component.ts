@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, Input, Output, EventEmitter } from '@angular/core';
 
-export type ColumnType = 'text' | 'status' | 'avatar';
+export type ColumnType = 'text' | 'status' | 'avatar' | 'applications' | 'date';
 
 export interface Column<T = any> {
   field: keyof T;
@@ -51,6 +51,8 @@ export class DataTableComponent<T extends HasId> {
   @Output() selectionChange = new EventEmitter<T[]>();
 
   @Output() deleteChange = new EventEmitter<number[]>();
+
+  @Output() cellClick = new EventEmitter<{column: keyof T; row: T}>();
 
   selected = new Set<number | string>();
 
@@ -112,6 +114,11 @@ export class DataTableComponent<T extends HasId> {
   handleAction(action: string, row: T, event?: Event): void {
     event?.stopPropagation();
     this.actionClick.emit({ action, row });
+  }
+
+  handleCellClick(column: keyof T, row: T, event: Event): void {
+    event.stopPropagation();
+    this.cellClick.emit({column, row});
   }
 
   private emitSelection(): void {

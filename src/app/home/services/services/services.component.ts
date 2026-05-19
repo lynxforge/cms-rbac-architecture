@@ -27,22 +27,16 @@ export interface Service {
 export class ServicesComponent implements OnInit {
 
   platformId = inject(PLATFORM_ID);
-
   services: Service[] = [];
   selectedIds: string[] = [];
-
   currentPage = 1;
   pageSize = 10;
   totalResults = 0;
-
   activeTab = 'all';
-
   showDeleteModal = false;
   showBulkDeleteModal = false;
   showViewModal = false;
-
   allServices: Service[] = [];
-
   selectedService: Service | null = null;
 
   constructor(private service: ServicesService, private router: Router) { }

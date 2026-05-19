@@ -94,18 +94,29 @@
   <div class="crop-modal" (click)="$event.stopPropagation()">
     <div class="crop-header">
       <h5>Crop Media</h5>
-      <button class="close-btn" (click)="showCropModal = false">
-        <i class="bi bi-x-lg"></i>
+      <button class=" btn btn-light rounded-circle close-btn" (click)="showCropModal = false">
+        <i class="bi bi-x"></i>
       </button>
     </div>
 
     <div class="crop-body">
-      <image-cropper [imageURL]="cropImage?.url" [maintainAspectRatio]="false" format="png"></image-cropper>
+      <image-cropper 
+        [imageURL]="cropImage?.url" 
+        [maintainAspectRatio]="false" 
+        format="png"
+        (imageCropped)="imagCropped($event)">
+      </image-cropper>
     </div>
 
     <div class="crop-footer">
-      <input type="text" placeholder="Rename cropped image" />
-      <button class="save-btn">Save</button>
+      <input type="text" [(ngModel)]="croppedName" placeholder="Rename cropped image" />
+      <button class="save-btn" [disabled]="cropLoading" (click)="saveCrop()">
+        @if (cropLoading) {
+          <span class="spinner-border spinner-border-sm me-2"></span>
+        } @else {
+          Save
+        }
+      </button>
     </div>
   </div>
 </div>

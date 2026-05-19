@@ -180,61 +180,104 @@ tbody tr {
     }
 }
 
-.actions-col {
-    // display: flex;
-    // align-items: center;
-    // justify-content: flex-end;
-    // gap: 10px;
-    padding-right: 16px;
+.applications-btn {
+    border: none;
+    background: transparent;
+    padding: 0;
+    color: #2563eb;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s ease;
 
+    &:hover {
+        color: #1d4ed8;
+        text-decoration: underline;
+    }
+}
+
+.actions-col {
+    padding-right: 18px;
     opacity: 0;
-    transition: opacity 0.2s ease;
+    transition:
+        opacity 0.25s ease,
+        transform 0.25s ease;
+}
+
+.table-row:hover .actions-col {
+    opacity: 1;
+    transform: trnslateX(0);
 }
 
 .actions-col-inner {
     display: flex;
     align-items: center;
     justify-content: flex-end;
-    gap: 10px;
-}
-
-.table-row:hover .actions-col {
-    opacity: 1;
+    gap: 8px;
 }
 
 .action-btn {
-    width: 32px;
-    height: 32px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: none;
+    outline: none;
+    background: transparent;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #ffffff;
     cursor: pointer;
-    transition: all 0.18s ease;
+    transition:
+        background-color 0.2s ease,
+        transform 0.18s ease,
+        box-shadow 0.2s ease;
 
     i {
-        font-size: 18px;
-        color: #64748b;
+        font-size: 20px;
+        color: #1e293b;
+        transition: color 0.2s ease;
     }
 
     &:hover {
         background: #f1f5f9;
-        border-color: #cbd5e1;
+        transform: translateX(-1px);
 
         i {
-            color: #334155;
+            color: #0f172a;
         }
     }
 
-    /* Delete / danger variant */
+    &:active {
+        transform: scale(0.92);
+    }
+
+    &.view-btn {
+        &:hover {
+            background: rgba(59, 130, 246, 0.12);
+
+            i {
+                color: #2563eb;
+            }
+        }
+    }
+
+    &.edit-btn {
+        &:hover {
+            background: rgba(15, 23, 42, 0.08);
+
+            i {
+                color: #0f172a;
+            }
+        }
+    }
+
     &.danger {
         i {
             color: #ef4444;
         }
 
         &:hover {
-            background: #fef2f2;
-            border-color: #fca5a5;
+            background: rgba(239, 68, 68, 0.12);
 
             i {
                 color: #dc2626;

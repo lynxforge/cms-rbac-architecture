@@ -1,20 +1,24 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MediaService } from '../../../apiservice/media.service';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-add-image',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, FormsModule, RouterLink],
   templateUrl: './add-image.component.html',
   styleUrl: './add-image.component.scss'
 })
 export class AddImageComponent {
 
   selectedFile: File | null = null;
+  loading = false;
   successMsg = '';
   errorMsg = '';
+  isDragging = false;
+  title = '';
 
   constructor(private mediaService: MediaService, private router: Router) { }
 
@@ -22,20 +26,62 @@ export class AddImageComponent {
     const file = event.target.files[0];
     if (file) {
       this.selectedFile = file;
+
+      if (!this.title) {
+        this.title = file.name.split('.')[0];
+      }
     }
   }
 
-  uploadImage() {
-    if (!this.selectedFile) return;
+  onDragOver(event: DragEvent) {
+    event.preventDefault();
+    this.isDragging = true;
+  }
 
-    this.mediaService.uploadMedia(this.selectedFile).subscribe({
-      next: (res) => {
+  onDragLeave(event: DragEvent) {
+    event.preventDefault();
+    this.isDragging = false;
+  }
+
+  onDrop(event: DragEvent) {
+    event.preventDefault();
+
+    this.isDragging = false;
+
+    const file = event.dataTransfer?.files?.[0];
+
+    if (file) {
+      this.selectedFile = file;
+
+      if (!this.title) {
+        this.title = file.name.split('.')[0];
+      }
+    }
+  }
+
+  removeFile() {
+    this.selectedFile = null;
+  }
+
+  uploadImage() {
+    if (!this.selectedFile || this.loading) return;
+
+    this.loading = true;
+
+    const formData = new FormData();
+
+    formData.append('image', this.selectedFile);
+    formData.append('title', this.title);
+
+    this.mediaService.uploadMediaForm(formData).subscribe({
+      next: () => {
+        this.loading = false;
         this.successMsg = 'Image uploaded successfully';
-        this.errorMsg = 'Invalid';
-        this.selectedFile = null;
+        this.errorMsg = '';
         this.router.navigate(['/media']);
       },
       error: (err) => {
+        this.loading = false;
         this.errorMsg = err.error?.message || 'Upload failed';
         this.successMsg = '';
       }

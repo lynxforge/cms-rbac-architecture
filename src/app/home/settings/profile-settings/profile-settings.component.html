@@ -5,7 +5,13 @@
     <!-- User Profile Upload -->
     <div class="profile-upload">
       <div class="avatar">
+
+        @if (profileImage) {
+        <img [src]="profileImage" alt="Profile" />
+        } @else {
         <i class="bi bi-person"></i>
+        }
+
       </div>
 
       <div class="upload-info">
@@ -22,12 +28,12 @@
     <div class="form-grid">
       <div class="form-group">
         <label>User name <span>*</span></label>
-        <input type="text" placeholder="Enter user name" />
+        <input type="text" [(ngModel)]="fullName" placeholder="Enter user name" />
       </div>
 
       <div class="form-group">
         <label>Email id <span>*</span></label>
-        <input type="email" [value]="email" />
+        <input type="email" [(ngModel)]="email" />
       </div>
 
       <div class="form-group">
@@ -37,7 +43,7 @@
 
       <div class="form-group">
         <label>Role <span>*</span></label>
-        <input type="text" placeholder="Enter Role">
+        <input type="text" [(ngModel)]="role" placeholder="Enter Role">
       </div>
 
       <div class="form-group">
@@ -63,8 +69,15 @@
 
     <!-- Buttons -->
     <div class="actions">
-      <button class="save-btn">Save</button>
-      <button class="cancel-btn">Cancel</button>
+      <button class="cancel-btn" (click)="cancel()">Cancel</button>
+
+      <button class="save-btn" (click)="saveProfile()" [disabled]="isLoading">
+        @if (isLoading) {
+          <span class="spinner-border spinner-border-sm"></span>
+        } @else {
+          Save
+        }
+      </button>
     </div>
   </div>
 </div>

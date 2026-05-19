@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { Form } from '@angular/forms';
 
 @Injectable({
     providedIn: 'root'
@@ -13,6 +14,10 @@ export class MediaService {
 
     getAllMedia(): Observable<any> {
         return this.http.get<any>(this.api);
+    }
+
+    uploadMediaForm(formData: FormData): Observable<any> {
+        return this.http.post<any>(this.api, formData);
     }
 
     uploadMedia(file: File): Observable<any> {
@@ -35,5 +40,11 @@ export class MediaService {
         formData.append('image', file);
 
         return this.http.put(`${this.api}/${id}`, formData);
+    }
+
+    renameMedia(id: string, title: string): Observable<any> {
+        return this.http.patch(`${this.api}/${id}/rename`, {
+            title
+        });
     }
 }

@@ -4,7 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { MediaService } from '../../../apiservice/media.service';
 import { ConfirmModalComponent } from '../../../shared/confirm-modal/confirm-modal.component';
-import { ImageCropperComponent } from 'ngx-image-cropper';
+import { ImageCropperComponent, ImageCroppedEvent } from 'ngx-image-cropper';
 
 @Component({
   selector: 'app-media',
@@ -30,6 +30,12 @@ export class MediaComponent implements OnInit {
   showCropModal = false;
   cropImage: any = null;
   croppedName = '';
+  croppedBlob!: Blob;
+  cropLoading = false;
+
+  deleting = false;
+  renaming = false;
+  cropping = false;
 
   constructor(private mediaService: MediaService) { }
 
@@ -70,23 +76,33 @@ export class MediaComponent implements OnInit {
 
   confirmDelete() {
 
-    if (!this.selectedMedia) return;
+    if (!this.selectedMedia || this.deleting) return;
+
+    this.deleting = true;
 
     this.mediaService.deleteMedia(
       this.selectedMedia._id,
       this.selectedMedia.module
-    ).subscribe(() => {
+    ).subscribe({
 
-      this.mediaList = this.mediaList.filter(
-        media => media._id !== this.selectedMedia._id
-      );
+      next: () => {
+        this.mediaList = this.mediaList.filter(
+          media => media._id !== this.selectedMedia._id
+        );
 
-      this.filteredMedia = this.filteredMedia.filter(
-        media => media._id !== this.selectedMedia._id
-      );
+        this.filteredMedia = this.filteredMedia.filter(
+          media => media._id !== this.selectedMedia._id
+        );
 
-      this.showDeleteModal = false;
-      this.selectedMedia = null;
+        this.showDeleteModal = false;
+        this.selectedMedia = null;
+
+        this.deleting = false;
+      },
+
+      error: () => {
+        this.deleting = false;
+      }
     });
   }
 
@@ -96,9 +112,25 @@ export class MediaComponent implements OnInit {
   }
 
   saveRename(item: any) {
-    item.title = this.renameText;
-    this.editingId = null;
-    this.renameText = '';
+    const title = this.renameText.trim();
+
+    if (!title) {
+      this.editingId = null;
+      return;
+    }
+
+    this.mediaService.renameMedia(item._id, title).subscribe({
+      next: (res) => {
+        item.title = res.media.title;
+
+        this.editingId = null;
+        this.renameText = '';
+      },
+
+      error: () => {
+        this.editingId = null;
+      }
+    });
   }
 
   cropMedia(item: any) {
@@ -107,16 +139,43 @@ export class MediaComponent implements OnInit {
     this.showCropModal = true;
   }
 
+  imagCropped(event: ImageCroppedEvent) {
+    if (event.blob) {
+      this.croppedBlob = event.blob;
+    }
+  }
+
   saveCrop() {
-    const newItem = {
-      ...this.cropImage,
-      _id: Date.now().toString(),
-      title: this.croppedName
-    };
-    
-    this.mediaList.unshift(newItem);
-    this.filteredMedia.unshift(newItem);
-    this.showCropModal = false;
-    this.cropImage = null;
+
+    if (!this.croppedBlob || this.cropLoading) return;
+
+    this.cropLoading = true;
+
+    const file = new File([this.croppedBlob], `${this.croppedName || 'cropped-image'}.png`,
+      {
+        type: 'image/png'
+      }
+    );
+
+    const formData = new FormData();
+    formData.append('image', file);
+    formData.append('title', this.croppedName || 'Cropped Image');
+
+    this.mediaService.uploadMediaForm(formData)
+      .subscribe({
+
+        next: (res) => {
+          this.mediaList.unshift(res.media);
+          this.filteredMedia.unshift(res.media);
+          this.showCropModal = false;
+          this.cropImage = null;
+          this.croppedBlob = null as any;
+          this.cropLoading = false;
+        },
+
+        error: () => {
+          this.cropLoading = false;
+        }
+      });
   }
 }

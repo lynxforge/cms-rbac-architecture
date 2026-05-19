@@ -1,250 +1,421 @@
-<div class="add-page">
-  <!-- HEADER -->
-  <div class="page-header">
-    <div class="left">
-      <i class="bi bi-arrow-left" (click)="onCancel()"></i>
-      <h2>Add New</h2>
-    </div>
+<div class="add-insight-page">
 
-    <div class="right">
-      <button class="btn cancel" type="button" (click)="onCancel()">
-        Cancel
-      </button>
-      <button
-        class="btn publish"
-        type="button"
-        (click)="onSubmit()"
-        [disabled]="isSubmitting()"
-      >
-        {{ isSubmitting() ? "Publishing..." : "Publish" }}
-      </button>
-    </div>
+  @if (pageLoading) {
+
+  <div class="page-loader">
+    <div class="spinner-border"></div>
   </div>
 
-  <div class="content">
-    <div class="form-card">
-      <form [formGroup]="form">
+  } @else {
+
+  <form class="insight-form" [formGroup]="form" (ngSubmit)="submit()">
+
+    <div class="page-header">
+
+      <div class="header-left">
+
+        <button type="button" class="back-btn" routerLink="/client-insight">
+          <i class="bi bi-arrow-left"></i>
+        </button>
+
+        <div>
+
+          <h2>
+            @if (editMode) {
+            Edit Client Insight
+            } @else {
+            Add Client Insight
+            }
+          </h2>
+
+        </div>
+
+      </div>
+
+      <div class="header-actions">
+
+        <button type="button" class="btn-cancel" routerLink="/client-insight">
+          Cancel
+        </button>
+
+        <button type="submit" class="btn-publish" [disabled]="loading">
+
+          @if (loading) {
+
+          <span class="spinner-border spinner-border-sm"></span>
+
+          }
+
+          @if (editMode) {
+          Update Insight
+          } @else {
+          Publish Insight
+          }
+
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- MAIN CONTENT -->
+
+    <div class="row g-4 page-content">
+
+      <!-- LEFT -->
+
+      <div class="col-12 col-xl-8">
+
         <!-- PROFILE -->
-        <div class="profile-row">
-          <div
-            class="avatar"
-            [style.background-image]="
-              uploadedFile() ? 'url(' + uploadedFile()!.preview + ')' : 'none'
-            "
-          >
-            @if (!uploadedFile()) {
+
+        <div class="content-card profile-card">
+
+          <div class="d-flex align-items-center gap-4 flex-wrap">
+
+            <div class="profile-avatar"
+              [style.background-image]="uploadedFile() ? 'url(' + uploadedFile()!.preview + ')' : 'none'">
+
+              @if (!uploadedFile()) {
               <i class="bi bi-person"></i>
-            }
-          </div>
+              }
 
-          <div class="upload-info">
-            <input
-              type="file"
-              id="profileImageInput"
-              accept="image/jpeg,image/png,image/webp"
-              (change)="onFileSelect($event)"
-              style="display: none"
-            />
+            </div>
 
-            <button
-              class="upload-btn"
-              type="button"
-              (click)="uploadedFile() ? toggleUploadMenu() : triggerFileInput()"
-            >
-              {{ uploadedFile() ? "Change profile" : "Upload profile" }}
-            </button>
-            <p>JPG, PNG, or WEBP. Max size of 800K</p>
+            <div class="profile-content">
 
-            <!-- DROPDOWN MENU -->
-            @if (showMenu()) {
-              <div class="upload-menu">
-                <button
-                  class="menu-btn"
-                  type="button"
-                  (click)="triggerFileInput()"
-                >
-                  Upload new profile
+              <h5>
+                Profile Image
+              </h5>
+
+              <p>
+                JPG, PNG or WEBP • Max 800KB
+              </p>
+
+              <input hidden type="file" id="profileImageInput" accept="image/jpeg,image/png,image/webp"
+                (change)="onFileSelect($event)" />
+
+              <div class="d-flex align-items-center gap-3 flex-wrap">
+
+                <button type="button" class="upload-btn" (click)="triggerFileInput()">
+
+                  <i class="bi bi-cloud-upload"></i>
+
+                  @if (uploadedFile()) {
+                  Change Image
+                  } @else {
+                  Upload Image
+                  }
+
                 </button>
-                <button
-                  class="menu-btn delete"
-                  type="button"
-                  (click)="deleteUploadedFile()"
-                >
-                  Delete
+
+                @if (uploadedFile()) {
+
+                <button type="button" class="remove-btn" (click)="removeImage()">
+
+                  <i class="bi bi-trash"></i>
+                  Remove
+
                 </button>
+
+                }
+
               </div>
-            }
-          </div>
-        </div>
 
-        <!-- CLIENT NAME -->
-        <div class="form-group">
-          <label>Client name <span class="required">*</span></label>
-          <input
-            type="text"
-            placeholder="Enter name"
-            formControlName="clientName"
-            [class.error]="isFieldInvalid('clientName')"
-          />
-          @if (getFieldError("clientName")) {
-            <span class="error-message">{{ getFieldError("clientName") }}</span>
-          }
-        </div>
+            </div>
 
-        <!-- DESIGNATION + COMPANY -->
-        <div class="form-row two-col">
-          <div class="form-group">
-            <label>Designation <span class="required">*</span></label>
-            <input
-              type="text"
-              placeholder="Enter designation"
-              formControlName="designation"
-              [class.error]="isFieldInvalid('designation')"
-            />
-            @if (getFieldError("designation")) {
-              <span class="error-message">{{
-                getFieldError("designation")
-              }}</span>
-            }
           </div>
 
-          <div class="form-group">
-            <label>Company name (Optional)</label>
-            <input
-              type="text"
-              placeholder="Enter company name"
-              formControlName="companyName"
-            />
+        </div>
+
+        <!-- BASIC INFO -->
+
+        <div class="content-card">
+
+          <div class="card-header">
+            <h5>Basic Information</h5>
           </div>
-        </div>
 
-        <!-- SLUG -->
-        <div class="form-group">
-          <label>Slug <span class="required">*</span></label>
-          <input
-            type="text"
-            placeholder="slug-xyz"
-            formControlName="slug"
-            [class.error]="isFieldInvalid('slug')"
-          />
-          @if (getFieldError("slug")) {
-            <span class="error-message">{{ getFieldError("slug") }}</span>
-          }
-          <small class="helper-text"
-            >Only lowercase letters, numbers, and hyphens allowed</small
-          >
-        </div>
+          <div class="card-body">
 
-        <!-- PROJECTS -->
-        <div class="form-group">
-          <label>Projects (Optional)</label>
+            <div class="row g-4">
 
-          <select formControlName="projects" multiple>
-            @for (project of projects; track project._id) {
-              <option [value]="project._id">{{ project.projectTitle }}</option>
-            }
-          </select>
+              <div class="col-md-6">
 
-          @if (getFieldError("projects")) {
-            <span class="error-message">{{ getFieldError("projects") }}</span>
-          }
+                <div class="form-group">
+
+                  <label class="form-label">
+                    Client Name
+                    <span>*</span>
+                  </label>
+
+                  <input type="text" class="form-control" formControlName="clientName"
+                    placeholder="Enter client name" />
+
+                  @if (isInvalid('clientName')) {
+
+                  <span class="error-text">
+                    {{ getError('clientName') }}
+                  </span>
+
+                  }
+
+                </div>
+
+              </div>
+
+              <div class="col-md-6">
+
+                <div class="form-group">
+
+                  <label class="form-label">
+                    Designation
+                    <span>*</span>
+                  </label>
+
+                  <input type="text" class="form-control" formControlName="designation"
+                    placeholder="Enter designation" />
+
+                  @if (isInvalid('designation')) {
+
+                  <span class="error-text">
+                    {{ getError('designation') }}
+                  </span>
+
+                  }
+
+                </div>
+
+              </div>
+
+              <div class="col-md-6">
+
+                <div class="form-group">
+
+                  <label class="form-label">
+                    Company Name
+                  </label>
+
+                  <input type="text" class="form-control" formControlName="companyName"
+                    placeholder="Enter company name" />
+
+                </div>
+
+              </div>
+
+              <div class="col-md-6">
+
+                <div class="form-group">
+
+                  <label class="form-label">
+                    Slug
+                    <span>*</span>
+                  </label>
+
+                  <input type="text" class="form-control" formControlName="slug" placeholder="client-name" />
+
+                  @if (isInvalid('slug')) {
+
+                  <span class="error-text">
+                    {{ getError('slug') }}
+                  </span>
+
+                  }
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
         </div>
 
         <!-- DESCRIPTION -->
-        <div class="form-group">
-          <div class="description-wrapper">
-            <label class="desc-label"
-              >Description <span class="required">*</span></label
-            >
 
-            <div class="editor-container">
-              <!-- Toolbar -->
-              <div class="editor-toolbar">
-                <div class="toolbar-left">
-                  <div class="dropdown">
-                    <span>Paragraph</span>
-                    <i class="bi bi-chevron-down"></i>
-                  </div>
+        <div class="content-card">
 
-                  <div class="divider"></div>
+          <div class="card-header editor-header">
 
-                  <button type="button"><b>B</b></button>
-                  <button type="button"><i>I</i></button>
-                  <button type="button"><u>U</u></button>
+            <h5>Description</h5>
 
-                  <div class="divider"></div>
+            <div class="word-count">
+              {{ wordCount() }} words
+            </div>
 
-                  <button type="button"><i class="bi bi-list-ul"></i></button>
-                  <button type="button"><i class="bi bi-list-ol"></i></button>
-                  <button type="button"><i class="bi bi-text-left"></i></button>
+          </div>
 
-                  <div class="divider"></div>
+          <div class="editor-container">
 
-                  <button type="button">
-                    <i class="bi bi-link-45deg"></i>
-                  </button>
-                  <button type="button"><i class="bi bi-image"></i></button>
-                  <button type="button">
-                    <i class="bi bi-grid-3x3-gap"></i>
-                  </button>
+            <!-- TOOLBAR -->
+
+            <div class="editor-toolbar">
+
+              <div class="toolbar-left">
+
+                <div class="toolbar-dropdown">
+
+                  <span>Paragraph</span>
+
+                  <i class="bi bi-chevron-down"></i>
+
                 </div>
 
-                <button class="more-btn" type="button">
-                  <i class="bi bi-three-dots"></i>
+                <div class="toolbar-divider"></div>
+
+                <button type="button">
+                  <b>B</b>
                 </button>
+
+                <button type="button">
+                  <i>I</i>
+                </button>
+
+                <button type="button">
+                  <u>U</u>
+                </button>
+
+                <div class="toolbar-divider"></div>
+
+                <button type="button">
+                  <i class="bi bi-list-ul"></i>
+                </button>
+
+                <button type="button">
+                  <i class="bi bi-list-ol"></i>
+                </button>
+
+                <button type="button">
+                  <i class="bi bi-link-45deg"></i>
+                </button>
+
+                <button type="button">
+                  <i class="bi bi-image"></i>
+                </button>
+
               </div>
 
-              <!-- Textarea -->
-              <textarea
-                placeholder="Write description..."
-                class="editor-textarea"
-                formControlName="description"
-                [class.error]="isFieldInvalid('description')"
-              ></textarea>
+              <button type="button" class="toolbar-more">
+                <i class="bi bi-three-dots"></i>
+              </button>
 
-              <div class="word-count">Word count: {{ wordCount() }}</div>
-              @if (getFieldError("description")) {
-                <span class="error-message">{{
-                  getFieldError("description")
-                }}</span>
-              }
             </div>
+
+            <!-- TEXTAREA -->
+
+            <textarea rows="10" class="editor-textarea" formControlName="description" placeholder="Write detailed client insight...">
+            </textarea>
+
           </div>
-        </div>
-      </form>
-    </div>
 
-    <!-- RIGHT CARD -->
-    <div class="right-card">
-      <form [formGroup]="form">
-        <div class="form-group">
-          <label>Status <span class="required">*</span></label>
-          <select formControlName="status">
-            @for (status of statusOptions; track status.value) {
-              <option [value]="status.value">{{ status.label }}</option>
-            }
-          </select>
-        </div>
+          @if (isInvalid('description')) {
 
-        <div class="form-group">
-          <label
-            >Publish date
-            @if (form.get("status")?.value === "Scheduled") {
-              <span class="required">*</span>
-            }
-          </label>
-          <input
-            type="datetime-local"
-            formControlName="publishDate"
-            [class.error]="isFieldInvalid('publishDate')"
-          />
-          @if (getFieldError("publishDate")) {
-            <span class="error-message">{{
-              getFieldError("publishDate")
-            }}</span>
+          <span class="error-text textarea-error">
+            {{ getError('description') }}
+          </span>
+
           }
+
         </div>
-      </form>
+
+      </div>
+
+      <!-- RIGHT -->
+
+      <div class="col-12 col-xl-4">
+
+        <div class="sticky-sidebar">
+
+          <!-- PUBLISH -->
+
+          <div class="content-card side-card">
+
+            <div class="card-header">
+              <h5>Publish Settings</h5>
+            </div>
+
+            <div class="card-body">
+
+              <div class="form-group">
+
+                <label class="form-label">
+                  Status
+                </label>
+
+                <select class="form-select" formControlName="status">
+
+                  @for (
+                  status of statusOptions;
+                  track status.value
+                  ) {
+
+                  <option [value]="status.value">
+                    {{ status.label }}
+                  </option>
+
+                  }
+
+                </select>
+
+              </div>
+
+              @if (
+              form.get('status')?.value === 'Scheduled'
+              ) {
+
+              <div class="form-group">
+
+                <label class="form-label">
+                  Publish Date
+                </label>
+
+                <input type="datetime-local" class="form-control" formControlName="publishDate" />
+
+              </div>
+
+              }
+
+            </div>
+
+          </div>
+
+          <!-- PROJECTS -->
+
+          <!-- <div class="content-card side-card">
+
+            <div class="card-header">
+              <h5>Related Projects</h5>
+            </div>
+
+            <div class="card-body">
+
+              <select multiple class="form-select project-select" formControlName="projects">
+
+                @for (
+                project of projects;
+                track project._id
+                ) {
+
+                <option [value]="project._id">
+                  {{ project.projectTitle }}
+                </option>
+
+                }
+
+              </select>
+
+            </div>
+
+          </div> -->
+
+        </div>
+
+      </div>
+
     </div>
-  </div>
+
+  </form>
+
+  }
+
 </div>

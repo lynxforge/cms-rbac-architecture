@@ -20,23 +20,23 @@
   gap: 10px;
 }
 
-.icon-btn {
-  width: 44px;
-  height: 44px;
-  border-radius: 10px;
-  border: none;
-  background: #ffffff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: all 0.2s ease-in-out;
+// .icon-btn {
+//   width: 44px;
+//   height: 44px;
+//   border-radius: 10px;
+//   border: none;
+//   background: #ffffff;
+//   display: flex;
+//   align-items: center;
+//   justify-content: center;
+//   cursor: pointer;
+//   transition: all 0.2s ease-in-out;
 
-  i {
-    font-size: 18px;
-    color: #000;
-  }
-}
+//   i {
+//     font-size: 18px;
+//     color: #000;
+//   }
+// }
 
 .icon-btn.active {
   background: #d2f55b;

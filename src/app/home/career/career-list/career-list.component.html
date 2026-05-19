@@ -1,4 +1,146 @@
-<div class="top-header">
+<app-data-page
+  title="Career"
+  [showHeader]="true"
+  [showTabs]="true"
+  [showPagination]="true"
+  [tabs]="tabs"
+  [activeTab]="activeTab"
+  [pagination]="pagination"
+  (tabChange)="handleTabChange($event)"
+  (pageChange)="handlePageChange($event)"
+>
+
+  <button
+    header-actions
+    class="btn-delete"
+    [disabled]="!selectedIds.length"
+    (click)="openBulkDeleteModal()"
+  >
+    <i class="bi bi-trash3"></i>
+  </button>
+
+  <div header-actions class="view-toggle">
+
+    <a routerLink="/career-list" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+      <i class="bi bi-list"></i>
+    </a>
+
+    <a routerLink="/career-grid" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+      <i class="bi bi-grid"></i>
+    </a>
+
+  </div>
+
+  <button header-actions class="btn-add" routerLink="/add-job-post">
+    <i class="bi bi-plus-lg"></i>
+    Add Career
+  </button>
+
+  <button tab-actions class="icon-btn">
+    <i class="bi bi-search"></i>
+  </button>
+
+  <button tab-actions class="icon-btn">
+    <i class="bi bi-arrow-down-up"></i>
+  </button>
+
+  <div table>
+
+    @if (isLoading) {
+
+    <div class="loading-wrapper">
+      <div class="spinner-border"></div>
+    </div>
+
+    } @else {
+
+    <app-data-table
+      [data]="filteredCareers"
+      [columns]="columns"
+      [actions]="actions"
+      (actionClick)="handleAction($event)"
+      (selectionChange)="handleSelectionChange($event)"
+      (cellClick)="handleCellClick($event)"
+    >
+    </app-data-table>
+
+    }
+
+    @if (errorMsg) {
+
+    <div class="error-box">
+      {{ errorMsg }}
+    </div>
+
+    }
+
+  </div>
+
+</app-data-page>
+
+@if (showApplicationsModal) {
+
+<div class="modal-overlay" (click)="showApplicationsModal = false">
+
+  <div class="modal-box large" (click)="$event.stopPropagation()">
+
+    <div class="modal-header">
+
+      <h3>
+        Applications
+      </h3>
+
+      <span class="close-btn" (click)="showApplicationsModal = false">
+        &times;
+      </span>
+
+    </div>
+
+    <app-application [careerId]="selectedCareerId">
+    </app-application>
+
+  </div>
+
+</div>
+
+}
+
+<app-confirm-modal
+  [open]="showDeleteModal"
+  title="Delete Career"
+  message="Are you sure you want to delete this career?"
+  (confirm)="confirmDelete()"
+  (close)="cancelDelete()"
+>
+</app-confirm-modal>
+
+<app-confirm-modal
+  [open]="showBulkDeleteModal"
+  title="Delete Selected"
+  message="Delete selected careers?"
+  (confirm)="confirmBulkDelete()"
+  (close)="cancelBulkDelete()"
+>
+</app-confirm-modal>
+
+<app-confirm-modal
+  [open]="showDeleteAllModal"
+  title="Delete All Careers"
+  message="This will permanently delete all careers."
+  (confirm)="confirmDeleteAll()"
+  (close)="cancelBulkDelete()"
+>
+</app-confirm-modal>
+
+<app-view-modal
+  [open]="showViewModal"
+  [data]="selectedCareer"
+  [fields]="viewFields"
+  (close)="showViewModal = false"
+>
+</app-view-modal>
+
+<!-- <div class="top-header">
   <h2>Career</h2>
   <div class="action-buttons">
 
@@ -157,4 +299,4 @@
     </div>
   </div>
 </div>
-}
+} -->

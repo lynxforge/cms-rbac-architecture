@@ -6,7 +6,7 @@
     </div>
     <div class="actions">
       <button class="btn cancel" (click)="goBack()">Cancel</button>
-      <button class="btn publish" (click)="submit()" [disabled]="isLoading">
+      <button class="btn publish" (click)="submit()" [disabled]="isLoading" routerLink="/announcement">
         @if (isLoading) { Saving... } @else { {{ isEdit ? 'Update' : 'Publish' }} }
       </button>
     </div>

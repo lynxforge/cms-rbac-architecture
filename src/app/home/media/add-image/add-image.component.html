@@ -1,21 +1,105 @@
-<div class="add-media-container">
-    <h2>Add Media</h2>
+<div class="container py-4">
+    <div class="card border-0 shadow-sm rounded-4">
+        <div class="card-body p-4 p-lg-5">
+            <div class="d-flex align-items-center justify-content-between mb-4">
 
-    <div class="upload-box">
-        <input type="file" (change)="onFileSelect($event)" hidden #fileInput />
+                <div>
+                    <h3 class="fw-bold mb-1">Upload Media</h3>
+                    <p class="text-muted mb-0">
+                        Upload images to your media library
+                    </p>
+                </div>
 
-        <button class="upload-btn" (click)="fileInput.click()">
-            Upload Image
-        </button>
+                <button class="btn btn-light border rounded-circle close-btn" routerLink="/media"><i class="bi bi-x"></i></button>
 
-        @if (selectedFile) { <div>{{ selectedFile.name }}</div> }
+            </div>
+
+            <div class="upload-area" [class.dragging]="isDragging" (dragover)="onDragOver($event)"
+                (dragleave)="onDragLeave($event)" (drop)="onDrop($event)">
+
+                <input hidden type="file" #fileInput accept=".png,.jpg,.jpeg,.webp" (change)="onFileSelect($event)" />
+
+                <div class="upload-content">
+
+                    <i class="bi bi-cloud-arrow-up display-5 mb-3"></i>
+
+                    <h5 class="fw-semibold">
+                        Drag & Drop image here
+                    </h5>
+
+                    <p class="text-muted mb-3">
+                        or click below to browse files
+                    </p>
+
+                    <button class="btn btn-dark px-4" (click)="fileInput.click()">
+                        Choose File
+                    </button>
+                </div>
+            </div>
+
+            @if (selectedFile) {
+
+            <div class="selected-file mt-4">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div class="d-flex align-items-center gap-3">
+
+                        <div class="file-icon">
+                            <i class="bi bi-image"></i>
+                        </div>
+
+                        <div>
+                            <h6 class="mb-1">
+                                {{ selectedFile.name }}
+                            </h6>
+
+                            <small class="text-muted">
+                                {{ (selectedFile.size / 1024 / 1024).toFixed(2) }} MB
+                            </small>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-sm btn-outline-danger" (click)="removeFile()">Remove</button>
+                </div>
+            </div>
+
+            <div class="mt-4">
+
+                <label class="form-label fw-medium">
+                    Image Title
+                </label>
+
+                <input type="text" class="form-control form-control-lg" [(ngModel)]="title"
+                    placeholder="Enter image title" />
+            </div>
+
+            <div class="mt-4 d-flex justify-content-end">
+                <button class="btn btn-success px-4" [disabled]="loading" (click)="uploadImage()">
+
+                    @if (loading) {
+
+                    <span class="spinner-border spinner-border-sm me-2">
+                    </span>
+                    Uploading...
+
+                    } @else {
+                    Upload Image
+                    }
+                </button>
+            </div>
+            }
+
+            @if (successMsg) {
+            <div class="alert alert-success mt-4 mb-0">
+                {{ successMsg }}
+            </div>
+            }
+
+            @if (errorMsg) {
+            <div class="alert alert-danger mt-4 mb-0">
+                {{ errorMsg }}
+            </div>
+            }
+
+        </div>
     </div>
-
-    <button class="submit-btn" (click)="uploadImage()" [disabled]="!selectedFile">
-        Submit
-    </button>
-
-    @if (successMsg) { <div class="success">{{ successMsg }}</div> }
-    @if (errorMsg) { <div class="error">{{ errorMsg }}</div> }
-
 </div>

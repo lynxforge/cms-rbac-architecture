@@ -14,7 +14,15 @@
 
         <div class="profile-wrapper">
             <button class="profile-btn" (click)="toggleDropdown()">
-                <img src="assets/Female-logo.png" alt="Profile" class="profile-pic" />
+                <img
+                    [src]="currentUser?.profileImage || 'assets/default-pfp.png'"
+                    alt="P"
+                    class="profile-pic"
+                    />
+                    <div class="profile-info">
+                        <h6>{{ currentUser?.fullName || currentUser?.name || 'Admin' }}</h6>
+                        <p>{{ currentUser?.role || 'Administrator' }}</p>
+                    </div>
                 <mat-icon>arrow_drop_down</mat-icon>
             </button>
 

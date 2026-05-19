@@ -4,7 +4,7 @@ import { ProfileSettingsComponent } from './home/settings/profile-settings/profi
 import { RolesSettingsComponent } from './home/settings/roles-settings/roles-settings.component';
 import { NotificationSettingsComponent } from './home/settings/notification-settings/notification-settings.component';
 import { PasswordSettingsComponent } from './home/settings/password-settings/password-settings.component';
-import { AuthGuard } from './guards/auth.guard';
+import { authGuard } from './guards/auth.guard';
 import { LayoutComponent } from './layout/layout.component';
 import { ClientInsightComponent } from './home/client-insight/client-insight/client-insight.component';
 import { AddInsightComponent } from './home/client-insight/add-insight/add-insight.component';
@@ -38,7 +38,7 @@ export const routes: Routes = [
   {
     path: '',
     component: LayoutComponent,
-    canActivate: [AuthGuard],
+    canActivate: [authGuard],
     children: [
 
       { path: 'dashboard', loadComponent: () => import('./home/dashboard/dashboard/dashboard.component').then(m => m.DashboardComponent) },
@@ -62,6 +62,8 @@ export const routes: Routes = [
 
       { path: 'add-insight', loadComponent: () => import('./home/client-insight/add-insight/add-insight.component').then(m => m.AddInsightComponent) },
       { path: 'client-insight', loadComponent: () => import('./home/client-insight/client-insight/client-insight.component').then(m => m.ClientInsightComponent) },
+      { path: 'client-insight/edit/:id', loadComponent: () => import('./home/client-insight/add-insight/add-insight.component').then(m => m.AddInsightComponent) },
+
 
       { path: 'comments', loadComponent: () => import('./home/comments/comments/comments.component').then(m => m.CommentsComponent) },
 
@@ -121,19 +123,6 @@ export const routes: Routes = [
       { path: 'all-users', loadComponent: () => import('./home/users/all-users/all-users.component').then(m => m.AllUsersComponent) },
 
       { path: 'notification', loadComponent: () => import('./nav-bar/notification/notification.component').then(m => m.NotificationComponent) },
-
-      {
-    path: 'client-insight',
-    loadComponent: () => import('./home/client-insight/client-insight/client-insight.component')
-      .then(m => m.ClientInsightComponent)
-  },
-
-  // 🔥 ADD THIS
-  {
-    path: 'client-insight/add',
-    loadComponent: () => import('./home/client-insight/add-insight/add-insight.component')
-      .then(m => m.AddInsightComponent)
-  }
 
     ]
   }

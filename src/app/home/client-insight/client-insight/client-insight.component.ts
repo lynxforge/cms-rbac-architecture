@@ -3,10 +3,13 @@ import { Component, computed, OnInit, signal } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ClientInsightService } from '../../../apiservice/client-insight.service';
+import { DataTableComponent, Column, Action, ActionEvent, HasId } from '../../../shared/data-table/data-table.component';
+import { DataPageComponent, PaginationConfig, Tab } from '../../../shared/data-page/data-page.component';
+import { ConfirmModalComponent } from '../../../shared/confirm-modal/confirm-modal.component';
+import { ViewModalComponent, ViewField } from '../../../shared/view-modal/view-modal.component';
 
-
-interface ClientInsight {
-  _id: string;
+interface ClientInsight extends HasId {
+  id: string;
   name: string;
   designation: string;
   company: string;
@@ -20,70 +23,69 @@ interface ClientInsight {
 @Component({
   selector: 'app-client-insight',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [CommonModule, ReactiveFormsModule, DataTableComponent, DataPageComponent, ConfirmModalComponent, ViewModalComponent],
   templateUrl: './client-insight.component.html',
   styleUrl: './client-insight.component.scss'
 })
+
 export class ClientInsightComponent implements OnInit {
 
   // STATE
-  insights = signal<ClientInsight[]>([]);
-  loading = signal(false);
+  insights: ClientInsight[] = [];
+  filteredInsights: ClientInsight[] = []
+  loading = false;
+  activeTab = 'all';
+  currentPage = 1;
+  selectedRows: ClientInsight[] = [];
+  selectedInsight: ClientInsight | null = null;
+  deleteId = '';
+  showDeleteModal = false;
+  showBulkDeleteModal = false;
+  showViewModal = false;
+
   selectedInsights = signal<Set<string>>(new Set());
 
   // FILTERS
   activeFilter = signal<'all' | 'draft' | 'published' | 'scheduled'>('all');
   searchQuery = signal('');
 
-  // COMPUTED FILTERED DATA
-  filteredInsights = computed(() => {
-    const filter = this.activeFilter();
-    const search = this.searchQuery().toLowerCase();
-    let result = this.insights();
+  tabs: Tab[] = [
+    { label: 'All Insight', value: 'all', count: 0 },
+    { label: 'Publsihed', value: 'Published', count: 0 },
+    { label: 'Draft', value: 'Draft', count: 0 },
+    { label: 'Scheduled', value: 'Scheduled', count: 0 }
+  ];
 
-    // Status filter
-    if (filter === 'draft') {
-      result = result.filter(i => i.status === 'Draft');
-    } else if (filter === 'published') {
-      result = result.filter(i => i.status === 'Published');
-    } else if (filter === 'scheduled') {
-      result = result.filter(i => i.status === 'Scheduled');
+  columns: Column<ClientInsight>[] = [
+    { field: 'name', header: 'Client', type: 'avatar', avatarField: 'profileImage' },
+    { field: 'designation', header: 'Designation' },
+    { field: 'company', header: 'Company' },
+    { field: 'description', header: 'Description' },
+    {
+      field: 'status', header: 'Status', type: 'status',
+      classMap: { Draft: 'draft', Published: 'published', Scheduled: 'scheduled' }
     }
+  ];
 
-    // Search filter
-    if (search) {
-      result = result.filter(i =>
-        i.name?.toLowerCase().includes(search) ||
-        i.clientName?.toLowerCase().includes(search) ||
-        i.designation?.toLowerCase().includes(search) ||
-        i.company?.toLowerCase().includes(search) ||
-        i.companyName?.toLowerCase().includes(search)
-      );
-    }
+  actions: Action[] = [
+    { iconClass: 'bi bi-eye', action: 'view' },
+    { iconClass: 'bi bi-pencil', action: 'edit' },
+    { iconClass: 'bi bi-trash', action: 'delete', danger: true }
+  ];
 
-    return result;
-  });
-
-  // COUNTS
-  totalCount = computed(() => this.insights().length);
-  draftCount = computed(() => this.insights().filter(i => i.status === 'Draft').length);
-  publishedCount = computed(() => this.insights().filter(i => i.status === 'Published').length);
-  scheduledCount = computed(() => this.insights().filter(i => i.status === 'Scheduled').length);
-
-  // SELECT ALL CHECK
-  allSelected = computed(() => {
-    const filtered = this.filteredInsights();
-    const selected = this.selectedInsights();
-    return filtered.length > 0 && filtered.every(i => selected.has(i._id));
-  });
-
-  // STATUS CONTROLS
-  statusControls = new Map<string, FormControl<'Draft' | 'Published' | 'Scheduled'>>();
+  viewField: ViewField[] = [
+    { label: 'Client', key: 'name' },
+    { label: 'Designation', key: 'designation' },
+    { label: 'Company', key: 'company' },
+    { label: 'Description', key: 'description' },
+    { label: 'Status', key: 'status', type: 'status' },
+    { label: 'Profile', key: 'profileImage', type: 'image' }
+  ];
 
   constructor(
     private service: ClientInsightService,
     private router: Router
-  ) {}
+  ) { }
 
   ngOnInit(): void {
     this.loadInsights();
@@ -91,156 +93,133 @@ export class ClientInsightComponent implements OnInit {
 
   // LOAD DATA
   loadInsights(): void {
-    this.loading.set(true);
+    this.loading = true;
 
     this.service.getAllInsights().subscribe({
       next: (res: any) => {
         const insightsData = (res.insights || []).map((insight: any) => ({
-          ...insight,
+          id: insight._id,
           name: insight.clientName,
-          company: insight.companyName || '-'
+          designation: insight.designation,
+          company: insight.companyName || '-',
+          description: insight.description,
+          status: insight.status,
+          profileImage: insight.profileImage
+            ? `http://localhost:5000${insight.profileImage}`
+            : ''
         }));
 
-        this.insights.set(insightsData);
-        this.initializeStatusControls(insightsData);
-        this.loading.set(false);
+        this.insights = insightsData;
+        this.updateCounts();
+        this.setTab(this.activeTab);
+        this.loading = false;
       },
-      error: (err) => {
-        console.error('Error loading insights:', err);
-        alert('Failed to load insights. Please try again.');
-        this.loading.set(false);
+      error: () => {
+        this.loading = false;
       }
     });
   }
 
-  // INIT STATUS CONTROLS
-  private initializeStatusControls(insights: ClientInsight[]): void {
-    this.statusControls.clear();
+  updateCounts(): void {
+    this.tabs[0].count =
+      this.insights.length;
 
-    insights.forEach(insight => {
-      const control = new FormControl<'Draft' | 'Published' | 'Scheduled'>(
-        insight.status,
-        { nonNullable: true }
-      );
+    this.tabs[1].count =
+      this.insights.filter(
+        i => i.status === 'Published'
+      ).length;
 
-      control.valueChanges.subscribe(newStatus => {
-        this.updateInsightStatus(insight._id, newStatus);
-      });
+    this.tabs[2].count =
+      this.insights.filter(
+        i => i.status === 'Draft'
+      ).length;
 
-      this.statusControls.set(insight._id, control);
-    });
+    this.tabs[3].count =
+      this.insights.filter(
+        i => i.status === 'Scheduled'
+      ).length;
   }
 
-  getStatusControl(insightId: string): FormControl<'Draft' | 'Published' | 'Scheduled'> {
-    return this.statusControls.get(insightId)
-      || new FormControl<'Draft'>('Draft', { nonNullable: true });
-  }
+  setTab(tab: string): void {
+    this.activeTab = tab;
 
-  // FILTER
-  setFilter(filter: 'all' | 'draft' | 'published' | 'scheduled'): void {
-    this.activeFilter.set(filter);
-  }
+    if (tab === 'all') {
+      this.filteredInsights =
+        [...this.insights];
 
-  onSearchInput(event: Event): void {
-    const input = event.target as HTMLInputElement;
-    this.searchQuery.set(input.value);
-  }
-
-  // SELECT LOGIC
-  toggleSelectAll(): void {
-    const filtered = this.filteredInsights();
-    const selected = new Set(this.selectedInsights());
-
-    if (this.allSelected()) {
-      filtered.forEach(i => selected.delete(i._id));
-    } else {
-      filtered.forEach(i => selected.add(i._id));
-    }
-
-    this.selectedInsights.set(selected);
-  }
-
-  toggleSelectInsight(id: string): void {
-    const selected = new Set(this.selectedInsights());
-
-    if (selected.has(id)) selected.delete(id);
-    else selected.add(id);
-
-    this.selectedInsights.set(selected);
-  }
-
-  isSelected(id: string): boolean {
-    return this.selectedInsights().has(id);
-  }
-
-  // UPDATE STATUS
-  updateInsightStatus(id: string, newStatus: 'Draft' | 'Published' | 'Scheduled'): void {
-    this.service.updateInsight(id, { status: newStatus }).subscribe({
-      next: () => {
-        this.insights.update(insights =>
-          insights.map(i => i._id === id ? { ...i, status: newStatus } : i)
-        );
-      },
-      error: (err) => {
-        console.error('Error updating status:', err);
-        alert('Failed to update status');
-
-        const control = this.statusControls.get(id);
-        const original = this.insights().find(i => i._id === id);
-
-        if (control && original) {
-          control.setValue(original.status, { emitEvent: false });
-        }
-      }
-    });
-  }
-
-  // VIEW / EDIT
-  viewInsight(insight: ClientInsight): void {
-    this.router.navigate(['/client-insight', insight._id]);
-  }
-
-  editInsight(insight: ClientInsight): void {
-    this.router.navigate(['/client-insight/edit', insight._id]);
-  }
-
-  // DELETE SINGLE
-  deleteInsight(insight: ClientInsight): void {
-    if (!confirm(`Delete "${insight.name}"?`)) return;
-
-    this.service.deleteInsight(insight._id).subscribe({
-      next: () => {
-        alert('Deleted successfully');
-        this.loadInsights();
-      },
-      error: (err) => {
-        console.error(err);
-        alert('Delete failed');
-      }
-    });
-  }
-
-  // DELETE MULTIPLE (BULK)
-  deleteSelected(): void {
-    const selected = Array.from(this.selectedInsights());
-
-    if (selected.length === 0) {
-      alert('Please select at least one insight');
       return;
     }
 
-    if (!confirm(`Delete ${selected.length} insights?`)) return;
+    this.filteredInsights =
+      this.insights.filter(
+        item => item.status === tab
+      );
+  }
 
-    this.service.bulkDelete(selected).subscribe({
-      next: () => {
-        alert(`${selected.length} insights deleted`);
-        this.selectedInsights.set(new Set());
-        this.loadInsights();
-      },
-      error: (err: any) => {
-        console.error(err);
-        alert('Bulk delete failed');
-      }
+  handleTabChange(tab: string): void {
+    this.currentPage = 1;
+    this.setTab(tab);
+  }
+
+  handlePageChange(page: number): void {
+    this.currentPage = page;
+  }
+
+  handleSelectionChange(rows: ClientInsight[]): void {
+    this.selectedRows = rows;
+  }
+
+  handleAction(event: ActionEvent<any>): void {
+    if (event.action === 'view') {
+      this.viewInsight(event.row);
+    }
+
+    if (event.action === 'edit') {
+      this.editInsight(event.row);
+    }
+
+    if (event.action === 'delete') {
+      this.deleteInsight(event.row);
+    }
+  }
+
+  viewInsight(insight: ClientInsight): void {
+    this.selectedInsight = insight;
+    this.showViewModal = true;
+  }
+
+  editInsight(insight: ClientInsight): void {
+    this.router.navigate(['/client-insight/edit', insight.id]);
+  }
+
+  deleteInsight(insight: ClientInsight): void {
+    this.selectedInsight = insight;
+    this.deleteId = insight.id;
+    this.showDeleteModal = true;
+  }
+
+  confirmDelete(): void {
+    this.service.deleteInsight(this.deleteId).subscribe(() => {
+      this.loadInsights();
+      this.showDeleteModal = false;
+    })
+  }
+
+  openBulkDelete(): void {
+    if (!this.selectedRows.length)
+      return;
+
+    this.showBulkDeleteModal = true;
+  }
+
+  confirmBulkDelete(): void {
+    const ids =
+      this.selectedRows.map(r => r.id);
+
+    this.service.bulkDelete(ids).subscribe(() => {
+      this.loadInsights();
+      this.selectedRows = [];
+      this.showBulkDeleteModal = false;
     });
   }
 
@@ -249,7 +228,14 @@ export class ClientInsightComponent implements OnInit {
     this.router.navigate(['/add-insight']);
   }
 
-  exportData(): void {
-    alert('Export coming soon!');
+  get pagination(): PaginationConfig {
+    const totalPages = Math.ceil(this.filteredInsights.length / 10);
+    return {
+      showing: this.filteredInsights.length,
+      total: this.filteredInsights.length,
+
+      pages: Array.from({ length: totalPages }, (_, i) => i + 1),
+      current: this.currentPage
+    };
   }
 }

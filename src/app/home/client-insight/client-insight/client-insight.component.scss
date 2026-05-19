@@ -1,304 +1,152 @@
-.top-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-top: 100px;
-  h2 {
-    font-size: 22px;
-    font-weight: 600;
-  }
-}
-.action-buttons {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-}
-.tab-actions {
-  display: flex;
-  gap: 8px;
+:host {
+  display: block;
 }
 
-.icon-action {
-  border-radius: 8px;
-  border: 1px solid #e5e7eb;
-  background: #fff;
+.btn-delete {
+  width: 38px;
+  height: 38px;
+  border: none;
+  border-radius: 10px;
+  background: #fee2e2;
+  color: #dc2626;
   display: flex;
   align-items: center;
   justify-content: center;
-  cursor: pointer;
   transition: all 0.2s ease;
-  gap: 10px;
 
   i {
-    font-size: 16px;
-    color: #111827;
+    font-size: 15px;
   }
 
   &:hover {
-    background: #f3f4f6;
-  }
-}
-.btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 16px;
-  font-size: 14px;
-  font-weight: 500;
-  border-radius: 10px;
-  border: 1px solid #e5e5e5;
-  background-color: #fff;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.export-btn {
-  color: #222;
-
-  i {
-    font-size: 16px;
+    background: #fecaca;
+    transform: translateY(-1px);
   }
 
-  &:hover {
-    background-color: #f5f5f5;
-  }
-}
-.add-user-link {
-  color: #000;
-  text-decoration: none; 
-}
-.add-btn {
-  background-color: #d8f275;
-  color: #000;
-  border: none;
-  font-weight: 600;
-
-
-  i {
-    font-size: 16px;
-  }
-
-  &:hover {
-    background-color: #cfee5e;
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
   }
 }
 
-.tabs-row {
-  
-   border-bottom: 2px dashed #ddd;
-  background: #fff;
-  padding: 14px;
-  border-radius: 12px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+// .btn-export {
+//   height: 40px;
+//   border: 1px solid #e2e8f0;
+//   border-radius: 12px;
+//   background: white;
+//   padding: 0 16px;
+//   display: inline-flex;
+//   align-items: center;
+//   gap: 8px;
+//   font-size: 14px;
+//   font-weight: 500;
+//   color: #334155;
+//   transition: all 0.2s ease;
+
+//   i {
+//     font-size: 14px;
+//   }
+
+//   &:hover {
+//     background: #f8fafc;
+//     border-color: #cbd5e1;
+//   }
+// }
+
+// .btn-add {
+//   height: 40px;
+//   border: none;
+//   border-radius: 12px;
+//   background: #ccf654;
+//   padding: 0 18px;
+//   display: inline-flex;
+//   align-items: center;
+//   gap: 8px;
+//   font-size: 14px;
+//   font-weight: 600;
+//   color: #1a2e05;
+//   transition: all 0.2s ease;
+
+//   i {
+//     font-size: 15px;
+//   }
+
+//   &:hover {
+//     background: #bce747;
+//     transform: translateY(-1px);
+//   }
+// }
+
+// .icon-btn {
+//   width: 36px;
+//   height: 36px;
+//   border: 1px solid #e2e8f0;
+//   border-radius: 10px;
+//   background: white;
+//   display: flex;
+//   align-items: center;
+//   justify-content: center;
+//   color: #64748b;
+//   transition: all 0.2s ease;
+
+//   i {
+//     font-size: 14px;
+//   }
+
+//   &:hover {
+//     background: #f8fafc;
+//     color: #111827;
+//   }
+// }
+
+// .loading-wrapper {
+//   height: 420px;
+//   display: flex;
+//   align-items: center;
+//   justify-content: center;
+
+//   .spinner-border {
+//     width: 3rem;
+//     height: 3rem;
+//     border-width: 0.3rem;
+//     color: #ccf654;
+//   }
+// }
+
+app-data-table {
+  display: block;
+  animation: fadeIn 0.25s ease;
 }
 
-.tabs {
-  display: flex;
-  gap: 22px;
+@keyframes fadeIn {
 
-  span {
-    color: #666;
-    cursor: pointer;
-    font-size: 14px;
-
-    &.active {
-      color: black;
-      font-weight: 600;
-    }
-  }
-  .adm{
-    color: blue;
-  }
-}
-
-.table-wrapper {
-  background: #fff;
-  border-radius: 12px;
-  overflow-x: auto;
-}
-
-.users-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-family: Inter, sans-serif;
-  font-size: 14px;
-}
-
-thead {
-  background: #fff;
-
-  th {
-    padding: 14px;
-    text-align: left;
-    color: #667085;
-    font-weight: 500;
-    border-bottom: 1px solid #e5e7eb;
-    background-color: #FAFBFB;
-  }
-}
-
-tbody tr {
-  border-bottom: 1px solid #f0f0f0;
-}
-
-tbody td {
-  padding: 14px;
-  vertical-align: middle;
-}
-
-.name-cell {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-
-  img {
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    object-fit: cover;
-  }
-
-  span {
-    font-weight: 500;
-    color: #111;
-  }
-}
-.status-pill {
-  border: none;
-  outline: none;
-  padding: 6px 16px;
-  border-radius: 20px;
-  font-size: 13px;
-  font-weight: 500;
-  cursor: pointer;
-}
-
-.status-pill.active {
-  background-color: #EBF9BB;
-  color: black;
-}
-
-.status-pill.inactive {
-  background-color: #F3F3F3;
-  color: black;
-}
-
-.truncate {
-  max-width: 320px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  color: #555;
-}
-
-.actions {
-  display: flex;
-  gap: 14px;
-  align-items: center;
-
-  i {
-    font-size: 18px;
-    cursor: pointer;
+  from {
+    opacity: 0;
+    transform: translateY(4px);
   }
 
-  .bi-eye {
-    color: #111;
-  }
-
-  .bi-pencil-square {
-    color: #111;
-  }
-
-  .bi-trash {
-    color: #ff3b30;
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
-input[type='checkbox'] {
-  width: 16px;
-  height: 16px;
-  cursor: pointer;
+@media (max-width: 768px) {
+
+  .btn-export span,
+  .btn-add span {
+    display: none;
+  }
+
+  .btn-export,
+  .btn-add {
+    padding: 0 14px;
+  }
 }
 
-@media (max-width: 1024px) and (min-width: 768px) {
+@media (max-width: 576px) {
 
-  .top-header {
-    flex-wrap: wrap;
-    gap: 12px;
-
-    h2 {
-      font-size: 18px;
-    }
-  }
-
-  .action-buttons {
-    gap: 8px;
-
-    .btn {
-      padding: 8px 12px;
-      font-size: 13px;
-    }
-  }
-
-  .tabs-row {
-    padding: 10px;
-    gap: 12px;
-  }
-
-  .tabs {
-    gap: 14px;
-
-    span {
-      font-size: 13px;
-    }
-  }
-  .table-wrapper {
-    border-radius: 10px;
-  }
-
-  thead th {
-    padding: 10px;
-    font-size: 12px;
-  }
-
-  tbody td {
-    padding: 10px;
-    font-size: 13px;
-  }
-
-  .name-cell {
-    gap: 8px;
-
-    img {
-      width: 30px;
-      height: 30px;
-    }
-
-    span {
-      font-size: 13px;
-    }
-  }
-
-  .truncate {
-    max-width: 200px;
-  }
-
-  .status-pill {
-    padding: 5px 12px;
-    font-size: 12px;
-  }
-
-  .actions {
-    gap: 10px;
-
-    i {
-      font-size: 16px;
-    }
-  }
-  input[type='checkbox'] {
-    width: 14px;
-    height: 14px;
+  .btn-export {
+    display: none;
   }
 }

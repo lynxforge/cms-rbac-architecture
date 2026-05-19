@@ -6,8 +6,9 @@ import { HttpClient } from '@angular/common/http';
 })
 export class ApplicationService {
 
-  // private api = 'http://localhost:5000/api/applications';
-  private api = 'http://192.168.0.133:4000/api/applications';
+  // private api = 'http://192.168.1.6:4005/api/applications';
+  // private api = 'http://localhost:4005/api/applications';
+  private api = 'http://192.168.0.133:4005/api/applications';
 
   constructor(private http: HttpClient) {}
 

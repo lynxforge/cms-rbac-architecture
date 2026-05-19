@@ -1,34 +1,101 @@
-import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, inject, OnInit, PLATFORM_ID } from '@angular/core';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { CareerService } from '../../../apiservice/career.service';
 import { ApplicationService } from '../../../apiservice/application.service';
 import { ApplicationComponent } from '../application/application.component';
+import { DataTableComponent, Column, Action, ActionEvent, HasId } from '../../../shared/data-table/data-table.component';
+import { DataPageComponent, Tab, PaginationConfig } from '../../../shared/data-page/data-page.component';
+import { ConfirmModalComponent } from '../../../shared/confirm-modal/confirm-modal.component';
+import { ViewModalComponent, ViewField } from '../../../shared/view-modal/view-modal.component';
+import { HomeRoutingModule } from '../../home-routing.module';
+
+export interface Career extends HasId {
+  id: string;
+  title: string;
+  jobtype: string;
+  location: string;
+  experience: string;
+  salary: string;
+  openings: number;
+  applicantsCount: number;
+  status: string;
+}
 
 @Component({
   selector: 'app-career-list',
   standalone: true,
-  imports: [CommonModule, RouterLink, RouterLinkActive, ApplicationComponent],
+  imports: [
+    CommonModule,
+    RouterLink,
+    RouterLinkActive,
+    DataPageComponent,
+    DataTableComponent,
+    ViewModalComponent,
+    ConfirmModalComponent,
+    HomeRoutingModule,
+    ApplicationComponent
+  ],
+
   templateUrl: './career-list.component.html',
   styleUrl: './career-list.component.scss'
 })
+
 export class CareerListComponent implements OnInit {
 
-  careers: any[] = [];
+  careers: Career[] = [];
+  filteredCareers: Career[] = [];
   isLoading = false;
   errorMsg = '';
-
-  showApplicationsModal: boolean = false;
-  selectedCareerId: string = '';
-
-  showDeleteModal = false;
+  activeTab = 'all';
+  currentPage = 1;
+  pageSize = 10;
+  totalResults = 0;
   deleteTargetId = '';
-
-  selectedIds: Set<string> = new Set();
+  selectedIds: string[] = [];
+  selectedRows: Career[] = [];
+  showDeleteModal = false;
   showBulkDeleteModal = false;
   showDeleteAllModal = false;
+  showViewModal = false;
+  selectedCareer: Career | null = null;
+  selectedCareerId: string = '';
+  showApplicationsModal = false;
 
-  selectedStatus: string = '';
+  tabs: Tab[] = [
+    { label: 'All Careers', value: 'all', count: 0 },
+    { label: 'Open', value: 'Open', count: 0 },
+    { label: 'Closed', value: 'Closed', count: 0 },
+    { label: 'Scheduled', value: 'Scheduled', count: 0 }
+  ];
+
+  columns: Column<Career>[] = [
+    { field: 'title', header: 'Title' },
+    { field: 'jobtype', header: 'Job Type' },
+    { field: 'location', header: 'Location' },
+    { field: 'experience', header: 'Experience' },
+    { field: 'salary', header: 'Salary' },
+    { field: 'openings', header: 'Openings' },
+    { field: 'applicantsCount', header: 'Applications', type: 'applications' },
+    { field: 'status', header: 'Status', type: 'status', classMap: { Open: 'open', Closed: 'closed', Scheduled: 'scheduled' } }
+  ];
+
+  actions: Action[] = [
+    { iconClass: 'bi bi-eye', action: 'view', label: 'View' },
+    { iconClass: 'bi bi-pencil-square', action: 'edit', label: 'Edit' },
+    { iconClass: 'bi bi-trash', action: 'delete', label: 'Delete', danger: true }
+  ];
+
+  viewFields: ViewField[] = [
+    { label: 'Title', key: 'title' },
+    { label: 'Job Type', key: 'jobtype' },
+    { label: 'Location', key: 'location' },
+    { label: 'Experience', key: 'experience' },
+    { label: 'Salary', key: 'salary' },
+    { label: 'Openings', key: 'openings' },
+    { label: 'Applications', key: 'applications' },
+    { label: 'Status', key: 'status', type: 'status' }
+  ];
 
   constructor(
     private service: CareerService,
@@ -38,104 +105,171 @@ export class CareerListComponent implements OnInit {
 
   ngOnInit() { this.load(); }
 
-  viewApplications(id: string) {
-    this.selectedCareerId = id;
-    this.showApplicationsModal = true;
-  }
 
-  load() {
+  load(): void {
     this.isLoading = true;
-    this.selectedIds.clear();
-
     this.service.getAll().subscribe({
-      next: (res: any) => {
-        this.careers = res.careers || res;
 
-        this.careers.forEach((career: any) => {
-          this.applicationservice.getCount(career._id)
-            .subscribe({
-              next: (countRes: any) => {
-                career.applicantsCount = countRes.count;
-              },
-              error: () => career.applicantsCount = 0
-            });
+      next: (res: any) => {
+        const careers = res.careers || res;
+
+        this.careers = (res.careers || res).map((career: any) => ({
+
+          id: career._id,
+          title: career.title,
+          jobtype: career.jobType,
+          location: `${career.city}, ${career.state}`,
+          experience: career.experienceLevel,
+          salary: career.hideSalary
+            ? 'Hidden'
+            : `${career.minCTC}k - ${career.maxCTC}k`,
+          openings: career.openings,
+          applicantsCount: 0,
+          status: career.status
+        }));
+      
+        this.careers.forEach((career: Career) => {
+          this.applicationservice.getCount(career.id).subscribe({
+            next: (countRes: any) => {
+              career.applicantsCount = countRes.count || 0;
+            },
+            error: () => {
+              career.applicantsCount = 0;
+            }
+          });
         });
 
+        this.totalResults = this.careers.length;
+        this.updateTabs();
+        this.applyTabFilter();
         this.isLoading = false;
       },
+
       error: (err: any) => {
-        this.errorMsg = err.error?.message || 'Failed to load careers';
+
+        this.errorMsg =
+          err.error?.message ||
+          'Failed to load careers';
         this.isLoading = false;
       }
     });
   }
 
-  onStatusFilterChange(event: any) {
-    this.selectedStatus = event.target.value;
+  updateTabs(): void {
+    this.tabs[0].count = this.careers.length;
+    this.tabs[1].count = this.careers.filter(career => career.status === 'Open').length;
+    this.tabs[2].count = this.careers.filter(career => career.status === 'Closed').length;
+    this.tabs[3].count = this.careers.filter(career => career.status === 'Scheduled').length;
   }
 
-  get filteredCareers() {
-    if (!this.selectedStatus) return this.careers;
-    return this.careers.filter(c => c.status === this.selectedStatus);
+  applyTabFilter(): void {
+    if (this.activeTab === 'all') {
+      this.filteredCareers = [...this.careers];
+      return;
+    }
+
+    this.filteredCareers = this.careers.filter(career => career.status === this.activeTab);
   }
 
-  get isAllSelected(): boolean {
-    return this.careers.length > 0 &&
-      this.selectedIds.size === this.careers.length;
+  handleTabChange(tab: string): void {
+    this.activeTab = tab;
+    this.currentPage = 1;
+    this.applyTabFilter();
   }
 
-  get isIndeterminate(): boolean {
-    return this.selectedIds.size > 0 &&
-      this.selectedIds.size < this.careers.length;
+  handlePageChange(page: number): void {
+    this.currentPage = page;
   }
 
-  toggleAll(event: Event) {
-    const checked = (event.target as HTMLInputElement).checked;
-    checked
-      ? this.careers.forEach(c => this.selectedIds.add(c._id))
-      : this.selectedIds.clear();
+  handleSelectionChange(rows: Career[]): void {
+    this.selectedIds = rows.map(row => row.id);
   }
 
-  toggleOne(id: string, event: Event) {
-    const checked = (event.target as HTMLInputElement).checked;
-    checked ? this.selectedIds.add(id) : this.selectedIds.delete(id);
+  handleAction(event: ActionEvent<Career>): void {
+    if (event.action === 'view') {
+      this.selectedCareer = event.row;
+      this.showViewModal = true;
+    }
+
+    if (event.action === 'edit') {
+      this.router.navigate(['/career/edit', event.row.id]);
+    }
+
+    if (event.action === 'delete') {
+      this.openDeleteModal(event.row.id);
+    }
   }
 
-  isSelected(id: string): boolean {
-    return this.selectedIds.has(id);
+  handleCellClick(event: any): void {
+    if(event.column === 'applicantsCount') {
+      this.viewApplications(event.row.id);
+    }
   }
 
-  edit(id: string) { this.router.navigate(['/career/edit', id]); }
+  viewApplications(id: string): void {
+    this.selectedCareerId = id;
+    this.showApplicationsModal = true;
+  }
 
-  openDeleteModal(id: string) {
+  openDeleteModal(id: string): void {
     this.deleteTargetId = id;
     this.showDeleteModal = true;
   }
 
-  cancelDelete() {
+  cancelDelete(): void {
     this.deleteTargetId = '';
     this.showDeleteModal = false;
   }
 
-  confirmDelete() {
-    this.service.delete(this.deleteTargetId).subscribe(() => this.load());
-    this.showDeleteModal = false;
+  confirmDelete(): void {
+    this.service.delete(this.deleteTargetId).subscribe(() => {
+      this.load();
+      this.showDeleteModal = false;
+    });
   }
 
-  openBulkDeleteModal() { this.showBulkDeleteModal = true; }
-  cancelBulkDelete() { this.showBulkDeleteModal = false; }
+  openBulkDeleteModal(): void {
+    if (!this.selectedIds.length)
+      return;
+    this.showBulkDeleteModal = true;
+  }
 
-  confirmBulkDelete() {
-    this.service.bulkDelete(Array.from(this.selectedIds))
-      .subscribe(() => this.load());
+  cancelBulkDelete(): void {
     this.showBulkDeleteModal = false;
   }
 
-  openDeleteAllModal() { this.showDeleteAllModal = true; }
-  cancelDeleteAll() { this.showDeleteAllModal = false; }
+  confirmBulkDelete(): void {
+    this.service.bulkDelete(this.selectedIds).subscribe(() => {
+      this.load();
+      this.selectedIds = [];
+      this.showBulkDeleteModal = false;
+    });
+  }
 
-  confirmDeleteAll() {
-    this.service.deleteAll().subscribe(() => this.load());
-    this.showDeleteAllModal = false;
+  openDeleteAllModal(): void {
+    this.showDeleteAllModal = true;
+  }
+
+  calcelDeleteAll(): void {
+    this.showDeleteModal = false;
+  }
+
+  confirmDeleteAll(): void {
+    this.service.deleteAll().subscribe(() => {
+      this.load();
+      this.showDeleteAllModal = false;
+    });
+  }
+
+  get pagination(): PaginationConfig {
+
+    const totalPages = Math.ceil(this.totalResults / this.pageSize);
+
+    return {
+      showing: this.filteredCareers.length,
+      total: this.totalResults,
+      pages: Array.from({ length: totalPages }, (_, i) => i + 1),
+      current: this.currentPage
+    };
   }
 }

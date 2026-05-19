@@ -1,1 +1,11 @@
+@if (!appReady) {
+
+<div class="app-loader">
+    <div class="spinner-border" role="status"></div>
+</div>
+
+} @else {
+
 <router-outlet></router-outlet>
+
+}
