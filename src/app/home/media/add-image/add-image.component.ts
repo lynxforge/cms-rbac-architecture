@@ -13,6 +13,7 @@ import { FormsModule } from '@angular/forms';
 })
 export class AddImageComponent {
 
+  previewUrl: string | null = null;
   selectedFile: File | null = null;
   loading = false;
   successMsg = '';
@@ -26,6 +27,7 @@ export class AddImageComponent {
     const file = event.target.files[0];
     if (file) {
       this.selectedFile = file;
+      this.previewUrl = URL.createObjectURL(file);
 
       if (!this.title) {
         this.title = file.name.split('.')[0];
@@ -52,6 +54,7 @@ export class AddImageComponent {
 
     if (file) {
       this.selectedFile = file;
+      this.previewUrl = URL.createObjectURL(file);
 
       if (!this.title) {
         this.title = file.name.split('.')[0];
@@ -61,6 +64,8 @@ export class AddImageComponent {
 
   removeFile() {
     this.selectedFile = null;
+    this.previewUrl = null;
+    this.title = '';
   }
 
   uploadImage() {

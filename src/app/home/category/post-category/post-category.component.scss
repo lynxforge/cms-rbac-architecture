@@ -2,80 +2,8 @@
   display: block;
 }
 
-// .btn-add {
-//   height: 40px;
-//   border: none;
-//   border-radius: 12px;
-//   background: #ccf654;
-//   padding: 0 18px;
-//   display: inline-flex;
-//   align-items: center;
-//   gap: 8px;
-//   font-size: 14px;
-//   font-weight: 600;
-//   color: #1a2e05;
-//   transition: all 0.2s ease;
-
-//   i {
-//     font-size: 15px;
-//   }
-
-//   &:hover {
-//     background: #bce747;
-//     transform: translateY(-1px);
-//   }
-// }
-
-// .icon-btn {
-//   width: 36px;
-//   height: 36px;
-//   border: 1px solid #e2e8f0;
-//   border-radius: 10px;
-//   background: #ffffff;
-//   display: flex;
-//   align-items: center;
-//   justify-content: center;
-//   color: #64748b;
-//   transition: all 0.2s ease;
-
-//   i {
-//     font-size: 14px;
-//   }
-
-//   &:hover {
-//     background: #f8fafc;
-//     color: #111827;
-//   }
-// }
-
-// .loading-wrapper {
-//   height: 420px;
-//   display: flex;
-//   align-items: center;
-//   justify-content: center;
-
-//   .spinner-border {
-//     width: 3rem;
-//     height: 3rem;
-//     border-width: 0.3rem;
-//     color: #ccf654;
-//   }
-// }
-
-// .error-box {
-//   margin-top: 16px;
-//   padding: 14px 16px;
-//   border-radius: 12px;
-//   background: #fef2f2;
-//   border: 1px solid #fecaca;
-//   color: #dc2626;
-//   font-size: 14px;
-//   font-weight: 500;
-// }
-
 app-data-table {
   display: block;
-
   animation: fadeIn 0.25s ease;
 }
 
@@ -92,7 +20,6 @@ app-data-table {
   }
 }
 
-
 @media (max-width: 768px) {
 
   .btn-add {
@@ -105,9 +32,7 @@ app-data-table {
 
   .btn-add {
     width: 40px;
-
     padding: 0;
-
     justify-content: center;
   }
 

@@ -34,6 +34,9 @@
       <div class="form-group">
         <label>Title <span>*</span></label>
         <input type="text" placeholder="Enter title" formControlName="title" (input)="generateSlug()" />
+        @if(form.get('title')?.touched && form.get('title')?.invalid) {
+        <small class="error-text">Title is required</small>
+        }
       </div>
 
       <div class="form-group">
@@ -41,7 +44,17 @@
         <div class="url-input">
           <input type="text" placeholder="Enter URL" formControlName="url" />
           <i class="bi bi-copy"></i>
+          @if (form.get('url')?.touched && form.get('url')?.invalid){
+          <small class="error-text">
+            @if (form.get('url')?.errors?.['required']) {
+            URL is requried
+            } @else {
+            Enter valid URL
+            }
+          </small>
+          }
         </div>
+
       </div>
 
       <div class="form-group">
@@ -54,7 +67,6 @@
         <div class="upload-box" [class.dragging]="isDragging" (dragover)="onDragOver($event)"
           (dragleave)="onDragLeave($event)" (drop)="onDrop($event)">
           <p>Drop files to upload</p>
-          <span>or</span>
           <button type="button" (click)="fileInput.click()">Select Files</button>
 
           <input type="file" hidden #fileInput accept="image/*" (change)="onFileChange($event)" />
@@ -94,40 +106,40 @@
 
         <div class="form-group">
           <label>Display Pages</label>
-          <select formControlName="displayPages">
-            <option value="Home">Home</option>
-            <option value="Contact">Contact</option>
-            <option value="Career">Career</option>
-            <option value="Services">Services</option>
-          </select>
+
+          @for (page of displayPageOptions; track $index) {
+
+          <div class="category">
+
+            <label>
+              <input type="checkbox" [checked]="form.value.displayPages?.includes(page)"
+                (change)="onDisplayPageChange($event, page)">
+              {{ page }}
+            </label>
+          </div>
+          }
         </div>
       </div>
 
 
       <div class="right-card">
-        <label>Category <span>*</span></label>
 
+        <label>
+          Category
+          <span>*</span>
+        </label>
+
+        @for (category of categories; track $index) {
         <div class="category">
-          <label><input type="checkbox" /> Category xyz</label>
-          <div class="sub">
-            <label><input type="checkbox" /> Sub category xyz</label>
-            <label><input type="checkbox" /> Sub category xyz</label>
-          </div>
-        </div>
 
-        <div class="category">
-          <label><input type="checkbox" /> Category xyz</label>
-          <div class="sub">
-            <label><input type="checkbox" /> Sub category xyz</label>
-            <label><input type="checkbox" /> Sub category xyz</label>
-          </div>
-        </div>
+          <label>
+            <input type="radio" [value]="category._id" formControlName="category">
+            {{ category.name }}
+          </label>
 
-        <div class="category">
-          <label><input type="checkbox" /> Category xyz</label>
         </div>
+        }
 
-        <a class="create-category">+ Create new category</a>
       </div>
 
     </div>

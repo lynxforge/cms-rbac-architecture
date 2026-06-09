@@ -30,7 +30,8 @@ export class FormsComponent implements OnInit {
 
   allForms: Form[] = [];
   selectedIds: string[] = [];
-
+  loading = false;
+  errorMsg = '';
   currentPage = 1;
   pageSize = 10;
   totalResults = 0;
@@ -121,32 +122,38 @@ export class FormsComponent implements OnInit {
     }
   ];
 
-  fetchForms() {
+  fetchForms(): void {
+    this.loading = true;
 
-    this.form.getForms({ page: this.currentPage, limit: this.pageSize }).subscribe(res => {
+    this.form.getForms({ page: this.currentPage, limit: this.pageSize }).subscribe({
+      next: (res) => {
+        this.allForms = res.forms.map((f: any) => ({
+          id: f._id,
+          title: f.title,
+          entries: f.entriesCount || 0,
+          description: f.description || '-',
+          date: new Date(f.createdAt).toLocaleDateString(),
+          status: f.status,
+          url: f.url,
+          slug: f.slug,
+          featureImage: f.featureImage
+        }));
 
-      this.allForms = res.forms.map((f: any) => ({
-        id: f._id,
-        title: f.title,
-        entries: f.entriesCount || 0,
-        description: f.description || '-',
-        date: new Date(f.createdAt).toLocaleDateString(),
-        status: f.status,
-        url: f.url,
-        slug: f.slug,
-        featureImage: f.featureImage
-      }));
+        this.totalResults = res.total;
 
-      this.totalResults = res.total;
-
-      this.tabs = [
-        {
-          label: 'All Forms',
-          value: 'all',
-          count: res.total
-        }
-      ];
-
+        this.tabs = [
+          {
+            label: 'All Forms',
+            value: 'all',
+            count: res.total
+          }
+        ];
+        this.loading = false;
+      },
+      error: (err: any) => {
+        this.errorMsg = err.error?.message || 'Failed to load categories';
+        this.loading = false;
+      }
     });
   }
 

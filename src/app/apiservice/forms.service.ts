@@ -11,7 +11,7 @@ export class FormsService {
     constructor(private http: HttpClient) { }
 
     getForms(params: any): Observable<any> {
-        return this.http.get<any>(this.api, { params });
+        return this.http.get(this.api, { params });
     }
 
     getFormById(id: string): Observable<any> {

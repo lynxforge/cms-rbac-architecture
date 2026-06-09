@@ -1,91 +1,53 @@
-<app-data-page
-  title="All Post"
-  [showHeader]="true"
-  [showTabs]="true"
-  [showPagination]="true"
-  [tabs]="tabs"
-  [activeTab]="activeTab"
-  [pagination]="pagination"
-  (tabChange)="handleTabChange($event)"
-  (pageChange)="handlePageChange($event)"
->
+<app-data-page title="All Post" [showHeader]="true" [showTabs]="true" [showPagination]="true" [tabs]="tabs"
+  [activeTab]="activeTab" [pagination]="pagination" (tabChange)="handleTabChange($event)"
+  (pageChange)="handlePageChange($event)">
 
-  <button
-    header-actions
-    class="btn-delete"
-    [disabled]="!selectedIds.length"
-    (click)="openBulkDelete()"
-  >
+  <button header-actions class="btn-delete" [disabled]="!selectedIds.length" (click)="openBulkDelete()">
     <i class="bi bi-trash"></i>
   </button>
 
-  <div
-    header-actions
-    class="view-toggle"
-  >
+  <div header-actions class="view-toggle">
 
-    <button
-      class="toggle-btn"
-      [class.active]="viewMode === 'list'"
-      (click)="viewMode = 'list'"
-    >
+    <button class="toggle-btn" [class.active]="viewMode === 'list'" (click)="viewMode = 'list'">
       <i class="bi bi-list-ul"></i>
     </button>
 
-    <button
-      class="toggle-btn"
-      [class.active]="viewMode === 'grid'"
-      (click)="viewMode = 'grid'"
-    >
+    <button class="toggle-btn" [class.active]="viewMode === 'grid'" (click)="viewMode = 'grid'">
       <i class="bi bi-grid"></i>
     </button>
 
   </div>
 
-  <button
-    header-actions
-    class="btn-export"
-  >
+  <button header-actions class="btn-export">
     <i class="bi bi-upload"></i>
     Export
     <i class="bi bi-chevron-down"></i>
   </button>
 
-  <button
-    header-actions
-    class="btn-add"
-    routerLink="/add-post"
-  >
+  <button header-actions class="btn-add" routerLink="/add-post">
     <i class="bi bi-plus-lg"></i>
     Add New Post
   </button>
 
-  <button
-    tab-actions
-    class="icon-btn"
-  >
+  <button tab-actions class="icon-btn">
     <i class="bi bi-search"></i>
   </button>
 
-  <button
-    tab-actions
-    class="icon-btn"
-  >
+  <button tab-actions class="icon-btn">
     <i class="bi bi-arrow-down-up"></i>
   </button>
 
   <div table>
 
+    @if (loading) {
+    <div class="loading-wrapper">
+      <div class="spinner-border"></div>
+    </div>
+    } @else {
     @if (viewMode === 'list') {
 
-    <app-data-table
-      [data]="filteredPosts"
-      [columns]="columns"
-      [actions]="actions"
-      (rowClick)="viewPost($event)"
-      (actionClick)="handleAction($event)"
-      (selectionChange)="handleSelectionChange($event)"
-    >
+    <app-data-table [data]="filteredPosts" [columns]="columns" [actions]="actions" (rowClick)="viewPost($event)"
+      (actionClick)="handleAction($event)" (selectionChange)="handleSelectionChange($event)">
     </app-data-table>
 
     } @else {
@@ -100,10 +62,7 @@
 
           <div class="card-image">
 
-            <img
-              [src]="post.image"
-              [alt]="post.title"
-            />
+            <img [src]="post.image" [alt]="post.title" />
 
             <div class="status-pill">
               {{ post.status }}
@@ -135,24 +94,15 @@
 
             <div class="card-actions">
 
-              <button
-                class="action-btn"
-                (click)="viewPost(post)"
-              >
+              <button class="action-btn" (click)="viewPost(post)">
                 <i class="bi bi-eye"></i>
               </button>
 
-              <button
-                class="action-btn"
-                (click)="editPost(post)"
-              >
+              <button class="action-btn" (click)="editPost(post)">
                 <i class="bi bi-pencil"></i>
               </button>
 
-              <button
-                class="action-btn delete"
-                (click)="deletePost(post)"
-              >
+              <button class="action-btn delete" (click)="deletePost(post)">
                 <i class="bi bi-trash"></i>
               </button>
 
@@ -169,34 +119,24 @@
     </div>
 
     }
+    }
+
+    @if (errorMsg) {
+      <div class="error-box">{{ errorMsg }}</div>
+    }
 
   </div>
 
 </app-data-page>
 
-<app-confirm-modal
-  [open]="showDeleteModal"
-  title="Delete Post"
-  message="Are you sure you want to delete this post?"
-  (confirm)="confirmDelete()"
-  (close)="showDeleteModal = false"
->
+<app-confirm-modal [open]="showDeleteModal" title="Delete Post" message="Are you sure you want to delete this post?"
+  (confirm)="confirmDelete()" (close)="showDeleteModal = false">
 </app-confirm-modal>
 
-<app-confirm-modal
-  [open]="showBulkDeleteModal"
-  title="Delete Posts"
-  message="Delete selected posts?"
-  (confirm)="confirmBulkDelete()"
-  (close)="showBulkDeleteModal = false"
->
+<app-confirm-modal [open]="showBulkDeleteModal" title="Delete Posts" message="Delete selected posts?"
+  (confirm)="confirmBulkDelete()" (close)="showBulkDeleteModal = false">
 </app-confirm-modal>
 
-<app-view-modal
-  [open]="showViewModal"
-  [title]="selectedPost?.title"
-  [fields]="viewFields"
-  [data]="selectedPost"
-  (close)="showViewModal = false"
->
+<app-view-modal [open]="showViewModal" [title]="selectedPost?.title" [fields]="viewFields" [data]="selectedPost"
+  (close)="showViewModal = false">
 </app-view-modal>

@@ -79,7 +79,7 @@ export class AddPostComponent implements OnInit {
   }
 
   loadCategories() {
-    this.categoryService.getAll().subscribe({
+    this.categoryService.getCategories().subscribe({
       next: (res: any) => this.categories = res,
       error: (err) => console.error('Error loading categories', err)
     });

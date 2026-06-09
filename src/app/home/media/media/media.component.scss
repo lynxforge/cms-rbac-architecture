@@ -4,34 +4,34 @@
   min-height: 100vh;
 }
 
-// .top-header {
-//   display: flex;
-//   align-items: center;
-//   justify-content: space-between;
-//   margin-bottom: 24px;
-//   gap: 20px;
-//   flex-wrap: wrap;
+.top-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  gap: 20px;
+  flex-wrap: wrap;
 
-//   h2 {
-//     font-size: 28px;
-//     font-weight: 700;
-//     color: #111827;
-//     margin-bottom: 4px;
-//   }
+  h2 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 4px;
+  }
 
-//   .sub-text {
-//     font-size: 14px;
-//     color: #64748b;
-//     margin: 0;
-//   }
-// }
+  .sub-text {
+    font-size: 14px;
+    color: #64748b;
+    margin: 0;
+  }
+}
 
-// .action-buttons {
-//   display: flex;
-//   align-items: center;
-//   gap: 12px;
-//   flex-wrap: wrap;
-// }
+.action-buttons {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
 
 .view-toggle {
   display: flex;

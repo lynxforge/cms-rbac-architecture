@@ -37,15 +37,31 @@
   </button>
 
   <div table>
-    <app-data-table 
-      [data]="filteredForms" 
-      [columns]="columns"
-      [actions]="actions"
-      (rowClick)="openViewFromRow($event)"
-      (actionClick)="handleAction($event)"
-      (selectionChange)="handleSelectionChange($event)"
+
+    @if (loading) {
+      <div class="loading-wrapper">
+        <div class="spinner-border"></div>
+      </div>
+    } @else {
+      <app-data-table 
+        [data]="filteredForms" 
+        [columns]="columns"
+        [actions]="actions"
+        (rowClick)="openViewFromRow($event)"
+        (actionClick)="handleAction($event)"
+        (selectionChange)="handleSelectionChange($event)"
       >
     </app-data-table>
+    }
+    
+    @if (errorMsg) {
+
+    <div class="error-box">
+      {{ errorMsg }}
+    </div>
+
+    }
+
   </div>
 
 </app-data-page>

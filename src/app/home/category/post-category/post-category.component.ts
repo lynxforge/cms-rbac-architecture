@@ -121,7 +121,7 @@ export class PostCategoryComponent implements OnInit {
   loadCategories(): void {
 
     this.isLoading = true;
-    this.categoryService.getAll().subscribe({
+    this.categoryService.getCategories().subscribe({
 
       next: (res: any) => {
         this.categories = res.categories || res;
@@ -220,48 +220,34 @@ export class PostCategoryComponent implements OnInit {
   }
 
   handleTabChange(tab: string): void {
-
     this.activeTab = tab;
-
     this.currentPage = 1;
   }
 
   handlePageChange(page: number): void {
-
     this.currentPage = page;
   }
 
   handleSelectionChange(selected: Category[]): void {
-
     console.log('Selected Categories:', selected);
   }
 
   handleAction(event: ActionEvent<Category>): void {
-
     switch (event.action) {
-
       case 'edit':
-
         this.openEditCategory(event.row);
-
         break;
 
       case 'delete':
-
         this.deleteCategory(event.row._id);
-
         break;
 
       case 'sub-category':
-
         this.openAddSubCategory(event.row);
-
         break;
 
       case 'sub-sub-category':
-
         this.openAddSubSubCategory(event.row);
-
         break;
     }
   }

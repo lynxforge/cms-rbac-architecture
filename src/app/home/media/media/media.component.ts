@@ -165,12 +165,13 @@ export class MediaComponent implements OnInit {
       .subscribe({
 
         next: (res) => {
-          this.mediaList.unshift(res.media);
-          this.filteredMedia.unshift(res.media);
+          // this.mediaList.unshift(res.media);
+          // this.filteredMedia.unshift(res.media);
           this.showCropModal = false;
           this.cropImage = null;
           this.croppedBlob = null as any;
           this.cropLoading = false;
+          this.fetchMedia();
         },
 
         error: () => {

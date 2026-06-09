@@ -45,6 +45,8 @@ export class AllPostListComponent implements OnInit {
   filteredPosts: PostData[] = [];
   selectedIds: string[] = [];
   selectedPost: any = null;
+  errorMsg = '';
+  loading = false;
   deleteId = '';
   showDeleteModal = false;
   showBulkDeleteModal = false;
@@ -108,6 +110,7 @@ export class AllPostListComponent implements OnInit {
   }
 
   refreshPosts() {
+    this.loading = true;
     this.postService.getPosts().subscribe({
       next: (res: any) => {
         const posts = res.posts || res;
@@ -128,8 +131,12 @@ export class AllPostListComponent implements OnInit {
         this.totalResults = this.allPosts.length;
         this.updateTabsCount();
         this.setTab(this.activeTab);
+        this.loading = false;
       },
-      error: (err) => console.error('Error fetching posts', err)
+      error: (err: any) => {
+        this.errorMsg = err.error?.message || 'Failed to load categories';
+        this.loading = false;
+      }
     });
   }
 
