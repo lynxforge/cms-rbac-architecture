@@ -1,129 +1,115 @@
-<div class="top-header">
-  <h2>Announcement</h2>
-  <div class="action-buttons">
-    <button class="btn delete-all-btn" (click)="openDeleteAllModal()">
-      <i class="bi bi-trash3"></i>
-      Delete All
-    </button>
-    <button class="btn add-btn" routerLink="/add-announcement">
-      <i class="bi bi-plus-lg"></i>
-      Add Announcement
-    </button>
-  </div>
-</div>
+<app-data-page
+  title="Announcement"
+  [showHeader]="true"
+  [showTabs]="true"
+  [showPagination]="true"
+  [tabs]="tabs"
+  [activeTab]="activeTab"
+  [pagination]="pagination"
+  (tabChange)="handleTabChange($event)"
+  (pageChange)="handlePageChange($event)"
+>
 
-@if (isLoading) { <div class="loading-state">Loading...</div> }
-@if (errorMsg)  { <div class="error-box">{{ errorMsg }}</div> }
+  <button
+    header-actions
+    class="btn-delete"
+    [disabled]="!selectedRows.length"
+    (click)="openDeleteAllModal()"
+  >
+    <i class="bi bi-trash3"></i>
+  </button>
 
-<div class="table-wrapper">
-  <table>
-    <thead>
-      <tr>
-        <th>
-          <input
-            type="checkbox"
-            [checked]="isAllSelected"
-            [indeterminate]="isIndeterminate"
-            (change)="toggleAll($event)"
-          />
-        </th>
-        <th>Title</th>
-        <th>Author</th>
-        <th>Category</th>
-        <th>Mode</th>
-        <th>Status</th>
-        <th>Date</th>
-        <th>
-          @if (selectedIds.size > 0) {
-            <i
-              class="bi bi-trash"
-              title="Delete Selected ({{ selectedIds.size }})"
-              (click)="openBulkDeleteModal()"
-              style="cursor:pointer; color:red; font-size:1.2rem;"
-            ></i>
-          } @else {
-            Actions
-          }
-        </th>
-      </tr>
-    </thead>
-    <tbody>
-      @for (announcement of announcements; track announcement._id) {
-        <tr [class.selected-row]="isSelected(announcement._id)">
-          <td>
-            <input
-              type="checkbox"
-              [checked]="isSelected(announcement._id)"
-              (change)="toggleOne(announcement._id, $event)"
-            />
-          </td>
-          <td class="title-cell">
-            <div class="thumb">
-              @if (announcement.featureImage) {
-                <img [src]="announcement.featureImage" alt="thumb"
-                  width="40" height="40"
-                  style="object-fit:cover; border-radius:4px;" />
-              } @else {
-                <i class="icon">📷</i>
-              }
-            </div>
-            <span>{{ announcement.title }}</span>
-          </td>
-          <td>{{ announcement.createdBy?.name || announcement.createdBy || '—' }}</td>
-          <td>{{ announcement.category?.name || '—' }}</td>
-          <td>{{ announcement.mode }}</td>
-          <td><div class="status">{{ announcement.status }}</div></td>
-          <td><div class="date">{{ announcement.createdAt | date:'mediumDate' }}</div></td>
-          <td class="actions">
-            <i class="bi bi-eye" (click)="view(announcement._id)" title="View"></i>
-            <i class="bi bi-pencil-square" (click)="edit(announcement._id)" title="Edit"></i>
-            <i class="bi bi-trash" (click)="openDeleteModal(announcement._id)" title="Delete"></i>
-          </td>
-        </tr>
-      } @empty {
-        <tr>
-          <td colspan="8" style="text-align:center; padding:2rem;">No announcements found.</td>
-        </tr>
-      }
-    </tbody>
-  </table>
-</div>
+  <button
+    header-actions
+    class="btn-add"
+    routerLink="/add-announcement"
+  >
+    <i class="bi bi-plus-lg"></i>
+    Add Announcement
+  </button>
 
-@if (showDeleteModal) {
-  <div class="modal-overlay">
-    <div class="modal-box">
-      <h3>Delete Announcement</h3>
-      <p>Are you sure? This cannot be undone.</p>
-      <div class="modal-actions">
-        <button class="btn cancel" (click)="cancelDelete()">Cancel</button>
-        <button class="btn delete" (click)="confirmDelete()">Yes, Delete</button>
-      </div>
+  <button
+    tab-actions
+    class="icon-btn"
+    title="Search"
+  >
+    <i class="bi bi-search"></i>
+  </button>
+
+  <button
+    tab-actions
+    class="icon-btn"
+    title="Sort"
+  >
+    <i class="bi bi-arrow-down-up"></i>
+  </button>
+
+  <div table>
+
+    @if (isLoading) {
+
+    <div class="loading-wrapper">
+      <div class="spinner-border"></div>
     </div>
-  </div>
-}
 
-@if (showBulkDeleteModal) {
-  <div class="modal-overlay">
-    <div class="modal-box">
-      <h3>Delete Selected</h3>
-      <p>Delete <strong>{{ selectedIds.size }}</strong> announcement(s)? This cannot be undone.</p>
-      <div class="modal-actions">
-        <button class="btn cancel" (click)="cancelBulkDelete()">Cancel</button>
-        <button class="btn delete" (click)="confirmBulkDelete()">Yes, Delete</button>
-      </div>
-    </div>
-  </div>
-}
+    } @else {
 
-@if (showDeleteAllModal) {
-  <div class="modal-overlay">
-    <div class="modal-box">
-      <h3>Delete All Announcements</h3>
-      <p>This will permanently delete <strong>ALL</strong> announcements. This cannot be undone.</p>
-      <div class="modal-actions">
-        <button class="btn cancel" (click)="cancelDeleteAll()">Cancel</button>
-        <button class="btn delete" (click)="confirmDeleteAll()">Yes, Delete All</button>
-      </div>
+    <app-data-table
+      [data]="filteredAnnouncements"
+      [columns]="columns"
+      [actions]="actions"
+      (actionClick)="handleAction($event)"
+      (selectionChange)="handleSelectionChange($event)"
+    >
+    </app-data-table>
+
+    }
+
+    @if (errorMsg) {
+
+    <div class="error-box">
+      {{ errorMsg }}
     </div>
+
+    }
+
   </div>
-}
+
+</app-data-page>
+
+
+<app-confirm-modal
+  [open]="showDeleteModal"
+  title="Delete Announcement"
+  message="Are you sure you want to delete this announcement?"
+  (confirm)="confirmDelete()"
+  (close)="cancelDelete()"
+>
+</app-confirm-modal>
+
+
+<app-confirm-modal
+  [open]="showBulkDeleteModal"
+  title="Delete Selected"
+  message="Delete selected announcements?"
+  (confirm)="confirmBulkDelete()"
+  (close)="cancelBulkDelete()"
+>
+</app-confirm-modal>
+
+<app-confirm-modal
+  [open]="showDeleteAllModal"
+  title="Delete All Announcements"
+  message="This will permanently delete all announcements."
+  (confirm)="confirmDeleteAll()"
+  (close)="cancelDeleteAll()"
+>
+</app-confirm-modal>
+
+<app-view-modal
+  [open]="showViewModal"
+  [data]="selectedAnnouncement"
+  [fields]="viewFields"
+  (close)="showViewModal = false"
+>
+</app-view-modal>

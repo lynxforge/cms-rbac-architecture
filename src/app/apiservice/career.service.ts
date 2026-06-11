@@ -5,7 +5,8 @@ import { Observable } from 'rxjs';
 
 @Injectable({ providedIn: 'root' })
 export class CareerService {
-    private api = 'http://192.168.0.134:5000/api/admin/careers';
+    // private api = 'http://192.168.1.6:5000/api/admin/careers';
+    private api = 'http://192.168.0.133:5000/api/admin/careers';
     // private api = 'http://localhost:5000/api/admin/careers';
 
     constructor(private http: HttpClient) { }

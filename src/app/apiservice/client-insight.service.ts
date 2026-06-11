@@ -1,6 +1,6 @@
-import { HttpClient, HttpParams } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-
+import { Observable } from 'rxjs';
 @Injectable({
   providedIn: 'root'
 })
@@ -8,51 +8,31 @@ export class ClientInsightService {
 
   private api = 'http://localhost:5000/api/admin/client-insights';
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient) { }
 
-  createInsight(data: FormData) {
-    return this.http.post(this.api, data, {
-      headers: {
-        Authorization: `Bearer ${localStorage.getItem('token')}`
-      }
-    });
+  getAllInsights() {
+    return this.http.get(this.api);
   }
 
-  getAllInsights(paramsObj: any = {}) {
-    let params = new HttpParams();
-    Object.keys(paramsObj).forEach(key => {
-      if (paramsObj[key]) params = params.set(key, paramsObj[key]);
-    });
-
-    return this.http.get(this.api, {
-      params,
-      headers: {
-        Authorization: `Bearer ${localStorage.getItem('token')}`
-      }
-    });
+  createInsight(data: FormData) {
+    return this.http.post(this.api, data);
   }
 
   updateInsight(id: string, data: any) {
-    return this.http.put(`${this.api}/${id}`, data, {
-      headers: {
-        Authorization: `Bearer ${localStorage.getItem('token')}`
-      }
-    });
+    return this.http.put(`${this.api}/${id}`, data);
   }
 
   deleteInsight(id: string) {
-    return this.http.delete(`${this.api}/${id}`, {
-      headers: {
-        Authorization: `Bearer ${localStorage.getItem('token')}`
-      }
-    });
+    return this.http.delete(`${this.api}/${id}`);
   }
 
-  bulkDelete(selected: string[]) {
-    return this.http.post(`${this.api}/bulk-delete`, { ids: selected }, {
-      headers: {
-        Authorization: `Bearer ${localStorage.getItem('token')}`
-      }
+  getInsightById(id: string) {
+    return this.http.get(`${this.api}/${id}`);
+  }
+
+  bulkDelete(ids: string[]): Observable<void> {
+    return this.http.delete<void>(`${this.api}/bulk`, {
+      body: { ids }
     });
   }
 }

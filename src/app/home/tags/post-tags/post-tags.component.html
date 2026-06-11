@@ -1,68 +1,54 @@
-<div class="page-bg">
+<!-- tags.component.html -->
 
-  <div class="header">
-    <h1>Tags</h1>
+<app-data-page title="Tags" [showHeader]="true" [showTabs]="true" [showPagination]="true" [tabs]="tabs"
+  [activeTab]="activeTab" [pagination]="pagination" (tabChange)="handleTabChange($event)"
+  (pageChange)="handlePageChange($event)">
 
-    <div class="header-actions">
-      <div class="export-dropdown">
-        <button class="export">
-          Export <i class="bi bi-chevron-down"></i>
-        </button>
-      </div>
+  <!-- HEADER ACTIONS -->
 
-      <button class="btn add-tag-btn" (click)="openAddTag()">
-        + Add New Tags
-      </button>
+  <button header-actions class="btn-add" (click)="openAddTag()">
+    <i class="bi bi-plus-lg"></i>
+    Add Tag
+  </button>
+
+  <!-- TAB ACTIONS -->
+
+  <button tab-actions class="icon-btn" title="Search">
+    <i class="bi bi-search"></i>
+  </button>
+
+  <button tab-actions class="icon-btn" title="Sort">
+    <i class="bi bi-arrow-down-up"></i>
+  </button>
+
+  <!-- TABLE -->
+
+  <div table>
+
+    @if (isLoading) {
+
+    <div class="loading-wrapper">
+
+      <div class="spinner-border"></div>
+
     </div>
+
+    } @else {
+
+    <app-data-table [data]="filteredTags" [columns]="columns" [actions]="actions" (actionClick)="handleAction($event)"
+      (selectionChange)="handleSelectionChange($event)">
+    </app-data-table>
+
+    }
+
+    @if (errorMsg) {
+
+    <div class="error-box">
+      {{ errorMsg }}
+    </div>
+
+    }
+
   </div>
 
-  <div class="card">
-
-    <div class="tabs">
-      <span class="tab active">
-        All Tags <span class="count">({{ tags.length }})</span>
-      </span>
-
-      <div class="dotted-divider"></div>
-
-      <div class="tab-icons">
-        <button class="icon-btn"><i class="bi bi-search"></i></button>
-        <button class="icon-btn"><i class="bi bi-arrow-down-up"></i></button>
-      </div>
-    </div>
-
-    <div class="table-wrapper">
-      <table>
-        <thead class="cat">
-          <tr>
-            <th><mat-checkbox></mat-checkbox></th>
-            <th>Name</th>
-            <th>Description</th>
-            <th>Slug</th>
-            <th>Count</th>
-            <th></th>
-          </tr>
-        </thead>
-
-        <tbody>
-          <tr *ngFor="let tag of tags">
-            <td><mat-checkbox></mat-checkbox></td>
-            <td class="overtable">
-              <span class="tag-name">{{ tag.name }}</span>
-            </td>
-            <td class="desc">{{ tag.description || '-' }}</td>
-            <td class="slug-cell">{{ tag.slug }}</td>
-            <td class="count-cell">{{ tag.totalCount || 0 }}</td>
-            <td class="actions">
-              <i class="bi bi-pencil" (click)="openEditTag(tag)"></i>
-              <i class="bi bi-trash" (click)="deleteTag(tag._id)"></i>
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-   
-
-  </div>
-</div>
+</app-data-page>

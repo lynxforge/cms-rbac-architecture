@@ -1,12 +1,10 @@
-
-
 import { Routes } from '@angular/router';
 import { SettingsLayoutComponent } from './home/settings/settings-layout/settings-layout.component';
 import { ProfileSettingsComponent } from './home/settings/profile-settings/profile-settings.component';
 import { RolesSettingsComponent } from './home/settings/roles-settings/roles-settings.component';
 import { NotificationSettingsComponent } from './home/settings/notification-settings/notification-settings.component';
 import { PasswordSettingsComponent } from './home/settings/password-settings/password-settings.component';
-import { AuthGuard } from './guards/auth.guard';
+import { authGuard } from './guards/auth.guard';
 import { LayoutComponent } from './layout/layout.component';
 import { ClientInsightComponent } from './home/client-insight/client-insight/client-insight.component';
 import { AddInsightComponent } from './home/client-insight/add-insight/add-insight.component';
@@ -14,7 +12,6 @@ import { AddInsightComponent } from './home/client-insight/add-insight/add-insig
 
 export const routes: Routes = [
 
-  // ✅ AUTH ROUTES (NO LAYOUT)
   { path: '', redirectTo: 'login', pathMatch: 'full' },
 
   {
@@ -38,11 +35,10 @@ export const routes: Routes = [
       import('./authentication/reset-password/reset-password.component').then(m => m.ResetPasswordComponent)
   },
 
-  // ✅ PROTECTED ROUTES (WITH LAYOUT)
   {
     path: '',
     component: LayoutComponent,
-    canActivate: [AuthGuard],
+    canActivate: [authGuard],
     children: [
 
       { path: 'dashboard', loadComponent: () => import('./home/dashboard/dashboard/dashboard.component').then(m => m.DashboardComponent) },
@@ -66,6 +62,8 @@ export const routes: Routes = [
 
       { path: 'add-insight', loadComponent: () => import('./home/client-insight/add-insight/add-insight.component').then(m => m.AddInsightComponent) },
       { path: 'client-insight', loadComponent: () => import('./home/client-insight/client-insight/client-insight.component').then(m => m.ClientInsightComponent) },
+      { path: 'client-insight/edit/:id', loadComponent: () => import('./home/client-insight/add-insight/add-insight.component').then(m => m.AddInsightComponent) },
+
 
       { path: 'comments', loadComponent: () => import('./home/comments/comments/comments.component').then(m => m.CommentsComponent) },
 
@@ -73,12 +71,12 @@ export const routes: Routes = [
       { path: 'add-faqs', loadComponent: () => import('./home/faqs/add-faqs/add-faqs.component').then(m => m.AddFaqsComponent) },
 
       { path: 'add-forms', loadComponent: () => import('./home/forms/add-forms/add-forms.component').then(m => m.AddFormsComponent) },
+      { path: 'add-forms/edit/:id', loadComponent: () => import('./home/forms/add-forms/add-forms.component').then(m => m.AddFormsComponent) },
       { path: 'forms', loadComponent: () => import('./home/forms/forms/forms.component').then(m => m.FormsComponent) },
       { path: 'job-form-entries', loadComponent: () => import('./home/forms/job-form-entries/job-form-entries.component').then(m => m.JobFormEntriesComponent) },
 
       { path: 'add-image', loadComponent: () => import('./home/media/add-image/add-image.component').then(m => m.AddImageComponent) },
       { path: 'media', loadComponent: () => import('./home/media/media/media.component').then(m => m.MediaComponent) },
-      { path: 'media-two', loadComponent: () => import('./home/media/media-two/media-two.component').then(m => m.MediaTwoComponent) },
 
       { path: 'add-podcast', loadComponent: () => import('./home/podcast/add-podcast/add-podcast.component').then(m => m.AddPodcastComponent) },
       { path: 'comment-podcast', loadComponent: () => import('./home/podcast/comment-podcast/comment-podcast.component').then(m => m.CommentPodcastComponent) },
@@ -102,6 +100,7 @@ export const routes: Routes = [
 
       { path: 'add-project', loadComponent: () => import('./home/services/add-project/add-project.component').then(m => m.AddProjectComponent) },
       { path: 'add-services', loadComponent: () => import('./home/services/add-services/add-services.component').then(m => m.AddServicesComponent) },
+      { path: 'add-services/edit/:id', loadComponent: () => import('./home/services/add-services/add-services.component').then(m => m.AddServicesComponent) },
       { path: 'services', loadComponent: () => import('./home/services/services/services.component').then(m => m.ServicesComponent) },
 
       {
@@ -124,19 +123,6 @@ export const routes: Routes = [
       { path: 'all-users', loadComponent: () => import('./home/users/all-users/all-users.component').then(m => m.AllUsersComponent) },
 
       { path: 'notification', loadComponent: () => import('./nav-bar/notification/notification.component').then(m => m.NotificationComponent) },
-
-      {
-    path: 'client-insight',
-    loadComponent: () => import('./home/client-insight/client-insight/client-insight.component')
-      .then(m => m.ClientInsightComponent)
-  },
-
-  // 🔥 ADD THIS
-  {
-    path: 'client-insight/add',
-    loadComponent: () => import('./home/client-insight/add-insight/add-insight.component')
-      .then(m => m.AddInsightComponent)
-  }
 
     ]
   }

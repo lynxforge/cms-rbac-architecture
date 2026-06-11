@@ -7,8 +7,8 @@ export class CategoryService {
 
     constructor(private http: HttpClient) { }
 
-    getAll() {
-        return this.http.get(this.api);
+    getCategories() {
+        return this.http.get<any>(this.api);
     }
 
     getById(id: string) {

@@ -2,7 +2,7 @@ import { Component, ViewChild, ElementRef, OnInit, Inject, PLATFORM_ID } from '@
 import { isPlatformBrowser, CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
-import { PostService } from '../../../services/posts/post.service';
+import { PostService } from '../../../apiservice/post.service';
 import { CategoryService } from '../../../apiservice/category.service';
 import { UserService } from '../../../apiservice/user.service';
 import { TagService } from '../../../apiservice/tag.service';
@@ -24,12 +24,12 @@ export class AddPostComponent implements OnInit {
   postId: string | null = null;
   existingImageUrl: string | null = null;
 
-  // ===== FORM FIELDS =====
   title = '';
   slug = '';
   status = 'Draft';
   publishDate: string = '';
   author: string = '';
+  previewUrl: string | null = null;
 
   selectedFile!: File;
 
@@ -54,7 +54,7 @@ export class AddPostComponent implements OnInit {
     private route: ActivatedRoute,
     public router: Router,
     @Inject(PLATFORM_ID) private platformId: Object
-  ) {}
+  ) { }
 
   ngOnInit() {
     if (isPlatformBrowser(this.platformId)) {
@@ -79,14 +79,14 @@ export class AddPostComponent implements OnInit {
   }
 
   loadCategories() {
-    this.categoryService.getAll().subscribe({
+    this.categoryService.getCategories().subscribe({
       next: (res: any) => this.categories = res,
       error: (err) => console.error('Error loading categories', err)
     });
   }
 
   loadAuthors() {
-    this.userService.getAllUsers().subscribe({
+    this.userService.getUsers().subscribe({
       next: (res: any) => this.authors = res,
       error: (err) => console.error('Error loading authors', err)
     });
@@ -118,7 +118,8 @@ export class AddPostComponent implements OnInit {
         this.selectedCategory = post.category?._id || post.category || '';
         this.selectedTags = post.tags || [];
         this.existingImageUrl = post.featureImage;
-        
+        this.previewUrl = post.featureImage;
+
         if (this.editor) {
           this.editor.nativeElement.innerHTML = post.description || '';
           this.updateWordCount();
@@ -181,7 +182,10 @@ export class AddPostComponent implements OnInit {
 
   // ================= FILE =================
   onFileSelect(event: any) {
-    this.selectedFile = event.target.files[0];
+    const file = event.target.files[0];
+    if (!file) return;
+    this.selectedFile = file;
+    this.previewUrl = URL.createObjectURL(file);
   }
 
   // ================= CATEGORY =================
@@ -197,8 +201,8 @@ export class AddPostComponent implements OnInit {
       this.filteredTags = [];
       return;
     }
-    this.filteredTags = this.availableTags.filter(t => 
-      t.name.toLowerCase().includes(value) && 
+    this.filteredTags = this.availableTags.filter(t =>
+      t.name.toLowerCase().includes(value) &&
       !this.selectedTags.some(st => st.name === t.name)
     ).slice(0, 5); // Limit to 5 suggestions
   }
@@ -300,6 +304,7 @@ export class AddPostComponent implements OnInit {
     this.selectedTags = [];
     this.selectedFile = undefined as any;
     this.existingImageUrl = null;
+    this.previewUrl = null;
 
     if (this.editor) {
       this.editor.nativeElement.innerHTML = '';

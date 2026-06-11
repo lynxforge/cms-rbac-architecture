@@ -5,13 +5,14 @@ import { Observable } from 'rxjs';
 @Injectable({ providedIn: 'root' })
 export class AnnouncementService {
 
+  //private api = 'http://192.168.1.6:5000/api/admin/announcements';
   // private api = 'http://192.168.0.135:5000/api/admin/announcements';
   private api = 'http://localhost:5000/api/admin/announcements';
 
   constructor(private http: HttpClient) { }
 
   private getHeaders(): HttpHeaders {
-    const token = localStorage.getItem('token');
+    const token = sessionStorage.getItem('token');
     return new HttpHeaders({ Authorization: `Bearer ${token}` });
   }
 

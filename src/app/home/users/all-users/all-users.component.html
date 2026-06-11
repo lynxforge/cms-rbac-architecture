@@ -1,97 +1,41 @@
-<div class="user-container">
-  <div class="header">
-    <h2>All Users</h2>
-    <div class="header-actions">
-      <button class="export-btn">Export <i class="bi bi-chevron-down"></i></button>
-      <button class="add-btn" routerLink="/add-users">+ Add New Users</button>
-    </div>
+<app-data-page 
+  title="All Users" 
+  [showHeader]="true" 
+  [showTabs]="true" 
+  [showPagination]="true" 
+  [tabs]="tabs"
+  [activeTab]="activeTab" 
+  [pagination]="pagination" 
+  (tabChange)="handleTabChange($event)"
+  (pageChange)="handlePageChange($event)">
+
+  <button header-actions class="btn-export">
+    <i class="bi bi-upload"></i>
+    Export
+    <i class="bi bi-chevron-down"></i>
+  </button>
+
+  <button header-actions class="btn-add">
+    <i class="bi bi-plus-lg"></i>
+    Add New Users
+  </button>
+
+  <button tab-actions class="icon-btn" title="Search">
+    <i class="bi bi-search"></i>
+  </button>
+
+  <button tab-actions class="icon-btn" title="Sort">
+    <i class="bi bi-arrow-down-up"></i>
+  </button>
+
+  <div table>
+    <app-data-table 
+      [data]="filteredUsers" 
+      [columns]="columns" 
+      [actions]="actions" 
+      (actionClick)="handleAction($event)"
+      (selectionChange)="handleSelectionChange($event)">
+    </app-data-table>
   </div>
 
-  <div class="tabs-container">
-    <div class="tabs">
-      <span *ngFor="let tab of tabs" (click)="setTab(tab.label)" [class.active]="activeTab === tab.label">
-        {{ tab.label }} ({{ tab.count }})
-      </span>
-    </div>
-
-    <div class="tab-actions">
-      <button class="icon-action">
-        <i class="bi bi-search"></i>
-        <span class="icon">
-          <svg width="18" height="18" viewBox="0 0 24 24">
-            <line x1="4" y1="6" x2="20" y2="6" stroke="#0e162b" stroke-width="2" stroke-linecap="round" />
-            <line x1="7" y1="12" x2="18" y2="12" stroke="#0e162b" stroke-width="2" stroke-linecap="round" />
-            <line x1="10" y1="18" x2="16" y2="18" stroke="#0e162b" stroke-width="2" stroke-linecap="round" />
-          </svg>
-        </span>
-      </button>
-      <button class="icon-action">
-        <i class="bi bi-arrow-down-up"></i>
-      </button>
-    </div>
-  </div>
-
-  <div class="table-wrapper">
-    <table mat-table [dataSource]="dataSource">
-      
-      <!-- Checkbox Column -->
-      <ng-container matColumnDef="select">
-        <th mat-header-cell *matHeaderCellDef>
-          <mat-checkbox (change)="toggleAllRows()" [checked]="isAllSelected()" class="small-checkbox"></mat-checkbox>
-        </th>
-        <td mat-cell *matCellDef="let row">
-          <mat-checkbox (click)="$event.stopPropagation()" (change)="toggleRow(row)" [checked]="selection.isSelected(row)" class="small-checkbox"></mat-checkbox>
-        </td>
-      </ng-container>
-
-      <!-- Name Column -->
-      <ng-container matColumnDef="name">
-        <th mat-header-cell *matHeaderCellDef>Name</th>
-        <td mat-cell *matCellDef="let row">
-          <div class="name-cell" style="cursor: pointer;" (click)="editUser(row)">
-            <div class="thumb">
-              <img *ngIf="row.profileImage" [src]="row.profileImage" alt="profile" />
-              <i *ngIf="!row.profileImage" class="bi bi-person-circle" style="font-size: 24px; color: #ccc;"></i>
-            </div>
-            <span>{{ row.fullName }}</span>
-          </div>
-        </td>
-      </ng-container>
-
-      <!-- Email Column -->
-      <ng-container matColumnDef="email">
-        <th mat-header-cell *matHeaderCellDef>Email</th>
-        <td mat-cell *matCellDef="let row">{{ row.email }}</td>
-      </ng-container>
-
-      <!-- Role Column -->
-      <ng-container matColumnDef="role">
-        <th mat-header-cell *matHeaderCellDef>Role</th>
-        <td mat-cell *matCellDef="let row">{{ row.role }}</td>
-      </ng-container>
-
-      <!-- Status Column -->
-      <ng-container matColumnDef="status">
-        <th mat-header-cell *matHeaderCellDef>Status</th>
-        <td mat-cell *matCellDef="let row">
-          <span class="status-pill" [class.active]="row.status === 'Active'">
-            {{ row.status }}
-          </span>
-        </td>
-      </ng-container>
-
-      <!-- Actions Column -->
-      <ng-container matColumnDef="actions">
-        <th mat-header-cell *matHeaderCellDef></th>
-        <td mat-cell *matCellDef="let row" class="actions">
-          <i class="bi bi-eye" (click)="editUser(row)"></i>
-          <i class="bi bi-pencil" (click)="editUser(row)"></i>
-          <i class="bi bi-trash text-danger" (click)="deleteUser(row._id)"></i>
-        </td>
-      </ng-container>
-
-      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-      <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
-    </table>
-  </div>
-</div>
+</app-data-page>

@@ -1,0 +1,59 @@
+<div class="data-page">
+
+    @if (showHeader) {
+    <div class="top-header">
+        <h2 class="page-title">{{ title }}</h2>
+        <div class="header-actions">
+            <ng-content select="[header-actions]"></ng-content>
+        </div>
+    </div>
+    }
+
+    @if (showTabs) {
+    <div class="tabs-row">
+        <div class="tabs">
+            @for (tab of tabs; track tab.value) {
+            <span class="tab-item" [class.active]="activeTab === tab.value" (click)="onTabClick(tab.value)">
+                {{ tab.label }}
+                <span class="tab-count">({{ tab.count }})</span>
+            </span>
+            @if (!$last) {
+            <span class="tab-divider">|</span>
+            }
+            }
+        </div>
+        <div class="tab-actions">
+            <ng-content select="[tab-actions]"></ng-content>
+        </div>
+    </div>
+    }
+
+    <div class="table-slot">
+        <ng-content select="[table]"></ng-content>
+    </div>
+
+    @if (showPagination && pagination) {
+    <div class="pagination-container">
+        <span class="pagination-info">
+            Showing {{ pagination.showing }} of {{ pagination.total }} Results
+        </span>
+        <div class="pagination-controls">
+            <button class="page-btn arrow-btn" [disabled]="pagination.current === 1"
+                (click)="onPageClick(pagination.current - 1)">
+                <i class="bi bi-chevron-left"></i>
+            </button>
+            @for (page of pagination.pages; track page) {
+            <button class="page-btn" [class.active]="pagination.current === page" (click)="onPageClick(page)">
+                {{ page }}
+            </button>
+            }
+            <button class="page-btn arrow-btn"
+                [disabled]="pagination.current === pagination.pages[pagination.pages.length - 1]"
+                (click)="onPageClick(pagination.current + 1)">
+                <i class="bi bi-chevron-right"></i>
+            </button>
+        </div>
+    </div>
+    }
+
+</div>

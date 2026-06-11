@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { InnerSidebarComponent } from './inner-sidebar.component';
+import { ConfirmModalComponent } from './confirm-modal.component';
 
-describe('InnerSidebarComponent', () => {
-  let component: InnerSidebarComponent;
-  let fixture: ComponentFixture<InnerSidebarComponent>;
+describe('ConfirmModalComponent', () => {
+  let component: ConfirmModalComponent;
+  let fixture: ComponentFixture<ConfirmModalComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [InnerSidebarComponent]
+      imports: [ConfirmModalComponent]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(InnerSidebarComponent);
+    fixture = TestBed.createComponent(ConfirmModalComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

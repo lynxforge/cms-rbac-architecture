@@ -1,15 +1,29 @@
-<div class="page-wrapper">
+<form class="page-wrapper" [formGroup]="form" (ngSubmit)="submit()">
 
 
   <div class="page-header">
     <div class="title">
-      <i class="bi bi-arrow-left"></i>
+      <i class="bi bi-arrow-left" (click)="goBack()"></i>
       <h2>Add Forms</h2>
     </div>
 
     <div class="header-actions">
-      <button class="btn cancel">Cancel</button>
-      <button class="btn publish">Publish</button>
+      <button class="btn cancel" (click)="goBack()">Cancel</button>
+      <button (click)="submit()" class="btn publish" [disabled]="isSubmitting">
+        <span class="d-flex align-items-center gap-2">
+          @if (isSubmitting) {
+          <span class="spinner-border spinner-border-sm"></span>
+          }
+
+          <span>
+            {{
+            isSubmitting
+            ? (isEditMode ? 'Updating...' : 'Publishing...')
+            : (isEditMode ? 'Update' : 'Publish')
+            }}
+          </span>
+        </span>
+      </button>
     </div>
   </div>
 
@@ -19,29 +33,56 @@
     <div class="left-card">
       <div class="form-group">
         <label>Title <span>*</span></label>
-        <input type="text" placeholder="Enter title" />
+        <input type="text" placeholder="Enter title" formControlName="title" (input)="generateSlug()" />
+        @if(form.get('title')?.touched && form.get('title')?.invalid) {
+        <small class="error-text">Title is required</small>
+        }
       </div>
 
       <div class="form-group">
         <label>URL <span>*</span></label>
         <div class="url-input">
-          <input type="text" placeholder="Enter URL" />
+          <input type="text" placeholder="Enter URL" formControlName="url" />
           <i class="bi bi-copy"></i>
+          @if (form.get('url')?.touched && form.get('url')?.invalid){
+          <small class="error-text">
+            @if (form.get('url')?.errors?.['required']) {
+            URL is requried
+            } @else {
+            Enter valid URL
+            }
+          </small>
+          }
         </div>
+
       </div>
 
       <div class="form-group">
         <label>Slug <span>*</span></label>
-        <input type="text" value="Slug xyz" />
+        <input type="text" value="Slug xyz" type="text" formControlName="slug" />
       </div>
 
       <div class="form-group">
         <label>Feature Image <span>*</span></label>
-        <div class="upload-box">
+        <div class="upload-box" [class.dragging]="isDragging" (dragover)="onDragOver($event)"
+          (dragleave)="onDragLeave($event)" (drop)="onDrop($event)">
           <p>Drop files to upload</p>
-          <span>or</span>
-          <button>Select Files</button>
+          <button type="button" (click)="fileInput.click()">Select Files</button>
+
+          <input type="file" hidden #fileInput accept="image/*" (change)="onFileChange($event)" />
+
           <small>Maximum upload file size: 256 MB.</small>
+
+          @if (imagePreview) {
+          <div class="image-preview">
+            <img [src]="imagePreview" />
+
+            <button type="button" class="remove-image" (click)="removeImage()">
+              <i class="bi bi-x-lg"></i>
+            </button>
+          </div>
+          }
+
         </div>
       </div>
     </div>
@@ -51,52 +92,56 @@
       <div class="right-card">
         <div class="form-group">
           <label>Status <span>*</span></label>
-          <select>
-            <option>Select status</option>
+          <select formControlName="status">
+            <option value="Published">Published</option>
+            <option value="Draft">Draft</option>
+            <option value="Scheduled">Scheduled</option>
           </select>
         </div>
 
         <div class="form-group">
           <label>Publish date <span>*</span></label>
-          <input type="text" value="22/12/2025 at 11:00 PM" />
+          <input type="datetime-local" formControlName="publishDate" />
         </div>
 
         <div class="form-group">
-          <label>Display Pages <span>*</span></label>
-          <select>
-            <option>Select pages</option>
-          </select>
+          <label>Display Pages</label>
+
+          @for (page of displayPageOptions; track $index) {
+
+          <div class="category">
+
+            <label>
+              <input type="checkbox" [checked]="form.value.displayPages?.includes(page)"
+                (change)="onDisplayPageChange($event, page)">
+              {{ page }}
+            </label>
+          </div>
+          }
         </div>
       </div>
 
 
       <div class="right-card">
-        <label>Category <span>*</span></label>
 
+        <label>
+          Category
+          <span>*</span>
+        </label>
+
+        @for (category of categories; track $index) {
         <div class="category">
-          <label><input type="checkbox" /> Category xyz</label>
-          <div class="sub">
-            <label><input type="checkbox" /> Sub category xyz</label>
-            <label><input type="checkbox" /> Sub category xyz</label>
-          </div>
-        </div>
 
-        <div class="category">
-          <label><input type="checkbox" /> Category xyz</label>
-          <div class="sub">
-            <label><input type="checkbox" /> Sub category xyz</label>
-            <label><input type="checkbox" /> Sub category xyz</label>
-          </div>
-        </div>
+          <label>
+            <input type="radio" [value]="category._id" formControlName="category">
+            {{ category.name }}
+          </label>
 
-        <div class="category">
-          <label><input type="checkbox" /> Category xyz</label>
         </div>
+        }
 
-        <a class="create-category">+ Create new category</a>
       </div>
 
     </div>
   </div>
-</div>
-
+</form>

@@ -1,194 +1,379 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatDialog } from '@angular/material/dialog';
+
+import {
+  DataTableComponent,
+  Column,
+  Action,
+  ActionEvent,
+  HasId
+} from '../../../shared/data-table/data-table.component';
+
+import {
+  DataPageComponent,
+  Tab,
+  PaginationConfig
+} from '../../../shared/data-page/data-page.component';
+
+import { CategoryService } from '../../../apiservice/category.service';
+
 import { AddNewCategoryComponent } from '../add-new-category/add-new-category.component';
 import { AddSubcategoryComponent } from '../add-subcategory/add-subcategory.component';
 import { AddSubSubcategoryComponent } from '../add-sub-subcategory/add-sub-subcategory.component';
 
-import { CategoryService } from '../../../apiservice/category.service';
+export interface Category extends HasId {
+  _id: string;
+  categoryName: string;
+  slug: string;
+  status: 'Active' | 'Inactive';
+  level: number;
+  parent?: any;
+  createdAt?: string;
+}
 
 @Component({
   selector: 'app-post-category',
   standalone: true,
-  imports: [CommonModule,
-    MatCheckboxModule],
+  imports: [CommonModule, DataPageComponent, DataTableComponent],
   templateUrl: './post-category.component.html',
   styleUrl: './post-category.component.scss'
 })
+
 export class PostCategoryComponent implements OnInit {
 
-  categories: any[] = [];
-  expandedIds: Set<string> = new Set<string>();
-  activeTab: string = 'All';
+  categories: Category[] = [];
+  isLoading = false;
+  errorMsg = '';
+  activeTab = 'all';
+  currentPage = 1;
+  pageSize = 10;
+  totalResults = 0;
+
+  columns: Column<Category>[] = [
+
+    {
+      field: 'categoryName',
+      header: 'Category Name'
+    },
+
+    {
+      field: 'slug',
+      header: 'Slug'
+    },
+
+    {
+      field: 'level',
+      header: 'Level'
+    },
+
+    {
+      field: 'status',
+      header: 'Status',
+      type: 'status',
+
+      classMap: {
+        Active: 'active',
+        Inactive: 'inactive'
+      }
+    }
+  ];
+
+  actions: Action[] = [
+
+    {
+      iconClass: 'bi bi-plus-circle',
+      action: 'sub-category',
+      label: 'Add Sub Category'
+    },
+
+    {
+      iconClass: 'bi bi-diagram-3',
+      action: 'sub-sub-category',
+      label: 'Add Sub Sub Category'
+    },
+
+    {
+      iconClass: 'bi bi-pencil-square',
+      action: 'edit',
+      label: 'Edit Category'
+    },
+
+    {
+      iconClass: 'bi bi-trash',
+      action: 'delete',
+      label: 'Delete Category',
+      danger: true
+    }
+  ];
+
+  tabs: Tab[] = [];
 
   constructor(
-    private dialog: MatDialog,
-    private categoryService: CategoryService
+    private categoryService: CategoryService,
+    private dialog: MatDialog
   ) { }
 
-  ngOnInit() {
+  ngOnInit(): void {
     this.loadCategories();
   }
 
-  loadCategories() {
-    this.categoryService.getAll().subscribe({
+  loadCategories(): void {
+
+    this.isLoading = true;
+    this.categoryService.getCategories().subscribe({
+
       next: (res: any) => {
-        this.categories = res;
+        this.categories = res.categories || res;
+        this.totalResults = this.categories.length;
+        this.generateTabs();
+        this.isLoading = false;
+      },
+
+      error: (err: any) => {
+        this.errorMsg = err.error?.message || 'Failed to load categories';
+        this.isLoading = false;
       }
     });
   }
 
-  setTab(tab: string) {
-    this.activeTab = tab;
+  generateTabs(): void {
+
+    this.tabs = [
+
+      {
+        label: 'All',
+        value: 'all',
+        count: this.categories.length
+      },
+
+      {
+        label: 'Active',
+        value: 'Active',
+        count: this.categories.filter(
+          c => c.status === 'Active'
+        ).length
+      },
+
+      {
+        label: 'Inactive',
+        value: 'Inactive',
+        count: this.categories.filter(
+          c => c.status === 'Inactive'
+        ).length
+      }
+    ];
   }
 
-  toggleExpand(item: any) {
-    if (this.expandedIds.has(item._id)) {
-      this.expandedIds.delete(item._id);
-    } else {
-      this.expandedIds.add(item._id);
+  get filteredCategories(): Category[] {
+
+    if (this.activeTab === 'all') {
+      return this.categories;
+    }
+
+    return this.categories.filter(
+      category => category.status === this.activeTab
+    );
+  }
+
+  get pagination(): PaginationConfig {
+
+    const totalPages = Math.ceil(
+      this.totalResults / this.pageSize
+    );
+
+    let start = Math.max(
+      1,
+      this.currentPage - 1
+    );
+
+    let end = Math.min(
+      totalPages,
+      start + 2
+    );
+
+    if (end - start < 2) {
+
+      start = Math.max(
+        1,
+        end - 2
+      );
+    }
+
+    const pages = [];
+
+    for (let i = start; i <= end; i++) {
+
+      pages.push(i);
+    }
+
+    return {
+
+      showing: this.pageSize,
+
+      total: this.totalResults,
+
+      pages,
+
+      current: this.currentPage
+    };
+  }
+
+  handleTabChange(tab: string): void {
+    this.activeTab = tab;
+    this.currentPage = 1;
+  }
+
+  handlePageChange(page: number): void {
+    this.currentPage = page;
+  }
+
+  handleSelectionChange(selected: Category[]): void {
+    console.log('Selected Categories:', selected);
+  }
+
+  handleAction(event: ActionEvent<Category>): void {
+    switch (event.action) {
+      case 'edit':
+        this.openEditCategory(event.row);
+        break;
+
+      case 'delete':
+        this.deleteCategory(event.row._id);
+        break;
+
+      case 'sub-category':
+        this.openAddSubCategory(event.row);
+        break;
+
+      case 'sub-sub-category':
+        this.openAddSubSubCategory(event.row);
+        break;
     }
   }
 
-  isExpanded(item: any): boolean {
-    return this.expandedIds.has(item._id);
-  }
+  openAddCategory(): void {
 
-  private getParentId(item: any): string | null {
-    const p = item.parentId || item.parent;
-    if (!p) return null;
-    return typeof p === 'string' ? p : (p._id || p.id || null);
-  }
+    const ref = this.dialog.open(
+      AddNewCategoryComponent,
+      {
+        width: '420px',
+        height: '100vh',
+        position: {
+          right: '0',
+          top: '0'
+        },
+        panelClass: 'right-side-dialog',
+        disableClose: true
+      }
+    );
 
-  isVisible(item: any): boolean {
-    // 1. Status Filter (Only if not in 'All' tab)
-    if (this.activeTab === 'Active' && item.status !== 'Active') return false;
-    if (this.activeTab === 'Inactive' && item.status !== 'Inactive') return false;
+    ref.afterClosed().subscribe(res => {
 
-    // 2. Hierarchy Filter (Apply globally for consistent 'click effect')
-    if (item.level === 1) return true;
-    
-    const parentId = this.getParentId(item);
-    if (!parentId) return false;
+      if (res) {
 
-    const parent = this.categories.find(c => c._id === parentId);
-    if (!parent) return false;
-
-    // A child is visible only if its direct parent is expanded.
-    // Note: We recursively check the parent's hierarchical visibility 
-    // BUT we ignore the parent's status filter to allow matching children of non-matching parents.
-    return this.isExpanded(parent) && this.isHierarchicallyVisible(parent);
-  }
-
-  // Helper to check if item is visible in the tree (ignoring status tabs)
-  private isHierarchicallyVisible(item: any): boolean {
-    if (item.level === 1) return true;
-    const parentId = this.getParentId(item);
-    if (!parentId) return false;
-    const parent = this.categories.find(c => c._id === parentId);
-    if (!parent) return false;
-    return this.isExpanded(parent) && this.isHierarchicallyVisible(parent);
-  }
-
-  toggleStatus(item: any) {
-    const newStatus = item.status === 'Active' ? 'Inactive' : 'Active';
-    
-    // Optimistic update
-    const oldStatus = item.status;
-    item.status = newStatus;
-
-    this.categoryService.update(item._id, { status: newStatus }).subscribe({
-      error: () => {
-        // Revert on error
-        item.status = oldStatus;
-        alert('Failed to update status');
+        this.loadCategories();
       }
     });
   }
 
-  openAddCategory() {
-    const ref = this.dialog.open(AddNewCategoryComponent, {
-      width: '420px',
-      height: '100vh',
-      position: { right: '0', top: '0' },
-      panelClass: 'right-side-dialog',
-      disableClose: true
-    });
+  openEditCategory(category: Category): void {
+
+    const ref = this.dialog.open(
+      AddNewCategoryComponent,
+      {
+        width: '420px',
+        height: '100vh',
+        position: {
+          right: '0',
+          top: '0'
+        },
+        panelClass: 'right-side-dialog',
+        disableClose: true,
+
+        data: {
+          mode: 'edit',
+          category
+        }
+      }
+    );
 
     ref.afterClosed().subscribe(res => {
-      if (res) this.loadCategories();
-    });
-  }
 
-  openEditCategory(item: any) {
-    const ref = this.dialog.open(AddNewCategoryComponent, {
-      width: '420px',
-      height: '100vh',
-      position: { right: '0', top: '0' },
-      panelClass: 'right-side-dailog',
-      disableClose: true,
-      data: {
-        mode: 'edit',
-        category: item
+      if (res) {
+
+        this.loadCategories();
       }
     });
-
-    ref.afterClosed().subscribe(res => {
-      if (res) this.loadCategories();
-    });
   }
 
-  openAddSubCategory(item: any) {
-    const ref = this.dialog.open(AddSubcategoryComponent, {
-      width: '420px',
-      height: '100vh',
-      position: { right: '0', top: '0' },
-      panelClass: 'right-side-dialog',
-      disableClose: true,
-      data: {
-        category: item
+  openAddSubCategory(category: Category): void {
+
+    const ref = this.dialog.open(
+      AddSubcategoryComponent,
+      {
+        width: '420px',
+        height: '100vh',
+        position: {
+          right: '0',
+          top: '0'
+        },
+        panelClass: 'right-side-dialog',
+        disableClose: true,
+
+        data: {
+          category
+        }
+      }
+    );
+
+    ref.afterClosed().subscribe(res => {
+
+      if (res) {
+
+        this.loadCategories();
       }
     });
-
-    ref.afterClosed().subscribe(res => {
-      if (res) this.loadCategories();
-    });
   }
 
-  openAddSubSubCategory(item: any) {
-    const ref = this.dialog.open(AddSubSubcategoryComponent, {
-      width: '420px',
-      height: '100vh',
-      position: { right: '0', top: '0' },
-      panelClass: 'right-side-dialog',
-      disableClose: true,
-      data: {
-        category: item.parent,
-        subCategory: item
+  openAddSubSubCategory(category: Category): void {
+
+    const ref = this.dialog.open(
+      AddSubSubcategoryComponent,
+      {
+        width: '420px',
+        height: '100vh',
+        position: {
+          right: '0',
+          top: '0'
+        },
+        panelClass: 'right-side-dialog',
+        disableClose: true,
+
+        data: {
+          category
+        }
+      }
+    );
+
+    ref.afterClosed().subscribe(res => {
+
+      if (res) {
+
+        this.loadCategories();
       }
     });
-
-    ref.afterClosed().subscribe(res => {
-      if (res) this.loadCategories();
-    });
   }
 
-  delete(id: string) {
-    this.categoryService.delete(id).subscribe(() => {
-      this.loadCategories();
-    });
-  }
+  deleteCategory(id: string): void {
 
-  get totalCount(): number {
-    return this.categories.length;
-  }
+    this.categoryService.delete(id)
+      .subscribe({
 
-  get activeCount(): number {
-    return this.categories.filter(c => c.status === 'Active').length;
-  }
+        next: () => {
 
-  get inactiveCount(): number {
-    return this.categories.filter(c => c.status === 'Inactive').length;
+          this.loadCategories();
+        }
+      });
   }
 }

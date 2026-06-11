@@ -1,22 +1,87 @@
-<div class="applications-container">
+<div class="applications-wrapper">
 
   @if (isLoading) {
-    <p>Loading...</p>
-  }
 
-  <div class="card-list">
-    @for (app of applications; track app._id) {
-      <div class="app-card">
-        <h4>{{ app.fullName }}</h4>
-        <p>{{ app.email }}</p>
-        <p>{{ app.phone }}</p>
-
-        <a [href]="'http://192.168.0.134:4000/' + app.resume"
-           target="_blank">
-          View Resume
-        </a>
-      </div>
-    }
+  <div class="loading-wrapper">
+    <div class="spinner-border" role="status"></div>
   </div>
 
+  } @else if (errorMsg) {
+
+  <div class="empty-state error-state">
+    
+    <i class="bi bi-exclamation-circle"></i>
+    <h5>Something went wrong</h5>
+    <p>{{ errorMsg }}</p>
+
+  </div>
+
+  } @else if (!applications.length) {
+
+  <div class="empty-state">
+
+    <i class="bi bi-file-earmark-text"></i>
+    <h5>No Applications Found</h5>
+    <p>No one has applied for this position yet.</p>
+
+  </div>
+
+  } @else {
+
+  <div class="row g-3">
+
+    @for (app of applications; track trackByApplication($index, app)) {
+
+    <div class="col-12">
+      <div class="application-card">
+        <div class="card-left">
+          <div class="candidate-avatar">
+            {{ app.fullName.charAt(0) }}
+          </div>
+
+          <div class="candidate-info">
+
+            <h5>{{ app.fullName }}</h5>
+
+            <div class="info-list">
+              <div class="info-item">
+                
+                <i class="bi bi-envelope"></i>
+                <span>{{ app.email }}</span>
+
+              </div>
+
+              <div class="info-item">
+
+                <i class="bi bi-telephone"></i>
+                <span>{{ app.phone }}</span>
+
+              </div>
+
+              @if (app.createdAt) {
+
+              <div class="info-item">
+                
+                <i class="bi bi-calendar3"></i>
+                <span>Applied on{{ app.createdAt | date:'mediumDate' }}</span>
+
+              </div>
+              }
+            </div>
+          </div>
+        </div>
+
+        <div class="card-right">
+
+          <a class="resume-btn" [href]="getResumeUrl(app.resume)" target="_blank">
+            <i class="bi bi-file-earmark-arrow-down"></i>
+            View Resume
+          </a>
+
+        </div>
+      </div>
+    </div>
+    }
+  </div>
+  }
 </div>

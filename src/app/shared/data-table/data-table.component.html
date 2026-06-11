@@ -1,0 +1,92 @@
+<div class="table-card">
+    <table>
+        <thead>
+            <tr>
+                <th class="checkbox-col">
+                    <input type="checkbox" class="custom-checkbox" [checked]="isAllSelected()"
+                        [indeterminate]="isIndeterminate()" (change)="toggleAll($event)" />
+                </th>
+
+                @for (col of columns; track col.field) {
+                <th>{{ col.header }}</th>
+                }
+
+                @if (actions.length) {
+                <th class="actions-header"></th>
+                }
+            </tr>
+        </thead>
+
+        <tbody>
+            @for (row of data; track row.id) {
+            <tr class="table-row" [class.selected]="isSelected(row)" (click)="$event.stopPropagation()">
+
+                <td class="checkbox-col">
+                    <input type="checkbox" class="custom-checkbox" [checked]="isSelected(row)"
+                        (change)="toggleSelection(row)" />
+                </td>
+
+                @for (col of columns; track col.field) {
+                <td>
+
+                    @if (col.type === 'avatar') {
+                    <div class="avatar-cell">
+                        <img [src]="getCellValue(row, col.avatarField!)" [alt]="getCellValue(row, col.field)"
+                            class="avatar-img"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" />
+                        <div class="avatar-fallback" style="display:none">
+                            {{ getInitials(getCellValue(row, col.field)) }}
+                        </div>
+                        <span class="avatar-name">{{ getCellValue(row, col.field) }}</span>
+                    </div>
+                    }
+
+                    @else if (col.type === 'status') {
+                    <span [class]="'status-pill status-' + getCellClass(col, getCellValue(row, col.field))" (click)="statusClick(row); $event.stopPropagation()">
+                        <span class="status-dot"></span>
+                        {{ getCellValue(row, col.field) }}
+                    </span>
+                    }
+
+                    @else if (col.type === 'applications') {
+                        <button class="applications-btn" (click)="handleCellClick(col.field, row, $event)">
+                            {{ getCellValue(row, col.field) }}
+                        </button>
+                    }
+
+                    @else {
+                    <span class="cell-text">{{ getCellValue(row, col.field) }}</span>
+                    }
+
+                </td>
+                }
+
+                @if (actions.length) {
+                <td class="actions-col">
+                    <div class="actions-col-inner">
+                        @for (action of actions; track action.action) {
+                        <button class="action-btn" [class.danger]="action.danger"
+                            [title]="action.label || action.action" (click)="handleAction(action.action, row, $event)">
+                            <i [class]="action.iconClass"></i>
+                        </button>
+                        }
+                    </div>
+
+                </td>
+                }
+
+            </tr>
+            }
+
+            @if (!data.length) {
+            <tr>
+                <td [colSpan]="columns.length + (actions.length ? 2 : 1)" class="empty-state">
+                    <i class="bi bi-inbox"></i>
+                    <span>No data available</span>
+                </td>
+            </tr>
+            }
+        </tbody>
+
+    </table>
+</div>

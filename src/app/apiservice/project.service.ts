@@ -8,13 +8,12 @@ export class ProjectService {
 
   private api = 'http://localhost:5000/api/admin/projects';
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient) { }
 
   getAllProjects() {
-    return this.http.get<{projects: any[], total: number}>(this.api, {
-      headers: {
-        Authorization: `Bearer ${localStorage.getItem('token')}`
-      }
-    });
+    return this.http.get<{
+      projects: any[];
+      total: number;
+    }>(this.api);
   }
 }

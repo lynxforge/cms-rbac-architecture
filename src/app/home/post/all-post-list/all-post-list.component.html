@@ -1,129 +1,142 @@
-<div class="post-container">
+<app-data-page title="All Post" [showHeader]="true" [showTabs]="true" [showPagination]="true" [tabs]="tabs"
+  [activeTab]="activeTab" [pagination]="pagination" (tabChange)="handleTabChange($event)"
+  (pageChange)="handlePageChange($event)">
 
-    <div class="header">
-        <h2>All Post</h2>
+  <button header-actions class="btn-delete" [disabled]="!selectedIds.length" (click)="openBulkDelete()">
+    <i class="bi bi-trash"></i>
+  </button>
 
-        <div class="header-actions">
+  <div header-actions class="view-toggle">
 
-            <button class="icon-btn" routerLink="/all-post-list" routerLinkActive="active"
-                [routerLinkActiveOptions]="{ exact: true }">
-                <i class="bi bi-list"></i>
-            </button>
+    <button class="toggle-btn" [class.active]="viewMode === 'list'" (click)="viewMode = 'list'">
+      <i class="bi bi-list-ul"></i>
+    </button>
 
-            <button class="icon-btn" routerLink="/all-post-grid" routerLinkActive="active">
-                <i class="bi bi-grid"></i>
-            </button>
+    <button class="toggle-btn" [class.active]="viewMode === 'grid'" (click)="viewMode = 'grid'">
+      <i class="bi bi-grid"></i>
+    </button>
 
-            <button class="export-btn">Export <i class="bi bi-chevron-down"></i></button>
-            <button class="add-btn" routerLink="/add-post">+ Add New Post</button>
+  </div>
+
+  <button header-actions class="btn-export">
+    <i class="bi bi-upload"></i>
+    Export
+    <i class="bi bi-chevron-down"></i>
+  </button>
+
+  <button header-actions class="btn-add" routerLink="/add-post">
+    <i class="bi bi-plus-lg"></i>
+    Add New Post
+  </button>
+
+  <button tab-actions class="icon-btn">
+    <i class="bi bi-search"></i>
+  </button>
+
+  <button tab-actions class="icon-btn">
+    <i class="bi bi-arrow-down-up"></i>
+  </button>
+
+  <div table>
+
+    @if (loading) {
+    <div class="loading-wrapper">
+      <div class="spinner-border"></div>
+    </div>
+    } @else {
+    @if (viewMode === 'list') {
+
+    <app-data-table [data]="filteredPosts" [columns]="columns" [actions]="actions" (rowClick)="viewPost($event)"
+      (actionClick)="handleAction($event)" (selectionChange)="handleSelectionChange($event)">
+    </app-data-table>
+
+    } @else {
+
+    <div class="row g-4 post-grid">
+
+      @for (post of filteredPosts; track post.id) {
+
+      <div class="col-12 col-sm-6 col-lg-4 col-xl-3">
+
+        <div class="post-card">
+
+          <div class="card-image">
+
+            <img [src]="post.image" [alt]="post.title" />
+
+            <div class="status-pill">
+              {{ post.status }}
+            </div>
+
+          </div>
+
+          <div class="card-body">
+
+            <div class="meta">
+
+              <span>
+                {{ post.author }}
+              </span>
+
+              <span>
+                {{ post.date }}
+              </span>
+
+            </div>
+
+            <h5>
+              {{ post.title }}
+            </h5>
+
+            <div class="category">
+              {{ post.category }}
+            </div>
+
+            <div class="card-actions">
+
+              <button class="action-btn" (click)="viewPost(post)">
+                <i class="bi bi-eye"></i>
+              </button>
+
+              <button class="action-btn" (click)="editPost(post)">
+                <i class="bi bi-pencil"></i>
+              </button>
+
+              <button class="action-btn delete" (click)="deletePost(post)">
+                <i class="bi bi-trash"></i>
+              </button>
+
+            </div>
+
+          </div>
+
         </div>
+
+      </div>
+
+      }
+
     </div>
 
-    <div class="tabs-container">
-        <div class="tabs">
-            <span *ngFor="let tab of tabs" (click)="setTab(tab.label)" [class.active]="activeTab === tab.label">
-                {{ tab.label }} ({{ tab.count }})
-            </span>
-        </div>
+    }
+    }
 
-        <div class="tab-actions">
-            <button class="icon-action">
-                <i class="bi bi-search"></i>
-                <span class="icon">
-                    <svg width="18" height="18" viewBox="0 0 24 24">
+    @if (errorMsg) {
+      <div class="error-box">{{ errorMsg }}</div>
+    }
 
-                        <line x1="4" y1="6" x2="20" y2="6" stroke="#0e162b" stroke-width="2" stroke-linecap="round" />
+  </div>
 
-                        <line x1="7" y1="12" x2="18" y2="12" stroke="#0e162b" stroke-width="2" stroke-linecap="round" />
+</app-data-page>
 
-                        <line x1="10" y1="18" x2="16" y2="18" stroke="#0e162b" stroke-width="2"
-                            stroke-linecap="round" />
-                    </svg>
-                </span>
-            </button>
+<app-confirm-modal [open]="showDeleteModal" title="Delete Post" message="Are you sure you want to delete this post?"
+  (confirm)="confirmDelete()" (close)="showDeleteModal = false">
+</app-confirm-modal>
 
-            <button class="icon-action">
-                <i class="bi bi-arrow-down-up"></i>
-            </button>
-        </div>
-    </div>
+<app-confirm-modal [open]="showBulkDeleteModal" title="Delete Posts" message="Delete selected posts?"
+  (confirm)="confirmBulkDelete()" (close)="showBulkDeleteModal = false">
+</app-confirm-modal>
 
-
-    <div class="table-wrapper">
-        <table mat-table [dataSource]="dataSource">
-
-            <ng-container matColumnDef="select">
-                <th mat-header-cell *matHeaderCellDef>
-                    <mat-checkbox (change)="toggleAllRows()" [checked]="isAllSelected()"
-                        class="small-checkbox"></mat-checkbox>
-                </th>
-                <td mat-cell *matCellDef="let row">
-                    <mat-checkbox (click)="$event.stopPropagation()" (change)="toggleRow(row)"
-                        [checked]="selection.isSelected(row)" class="small-checkbox">
-                    </mat-checkbox>
-                </td>
-            </ng-container>
-
-            <ng-container matColumnDef="title">
-                <th mat-header-cell *matHeaderCellDef>Title</th>
-                <td mat-cell *matCellDef="let row">
-                    <div class="title-cell" style="cursor: pointer;" (click)="editPost(row)">
-                        <div class="thumb">
-                            <img [src]="row.image" alt="thumb" style="width: 100%; height: 100%; object-fit: cover; border-radius: 6px;" />
-                        </div>
-                        {{ row.title }}
-                    </div>
-                </td>
-            </ng-container>
-
-            <ng-container matColumnDef="author">
-                <th mat-header-cell *matHeaderCellDef>Author</th>
-                <td mat-cell *matCellDef="let row">{{ row.author }}</td>
-            </ng-container>
-
-            <ng-container matColumnDef="category">
-                <th mat-header-cell *matHeaderCellDef>Categories</th>
-                <td mat-cell *matCellDef="let row">{{ row.category }}</td>
-            </ng-container>
-
-            <ng-container matColumnDef="tags">
-                <th mat-header-cell *matHeaderCellDef>Tags</th>
-                <td mat-cell *matCellDef="let row">
-                  <div class="tag-container">
-                    <span class="tag-badge" *ngFor="let tag of row.tagsList">{{ tag }}</span>
-                    <span *ngIf="!row.tagsList || row.tagsList.length === 0">-</span>
-                  </div>
-                </td>
-            </ng-container>
-
-            <ng-container matColumnDef="status">
-                <th mat-header-cell *matHeaderCellDef>Status</th>
-                <td mat-cell *matCellDef="let row">
-                    <span class="status-badge" [ngClass]="row.status.toLowerCase().replace(' ', '-')">
-                        {{ row.status }}
-                    </span>
-                </td>
-            </ng-container>
-
-            <ng-container matColumnDef="date">
-                <th mat-header-cell *matHeaderCellDef>Date</th>
-                <td mat-cell *matCellDef="let row">
-                    <span class="date">{{ row.date }}</span>
-                </td>
-            </ng-container>
-
-            <ng-container matColumnDef="actions">
-                <th mat-header-cell *matHeaderCellDef></th>
-                <td mat-cell *matCellDef="let row" class="actions">
-                    <i class="bi bi-eye" (click)="editPost(row)"></i>
-                    <i class="bi bi-pencil" (click)="editPost(row)"></i>
-                    <i class="bi bi-trash text-danger" (click)="deletePost(row._id)"></i>
-                </td>
-            </ng-container>
-
-            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-            <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
-        </table>
-    </div>
-
-</div>
+<app-view-modal [open]="showViewModal" [title]="selectedPost?.title" [fields]="viewFields" [data]="selectedPost"
+  (close)="showViewModal = false">
+</app-view-modal>

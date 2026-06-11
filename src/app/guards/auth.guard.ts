@@ -1,28 +1,15 @@
-import { Injectable, Inject, PLATFORM_ID } from '@angular/core';
-import { CanActivate, Router } from '@angular/router';
+import { Injectable, inject, PLATFORM_ID } from '@angular/core';
+import { CanActivateFn, Router } from '@angular/router';
 import { isPlatformBrowser } from '@angular/common';
+import { AuthService } from '../apiservice/auth.service';
 
-@Injectable({
-  providedIn: 'root'
-})
-export class AuthGuard implements CanActivate {
+export const authGuard: CanActivateFn = () => {
+  const auth = inject(AuthService);
+  const router = inject(Router);
 
-  constructor(
-    private router: Router,
-    @Inject(PLATFORM_ID) private platformId: Object
-  ) {}
-
-  canActivate(): boolean {
-
-    if (isPlatformBrowser(this.platformId)) {
-
-      const token = sessionStorage.getItem('token');
-
-      if (token) return true;
-
-      this.router.navigate(['/login']);
-      return false;
-    }
+  if(auth.isLoggedIn()) {
     return true;
   }
-}
+
+  return router.createUrlTree(['/login']);
+};

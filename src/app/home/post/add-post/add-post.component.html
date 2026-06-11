@@ -1,13 +1,20 @@
 <div class="add-post-container">
   <div class="page-header">
     <div class="left">
-      <i class="bi bi-arrow-left" (click)="router.navigate(['/all-post-list'])" style="cursor: pointer;"></i>
-      <h2>{{ isEditMode ? 'Edit Post' : 'Add Post' }}</h2>
+
+      <button type="button" class="back-btn" (click)="router.navigate(['/all-post-list'])">
+        <i class="bi  bi-arrow-left"></i>
+      </button>
+
+      <div>
+        <h2>{{ isEditMode ? 'Edit Post' : 'Add Post' }}</h2>
+      </div>
+
     </div>
- 
+
     <div class="actions">
-      <button class="cancel-btn" (click)="resetForm()">Cancel</button>
-      <button class="publish-btn" (click)="submitPost()">
+      <button type="button" class="reset-btn" (click)="resetForm()">Reset</button>
+      <button type="button" class="publish-btn" (click)="submitPost()">
         {{ isEditMode ? 'Save Changes' : (isContributor ? 'Submit for Review' : 'Publish') }}
       </button>
     </div>
@@ -15,77 +22,103 @@
 
   <div class="form-grid">
 
-    <!-- LEFT SIDE -->
     <div class="left-form">
 
-      <!-- TITLE -->
       <div class="form-group">
         <label>Title <span>*</span></label>
         <input type="text" placeholder="Enter title" [(ngModel)]="title" />
       </div>
 
-      <!-- IMAGE -->
       <div class="form-group">
         <label>Feature Image <span>*</span></label>
 
-        <div class="upload-box" [style.background-image]="selectedFile ? 'none' : (existingImageUrl ? 'url(' + existingImageUrl + ')' : 'none')" style="background-size: contain; background-repeat: no-repeat; background-position: center;">
-          <p *ngIf="!selectedFile && !existingImageUrl">Drop files to upload</p>
-          <p *ngIf="!selectedFile && !existingImageUrl" class="text-center" style="color: gray;">or</p>
- 
-          <!-- hidden file input -->
-          <input type="file" hidden #fileInput (change)="onFileSelect($event)" />
- 
-          <!-- Preview selected file -->
-          <div *ngIf="selectedFile" class="preview">
-             <p>{{ selectedFile.name }}</p>
-          </div>
+        <div class="upload-box" [class.has-image]="selectedFile || existingImageUrl">
 
-          <!-- button triggers file input -->
-          <button type="button" (click)="fileInput.click()">Select Files</button>
- 
-          <small>Maximum upload file size: 256 MB.</small>
+          <input type="file" hidden #fileInput (change)="onFileSelect($event)" />
+
+          @if (!selectedFile && !existingImageUrl) {
+          <div class="upload-content">
+            <i class="bi bi-cloud-arrow-up"></i>
+            <h5>Upload Feature Image</h5>
+            <p>PNG, JPG, WEBP supported</p>
+
+            <button type="button" class="upload-btn" (click)="fileInput.click()">Select File</button>
+          </div>
+          } @else {
+          <div class="preview-wrapper">
+            <img [src]="previewUrl || existingImageUrl" alt="Preview" />
+
+            <div class="preview-overlay">
+              <button type="button" class="change-btn" (click)="fileInput.click()">Change Image</button>
+            </div>
+          </div>
+          }
         </div>
       </div>
 
-      <!-- SLUG -->
       <div class="form-group">
         <label>Slug <span>*</span></label>
         <input type="text" placeholder="Slug xyz" [(ngModel)]="slug" />
       </div>
 
-      <!-- EDITOR -->
       <div class="form-group">
         <label>Content</label>
 
         <div class="editor-wrapper">
 
           <div class="toolbar">
+
             <select (change)="setParagraph($event)">
               <option value="p">Paragraph</option>
               <option value="h1">Heading 1</option>
               <option value="h2">Heading 2</option>
             </select>
 
-            <button type="button" (click)="format('bold')"><b>B</b></button>
-            <button type="button" (click)="format('italic')"><i>I</i></button>
-            <button type="button" (click)="format('underline')"><u>U</u></button>
+            <div class="toolbar-divider"></div>
 
-            <button type="button" (click)="format('insertUnorderedList')">•</button>
-            <button type="button" (click)="format('insertOrderedList')">1.</button>
+            <button type="button" (click)="format('bold')">
+              <i class="bi bi-type-bold"></i>
+            </button>
 
-            <button type="button" (click)="addLink()">🔗</button>
-            <button type="button" (click)="addImage()">🖼</button>
-            <button type="button" (click)="insertTable()">▦</button>
+            <button type="button" (click)="format('italic')">
+              <i class="bi bi-type-italic"></i>
+            </button>
 
-            <button type="button" (click)="clearFormatting()">⋯</button>
+            <button type="button" (click)="format('underline')">
+              <i class="bi bi-type-underline"></i>
+            </button>
+
+            <div class="toolbar-divider"></div>
+
+            <button type="button" (click)="format('insertUnorderedList')">
+              <i class="bi bi-list-ul"></i>
+            </button>
+
+            <button type="button" (click)="format('insertOrderedList')">
+              <i class="bi bi-list-ol"></i>
+            </button>
+
+            <div class="toolbar-divider"></div>
+
+            <button type="button" (click)="addLink()">
+              <i class="bi bi-link-45deg"></i>
+            </button>
+
+            <button type="button" (click)="addImage()">
+              <i class="bi bi-image"></i>
+            </button>
+
+            <button type="button" (click)="insertTable()">
+              <i class="bi bi-table"></i>
+            </button>
+
+            <button type="button" (click)="clearFormatting()">
+              <i class="bi bi-eraser"></i>
+            </button>
+
           </div>
 
-          <div
-            #editor
-            class="editor"
-            contenteditable="true"
-            (input)="updateWordCount()"
-          ></div>
+          <div #editor class="editor" contenteditable="true" (input)="updateWordCount()"></div>
 
           <div class="word-count">
             Word count : {{ wordCount }}
@@ -95,12 +128,10 @@
 
     </div>
 
-    <!-- RIGHT SIDE -->
     <div class="right-form">
 
       <div class="card">
 
-        <!-- STATUS -->
         <div class="form-group">
           <label>Status <span>*</span></label>
           <select [(ngModel)]="status">
@@ -111,69 +142,64 @@
           </select>
         </div>
 
-        <!-- PUBLISH DATE -->
         <div class="form-group">
           <label>Publish date <span *ngIf="status === 'Scheduled'">*</span></label>
           <input type="datetime-local" [(ngModel)]="publishDate" />
         </div>
 
-        <!-- AUTHOR -->
         <div class="form-group">
           <label>Author</label>
           <select [(ngModel)]="author">
             <option value="">AnkHub (Default)</option>
-            <option *ngFor="let a of authors" [value]="a._id">
+
+            @for (a of authors; track a._id) {
+            <option [value]="a._id">
               {{ a.fullName }}
             </option>
+            }
+
           </select>
         </div>
 
       </div>
 
-      <!-- CATEGORY -->
       <div class="card">
         <label>Category</label>
 
-        <div *ngFor="let cat of categories" class="checkbox">
-          <input
-            type="radio"
-            name="category"
-            [value]="cat._id"
-            [checked]="selectedCategory === cat._id"
-            (change)="selectCategory(cat._id)"
-          />
+        @for (cat of categories; track cat._id) {
+        <div class="checkbox">
+          <input type="radio" name="category" [value]="cat._id" [checked]="selectedCategory === cat._id"
+            (change)="selectCategory(cat._id)" />
           {{ cat.name }}
         </div>
+        }
+
       </div>
 
-      <!-- TAGS -->
       <div class="card">
 
         <label>Tags</label>
 
         <div class="tags">
-          <span class="tag" *ngFor="let tag of selectedTags; let i = index">
+          @for (tag of selectedTags; track tag.name; let i = $index) {
+          <span class="tag">
             {{ tag.name }}
             <i class="bi bi-x" (click)="removeTag(i)"></i>
           </span>
+          }
 
-          <input
-            type="text"
-            placeholder="Add tags"
-            (input)="onTagInput($event)"
-            (keydown.enter)="addTag($event)"
-          />
+          <input type="text" placeholder="Add tags" (input)="onTagInput($event)" (keydown.enter)="addTag($event)" />
 
-          <!-- Suggestion List -->
-          <div class="tag-suggestions" *ngIf="filteredTags.length > 0">
-            <div 
-              class="suggestion-item" 
-              *ngFor="let tag of filteredTags" 
-              (click)="selectSuggestedTag(tag)"
-            >
-              {{ tag.name }}
-            </div>
+          @if (filteredTags.length > 0) {
+          <div class="tag-suggestions">
+
+            @for(tag of filteredTags; track tag._id || tag.name) {
+            <div class="suggestion-item">{{ tag.name }}</div>
+            }
+
           </div>
+          }
+
         </div>
 
         <p class="hint">

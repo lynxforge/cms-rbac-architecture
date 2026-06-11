@@ -1,0 +1,40 @@
+@if (open) {
+<div class="cm-overlay" (click)="close.emit()">
+
+    <div class="cm-box" (click)="$event.stopPropagation()">
+
+        <div class="cm-header">
+            <h5>{{ title }}</h5>
+            <button class="cm-close" (click)="close.emit()">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+
+        <div class="cm-body">
+            <p>{{ message }}</p>
+        </div>
+
+        <div class="cm-actions">
+
+            <button class="cm-delete" (click)="onConfirm()" [disabled]="loading">
+
+                <span class="d-flex align-items-center gap-2">
+
+                    @if (loading) {
+                    <span class="spinner-border spinner-border-sm"></span>
+                    }
+
+                    <span>
+                        {{ loading ? 'Deleting...' : 'Delete' }}
+                    </span>
+
+                </span>
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+}

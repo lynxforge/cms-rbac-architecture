@@ -5,7 +5,7 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatButtonModule } from '@angular/material/button';
 import { Router, RouterModule } from '@angular/router';
 import { SelectionModel } from '@angular/cdk/collections';
-import { PostService } from '../../../services/posts/post.service';
+import { PostService } from '../../../apiservice/post.service';
 
 @Component({
   selector: 'app-all-post-grid',

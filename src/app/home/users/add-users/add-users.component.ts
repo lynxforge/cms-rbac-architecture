@@ -2,7 +2,7 @@ import { Component, OnInit, Inject, PLATFORM_ID } from '@angular/core';
 import { isPlatformBrowser, CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
-import { UserService } from '../../../services/users/user.service';
+import { UserService } from '../../../apiservice/user.service';
 
 @Component({
   selector: 'app-add-users',
