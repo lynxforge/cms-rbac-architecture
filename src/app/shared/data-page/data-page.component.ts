@@ -44,8 +44,7 @@ export class DataPageComponent {
   }
 
   onPageClick(page: number): void {
-    if (!this.pagination) return;
-    if (page < 1 || page > this.pagination.pages.length) return;
+    if (page < 1) return;
     this.pageChange.emit(page);
   }
 }

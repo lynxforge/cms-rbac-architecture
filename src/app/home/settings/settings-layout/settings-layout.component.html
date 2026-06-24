@@ -3,42 +3,47 @@
 </div>
 
 <div class="layout">
-<aside class="sidebar">
-  <div class="sidebar-card">
-    <mat-nav-list class="custom-tabs">
 
-      <a mat-list-item 
-         class="nav-link"
-         [class.active-item]="selectedIndex === 0"
-         (click)="onTabChange(0)">Profile</a>
+  <aside class="sidebar">
+    <div class="sidebar-card">
+      <mat-nav-list class="custom-tabs">
 
-      <a mat-list-item 
-         class="nav-link"
-         [class.active-item]="selectedIndex === 1"
-         (click)="onTabChange(1)">Roles</a>
+        <a mat-list-item class="nav-link"
+           [class.active-item]="selectedIndex === 0"
+           (click)="onTabChange(0)">
+          Profile
+        </a>
 
-      <a mat-list-item 
-         class="nav-link"
-         [class.active-item]="selectedIndex === 2"
-         (click)="onTabChange(2)">Notifications</a>
+        @if (permissionService.isAdmin()) {
+        <a mat-list-item class="nav-link"
+           [class.active-item]="selectedIndex === 1"
+           (click)="onTabChange(1)">
+          Roles
+        </a>
+        }
 
-      <a mat-list-item 
-         class="nav-link"
-         [class.active-item]="selectedIndex === 3"
-         (click)="onTabChange(3)">Password</a>
+        <a mat-list-item class="nav-link"
+           [class.active-item]="selectedIndex === 2"
+           (click)="onTabChange(2)">
+          Notifications
+        </a>
 
-      <a mat-list-item 
-         class="nav-link"
-         [class.active-item]="selectedIndex === 4"
-         (click)="logout()">Logout </a>
+        <a mat-list-item class="nav-link"
+           [class.active-item]="selectedIndex === 3"
+           (click)="onTabChange(3)">
+          Password
+        </a>
 
-         
-    </mat-nav-list>
+        <a mat-list-item class="nav-link" (click)="logout()">
+          Logout
+        </a>
+
+      </mat-nav-list>
+    </div>
+  </aside>
+
+  <div class="sidebar">
+    <router-outlet></router-outlet>
   </div>
-</aside>
 
-<div class="sidebar">
-  <router-outlet></router-outlet>
 </div>
-  </div>
-

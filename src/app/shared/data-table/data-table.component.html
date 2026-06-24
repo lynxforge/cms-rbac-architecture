@@ -11,7 +11,7 @@
                 <th>{{ col.header }}</th>
                 }
 
-                @if (actions.length) {
+                @if (visibleActions.length) {
                 <th class="actions-header"></th>
                 }
             </tr>
@@ -42,16 +42,17 @@
                     }
 
                     @else if (col.type === 'status') {
-                    <span [class]="'status-pill status-' + getCellClass(col, getCellValue(row, col.field))" (click)="statusClick(row); $event.stopPropagation()">
+                    <span [class]="'status-pill status-' + getCellClass(col, getCellValue(row, col.field))"
+                        (click)="statusClick(row); $event.stopPropagation()">
                         <span class="status-dot"></span>
                         {{ getCellValue(row, col.field) }}
                     </span>
                     }
 
                     @else if (col.type === 'applications') {
-                        <button class="applications-btn" (click)="handleCellClick(col.field, row, $event)">
-                            {{ getCellValue(row, col.field) }}
-                        </button>
+                    <button class="applications-btn" (click)="handleCellClick(col.field, row, $event)">
+                        {{ getCellValue(row, col.field) }}
+                    </button>
                     }
 
                     @else {
@@ -61,17 +62,16 @@
                 </td>
                 }
 
-                @if (actions.length) {
+                @if (visibleActions.length) {
                 <td class="actions-col">
                     <div class="actions-col-inner">
-                        @for (action of actions; track action.action) {
+                        @for (action of visibleActions; track action.action) {
                         <button class="action-btn" [class.danger]="action.danger"
                             [title]="action.label || action.action" (click)="handleAction(action.action, row, $event)">
                             <i [class]="action.iconClass"></i>
                         </button>
                         }
                     </div>
-
                 </td>
                 }
 
@@ -80,7 +80,7 @@
 
             @if (!data.length) {
             <tr>
-                <td [colSpan]="columns.length + (actions.length ? 2 : 1)" class="empty-state">
+                <td [colSpan]="columns.length + (visibleActions.length ? 2 : 1)" class="empty-state">
                     <i class="bi bi-inbox"></i>
                     <span>No data available</span>
                 </td>

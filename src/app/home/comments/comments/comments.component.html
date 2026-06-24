@@ -1,115 +1,79 @@
- <div class="faqs-page">
- 
-  <div class="top-header">
-    <h2>Comments</h2>
-  </div>
+<app-data-page
+  title="Comments"
+  [showHeader]="false"
+  [showTabs]="true"
+  [showPagination]="true"
+  [tabs]="tabs"
+  [activeTab]="activeTab"
+  [pagination]="pagination"
+  (tabChange)="handleTabChange($event)"
+  (pageChange)="handlePageChange($event)"
+>
 
-  <div class="tabs-row">
-    <div class="tabs">
-      <span class="active">All Comments (34)</span>
-       <span class="divider">|</span>
-      <span class="adm">Pending (21)</span>
-       <span class="divider">|</span>
-      <span class="adm">Approved (34)</span>
-       <span class="divider">|</span>
-      <span class="adm">Mine (3) </span>
-       
+  <button
+    tab-actions
+    class="icon-btn"
+    title="Search"
+  >
+    <i class="bi bi-search"></i>
+  </button>
+
+  <button
+    tab-actions
+    class="icon-btn"
+    title="Filter"
+  >
+    <i class="bi bi-funnel"></i>
+  </button>
+
+  <div table>
+
+    @if (isLoading) {
+
+    <div class="loading-wrapper">
+      <div class="spinner-border"></div>
     </div>
-<div class="tab-actions">
-            <button class="icon-action">
-                <i class="bi bi-search"></i>
-                <span class="icon">
-                    <svg width="18" height="18" viewBox="0 0 24 24">
 
-                        <line x1="4" y1="6" x2="20" y2="6" stroke="#0e162b" stroke-width="2" stroke-linecap="round" />
+    } @else {
 
-                        <line x1="7" y1="12" x2="18" y2="12" stroke="#0e162b" stroke-width="2" stroke-linecap="round" />
+    <app-data-table
+      [data]="filteredComments"
+      [columns]="columns"
+      [actions]="actions"
+      (actionClick)="handleAction($event)"
+      (selectionChange)="handleSelectionChange($event)"
+      (statusToggle)="handleStatusToggle($event)"
+    >
+    </app-data-table>
 
-                        <line x1="10" y1="18" x2="16" y2="18" stroke="#0e162b" stroke-width="2"
-                            stroke-linecap="round" />
-                    </svg>
-                </span>
-            </button>
+    }
 
-            <button class="icon-action">
-                <i class="bi bi-arrow-down-up"></i>
-            </button>
-        </div>
-    
+    @if (errorMsg) {
+
+    <div class="error-box">
+      {{ errorMsg }}
+    </div>
+
+    }
+
   </div>
 
-  <div class="table-card">
-  <table>
-    <thead>
-      <tr>
-        <th><input type="checkbox" /></th>
-        <th>Name</th>
-        <th>Email id</th>
-        <th>Comments</th>
-        <th>In Response To</th>
-        <th>Date</th>
-        <th>Status</th>
-        <th></th>
-      </tr>
-    </thead>
+</app-data-page>
 
-    <tbody>
-      <tr *ngFor="let item of comments">
-        <td><input type="checkbox" /></td>
 
-        <td class="name-col">
-          <img [src]="item.avatar" />
-          {{ item.name }}
-        </td>
+<app-confirm-modal
+  [open]="showDeleteModal"
+  title="Delete Comment"
+  message="Are you sure you want to delete this comment?"
+  (confirm)="confirmDelete()"
+  (close)="cancelDelete()"
+>
+</app-confirm-modal>
 
-        <td>{{ item.email }}</td>
-        <td class="truncate">{{ item.comment }}</td>
-        <td class="link">{{ item.post }}</td>
-        <td>{{ item.date }}</td>
-
-        <td>
-          <div class="status-pill"
-               [class.approved]="item.status === 'Approved'"
-               [class.pending]="item.status === 'Pending'"
-               (click)="toggleDropdown(item)">
-            {{ item.status }}
-            <i class="bi bi-chevron-down"></i>
-          </div>
-
-          <div class="dropdown" *ngIf="item.open">
-            <div (click)="changeStatus(item, 'Pending')">Pending</div>
-            <div (click)="changeStatus(item, 'Approved')">Approved</div>
-          </div>
-        </td>
-
-         <td class="actions-col">
-                <i class="bi bi-eye"></i>
-                <i class="bi bi-trash"></i>
-            </td>
-      </tr>
-    </tbody>
-  </table>
-</div>
-<div class="pagination-container">
-            <div class="pagination-info">
-                Showing {{ showingNumber }} of {{ totalResults }} Results
-            </div>
-            <div class="pagination-controls">
-                <button class="pagination-arrow" [disabled]="currentPage === 1" (click)="changePage(currentPage - 1)"
-                    aria-label="Previous Page">
-                    <span class="material-icons">chevron_left</span>
-                </button>
-
-                <button *ngFor="let page of pageNumbers" (click)="changePage(page)"
-                    [class.paginationbtn]="currentPage === page" class="pagination-btn">
-                    {{ page }}
-                </button>
-
-                <button class="pagination-arrow" [disabled]="currentPage === totalPages"
-                    (click)="changePage(currentPage + 1)" aria-label="Next Page">
-                    <span class="material-icons">chevron_right</span>
-                </button>
-            </div>
-        </div>
-
- </div>
+<app-view-modal
+  [open]="showViewModal"
+  [data]="selectedComments"
+  [fields]="viewFields"
+  (close)="showViewModal = false"
+>
+</app-view-modal>

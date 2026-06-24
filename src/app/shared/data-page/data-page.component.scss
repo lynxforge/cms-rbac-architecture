@@ -3,7 +3,7 @@
     background: #f7f8fa;
     height: auto;
     overflow: hidden;
-    font-family: "Inter", sans-serif
+    font-family: "Inter", sans-serif;
 }
 
 .top-header {
@@ -153,4 +153,63 @@
 
 .arrow-btn {
     color: #64748b;
+}
+
+// ── Mobile responsiveness ─────────────────────────────────────────────────────
+@media (max-width: 768px) {
+    .data-page {
+        padding: 16px;
+    }
+
+    .top-header {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .page-title {
+        font-size: 19px;
+    }
+
+    .header-actions {
+        flex-wrap: wrap;
+        width: 100%;
+    }
+
+    .tabs-row {
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: flex-start;
+    }
+
+    .tabs {
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 2px;
+        width: 100%;
+    }
+
+    .tab-actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+
+    .pagination-container {
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .pagination-controls {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .header-actions button {
+        flex: 1 1 auto;
+        justify-content: center;
+    }
 }

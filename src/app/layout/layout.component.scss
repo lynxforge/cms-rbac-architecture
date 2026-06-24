@@ -2,7 +2,6 @@
   height: 100vh;
 }
 
-/* SIDEBAR */
 app-side-navbar {
   position: fixed;
   top: 0;
@@ -46,4 +45,25 @@ app-nav-bar-ankhub {
 .layout.sidebar-expanded .content {
   left: 15rem;
   width: calc(100% - 15rem);
+}
+
+@media (max-width: 640px) {
+
+  app-side-navbar,
+  .layout.sidebar-expanded app-side-navbar {
+    width: 3.75rem;
+  }
+
+  app-nav-bar-ankhub,
+  .layout.sidebar-expanded app-nav-bar-ankhub {
+    left: 3.75rem;
+    width: calc(100% - 3.75rem);
+  }
+
+  .content,
+  .layout.sidebar-expanded .content {
+    left: 3.75rem;
+    width: calc(100% - 3.75rem);
+    padding: 8px;
+  }
 }

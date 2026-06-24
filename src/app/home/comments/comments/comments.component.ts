@@ -1,333 +1,246 @@
-// import { Component } from '@angular/core';
-// import { CommentsModule } from '../comments.module';
-// import { FormsModule } from '@angular/forms';
-// import { CommonModule } from '@angular/common';
-// @Component({
-//   selector: 'app-comments',
-//   standalone: true,
-//   imports: [
-//     CommonModule,
-//     FormsModule
-//   ],
-//   templateUrl: './comments.component.html',
-//   styleUrl: './comments.component.scss'
-// })
-// export class CommentsComponent {
-//  tabs = [
-//     { label: 'All Comments', count: 34, key: 'all' },
-//     { label: 'Pending', count: 21, key: 'pending' },
-//     { label: 'Approved', count: 34, key: 'approved' },
-//     { label: 'Mine', count: 3, key: 'mine' },
-//   ];
+import { Component, inject, OnInit, PLATFORM_ID } from '@angular/core';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { DataTableComponent, Column, Action, ActionEvent } from '../../../shared/data-table/data-table.component';
+import { DataPageComponent, Tab, PaginationConfig } from '../../../shared/data-page/data-page.component';
+import { ConfirmModalComponent } from '../../../shared/confirm-modal/confirm-modal.component';
+import { ViewModalComponent, ViewField } from '../../../shared/view-modal/view-modal.component';
+import { HomeRoutingModule } from '../../home-routing.module';
+import { Router, RouterLink } from '@angular/router';
+import { CommentsService } from '../../../apiservice/comments.service';
 
-//   activeTab = 'all';
-
-//   comments = [
-//     {
-//       name: 'Benn Beckman',
-//       email: 'benn@gmail.com',
-//       comment: 'Behind every powerful app, seamless...',
-//       post: 'Post Name..',
-//       date: '2024/10/15 at 10:24 am',
-//       status: 'Pending',
-//       avatar: 'assets/avatar.png',
-//     },
-//     {
-//       name: 'Benn Beckman',
-//       email: 'benn@gmail.com',
-//       comment: 'Behind every powerful app, seamless...',
-//       post: 'Post Name..',
-//       date: '2024/10/15 at 10:24 am',
-//       status: 'Approved',
-//       avatar: 'assets/avatar.png',
-//     },
-//       {
-//       name: 'Benn Beckman',
-//       email: 'benn@gmail.com',
-//       comment: 'Behind every powerful app, seamless...',
-//       post: 'Post Name..',
-//       date: '2024/10/15 at 10:24 am',
-//       status: 'Approved',
-//       avatar: 'assets/avatar.png',
-//     },
-//       {
-//       name: 'Benn Beckman',
-//       email: 'benn@gmail.com',
-//       comment: 'Behind every powerful app, seamless...',
-//       post: 'Post Name..',
-//       date: '2024/10/15 at 10:24 am',
-//       status: 'Approved',
-//       avatar: 'assets/avatar.png',
-//     },
-//       {
-//       name: 'Benn Beckman',
-//       email: 'benn@gmail.com',
-//       comment: 'Behind every powerful app, seamless...',
-//       post: 'Post Name..',
-//       date: '2024/10/15 at 10:24 am',
-//       status: 'Approved',
-//       avatar: 'assets/avatar.png',
-//     },
-//       {
-//       name: 'Benn Beckman',
-//       email: 'benn@gmail.com',
-//       comment: 'Behind every powerful app, seamless...',
-//       post: 'Post Name..',
-//       date: '2024/10/15 at 10:24 am',
-//       status: 'Approved',
-//       avatar: 'assets/avatar.png',
-//     },
-//       {
-//       name: 'Benn Beckman',
-//       email: 'benn@gmail.com',
-//       comment: 'Behind every powerful app, seamless...',
-//       post: 'Post Name..',
-//       date: '2024/10/15 at 10:24 am',
-//       status: 'Approved',
-//       avatar: 'assets/avatar.png',
-//     },
-//       {
-//       name: 'Benn Beckman',
-//       email: 'benn@gmail.com',
-//       comment: 'Behind every powerful app, seamless...',
-//       post: 'Post Name..',
-//       date: '2024/10/15 at 10:24 am',
-//       status: 'Approved',
-//       avatar: 'assets/avatar.png',
-//     },
-//       {
-//       name: 'Benn Beckman',
-//       email: 'benn@gmail.com',
-//       comment: 'Behind every powerful app, seamless...',
-//       post: 'Post Name..',
-//       date: '2024/10/15 at 10:24 am',
-//       status: 'Approved',
-//       avatar: 'assets/avatar.png',
-//     },
-//        {
-//       name: 'Benn Beckman',
-//       email: 'benn@gmail.com',
-//       comment: 'Behind every powerful app, seamless...',
-//       post: 'Post Name..',
-//       date: '2024/10/15 at 10:24 am',
-//       status: 'Approved',
-//       avatar: 'assets/avatar.png',
-//     },
-//   ];
-
-//   setTab(tab: string) {
-//     this.activeTab = tab;
-//   }
-//   toggleDropdown(item: any) {
-//   // sirf ek hi dropdown open ho
-//   this.comments.forEach(c => {
-//     if (c !== item) c.open = false;
-//   });
-//   item.open = !item.open;
-// }
-
-// changeStatus(item: any, status: string) {
-//   item.status = status;
-//   item.open = false;
-// }
-
-// }
-import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
-
-interface Comment {
+export interface CommentData {
+  id: string;
   name: string;
   email: string;
   comment: string;
-  post: string;
+  postTitle: string;
   date: string;
   status: 'Pending' | 'Approved';
   avatar: string;
-  open?: boolean;
+  tabCategory: string;
 }
 
 @Component({
   selector: 'app-comments',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, RouterLink, DataPageComponent, DataTableComponent, ConfirmModalComponent, ViewModalComponent],
   templateUrl: './comments.component.html',
   styleUrl: './comments.component.scss'
 })
-export class CommentsComponent {
-activeTab: string = 'all';
 
-  tabs = [
-    { key: 'all', label: 'All Comments', count: 34 },
-    { key: 'pending', label: 'Pending', count: 21 },
-    { key: 'approved', label: 'Approved', count: 34 },
-    { key: 'mine', label: 'Mine', count: 3 }
-  ];
+export class CommentsComponent implements OnInit {
 
-  setActive(tabKey: string) {
-    this.activeTab = tabKey;
-    // yahan aap API call / filter logic laga sakte ho
-  }
-  // activeTab = 'all';
-
-  comments: Comment[] = [
-    {
-      name: 'Benn Beckman',
-      email: 'benn@gmail.com',
-      comment: 'Behind every powerful app, seamless...',
-      post: 'Post Name..',
-      date: '2024/10/15 at 10:24 am',
-      status: 'Pending',
-      avatar: 'assets/avatar.png',
-      open: false
-    },
-    {
-      name: 'Benn Beckman',
-      email: 'benn@gmail.com',
-      comment: 'Behind every powerful app, seamless...',
-      post: 'Post Name..',
-      date: '2024/10/15 at 10:24 am',
-      status: 'Pending',
-      avatar: 'assets/avatar.png',
-      open: false
-    },
-     {
-      name: 'Benn Beckman',
-      email: 'benn@gmail.com',
-      comment: 'Behind every powerful app, seamless...',
-      post: 'Post Name..',
-      date: '2024/10/15 at 10:24 am',
-      status: 'Pending',
-      avatar: 'assets/avatar.png',
-      open: false
-    },
-     {
-      name: 'Benn Beckman',
-      email: 'benn@gmail.com',
-      comment: 'Behind every powerful app, seamless...',
-      post: 'Post Name..',
-      date: '2024/10/15 at 10:24 am',
-      status: 'Pending',
-      avatar: 'assets/avatar.png',
-      open: false
-    },
-     {
-      name: 'Benn Beckman',
-      email: 'benn@gmail.com',
-      comment: 'Behind every powerful app, seamless...',
-      post: 'Post Name..',
-      date: '2024/10/15 at 10:24 am',
-      status: 'Pending',
-      avatar: 'assets/avatar.png',
-      open: false
-    },
-     {
-      name: 'Benn Beckman',
-      email: 'benn@gmail.com',
-      comment: 'Behind every powerful app, seamless...',
-      post: 'Post Name..',
-      date: '2024/10/15 at 10:24 am',
-      status: 'Approved',
-      avatar: 'assets/avatar.png',
-      open: false
-    },
-     {
-      name: 'Benn Beckman',
-      email: 'benn@gmail.com',
-      comment: 'Behind every powerful app, seamless...',
-      post: 'Post Name..',
-      date: '2024/10/15 at 10:24 am',
-      status: 'Approved',
-      avatar: 'assets/avatar.png',
-      open: false
-    },
-     {
-      name: 'Benn Beckman',
-      email: 'benn@gmail.com',
-      comment: 'Behind every powerful app, seamless...',
-      post: 'Post Name..',
-      date: '2024/10/15 at 10:24 am',
-      status: 'Approved',
-      avatar: 'assets/avatar.png',
-      open: false
-    },
-     {
-      name: 'Benn Beckman',
-      email: 'benn@gmail.com',
-      comment: 'Behind every powerful app, seamless...',
-      post: 'Post Name..',
-      date: '2024/10/15 at 10:24 am',
-      status: 'Approved',
-      avatar: 'assets/avatar.png',
-      open: false
-    },
-     {
-      name: 'Benn Beckman',
-      email: 'benn@gmail.com',
-      comment: 'Behind every powerful app, seamless...',
-      post: 'Post Name..',
-      date: '2024/10/15 at 10:24 am',
-      status: 'Approved',
-      avatar: 'assets/avatar.png',
-      open: false
-    },
-  ];
-
-  toggleDropdown(item: Comment) {
-    // ek time pe sirf ek dropdown open
-    this.comments.forEach(c => {
-      if (c !== item) c.open = false;
-    });
-
-    item.open = !item.open;
-  }
+  comments: CommentData[] = [];
+  filteredComments: CommentData[] = [];
+  isLoading = false;
+  errorMsg = '';
+  activeTab = 'all';
+  currentPage = 1;
+  pageSize = 10;
+  totalResults = 0;
+  deleteTargetId = '';
+  selectedIds: string[] = [];
+  selectedRows: CommentData[] = [];
   showDeleteModal = false;
+  showBulkDeleteModal = false;
+  showDeleteAllModal = false;
+  selectedComments: CommentData | null = null;
+  showViewModal = false;
 
-  changeStatus(item: Comment, status: 'Pending' | 'Approved') {
-    item.status = status;
-    item.open = false;
-  }
-   onView() {
-    console.log('View clicked');
+  tabs: Tab[] = [
+    { label: 'All Comments', value: 'all', count: 0 },
+    { label: 'Pending', value: 'Pending', count: 0 },
+    { label: 'Approved', value: 'Approved', count: 0 },
+    { label: 'Mine', value: 'mine', count: 0 }
+  ]
+
+  columns: Column<CommentData>[] = [
+    { field: 'name', header: 'Name', type: 'avatar', avatarField: 'avatar' },
+    { field: 'email', header: 'Email ID' },
+    { field: 'comment', header: 'Comments' },
+    { field: 'postTitle', header: 'Post' },
+    { field: 'date', header: 'Date' },
+    { field: 'status', header: 'Status', type: 'status', classMap: { Pending: 'pending', Approved: 'approved' } },
+  ];
+
+  actions: Action[] = [
+    { iconClass: 'bi bi-eye', action: 'view', label: 'View' },
+    { iconClass: 'bi bi-trash', action: 'delete', label: 'Delete', danger: true }
+  ];
+
+  viewFields: ViewField[] = [
+    { label: 'Name', key: 'name' },
+    { label: 'Email', key: 'email' },
+    { label: 'Comment', key: 'comment' },
+    { label: 'Post', key: 'postTitle' },
+    { label: 'Status', key: 'status', type: 'status' },
+    { label: 'Date', key: 'date' },
+    { label: 'Image', key: 'avatar', type: 'image' }
+  ];
+
+  constructor(private comment: CommentsService, private router: Router) { }
+
+
+  ngOnInit() { this.fetchComments(); }
+
+  fetchComments(): void {
+    this.isLoading = true;
+    this.comment.getAll().subscribe({
+
+      next: (res: any) => {
+        const data = res.comments || res;
+
+        this.comments = data.map((c: any) => ({
+          id: c._id,
+          name: c.user?.name || 'Anonymous',
+          email: c.user?.email || 'N/A',
+          comment: c.comment,
+          postTitle: c.post?.title || 'Unknown Post',
+          status: c.status || 'Pending',
+          date: new Date(c.createdAt).toLocaleDateString(),
+          avatar: c.user?.avatar || 'assets/avatar-placeholder.png',
+          tabCategory: c.status || 'Pending'
+        }));
+
+        this.updateTabCounts();
+        this.filterComments();
+        this.totalResults = this.comments.length;
+
+        this.isLoading = false;
+      },
+
+      error: (err) => {
+        this.errorMsg = err.error?.message || 'Failed to laod comments';
+        this.isLoading = false;
+      }
+    });
   }
 
-  onEdit() {
-    console.log('Edit clicked');
+  handleAction(event: ActionEvent<CommentData>): void {
+
+    if (event.action === 'view') {
+      this.viewComment(event.row);
+    }
+
+    if (event.action === 'delete') {
+      this.deleteComment(event.row);
+    }
   }
 
-  onDeleteClick() {
+  viewComment(item: CommentData): void {
+    this.selectedComments = item;
+    this.showViewModal = true;
+  }
+
+  deleteComment(item: CommentData): void {
+    this.selectedComments = item;
+    this.deleteTargetId = item.id;
     this.showDeleteModal = true;
   }
-  
-openDetailsModal(row: any) {
-  console.log("Details modal open:", row);
-}
-openEditModal(row: any) {
-  console.log("Edit modal opened:", row);
-}
-  currentPage: number = 2;
-    pageSize: number = 10;
-    totalPages: number = 3;
-    pageNumbers: number[] = [1, 2, 3];
-  
-    totalResults: number = 125;
-    showingNumber: number = 10;
-  
-    constructor(
 
-) {
-  this.updatePagedData();
-}
+  handleSelectionChange(rows: CommentData[]): void {
+    this.selectedRows = rows;
+    this.selectedIds = rows.map(row => row.id);
+  }
 
-  
-    updatePagedData(): void {
-    }
-  
-    changePage(page: number): void {
-      if (page >= 1 && page <= this.totalPages) {
-        this.currentPage = page;
-        this.updatePagedData();
+  handleStatusToggle(comment: CommentData): void {
+
+    const status: 'Pending' | 'Approved' = comment.status === 'Pending' ? 'Approved' : 'Pending';
+    this.comment.updateStatus(comment.id, status).subscribe({
+      next: () => {
+        comment.status = status as 'Pending' | 'Approved';
+        comment.tabCategory = status;
+
+        this.updateTabCounts();
+        this.filterComments();
+      },
+      error: (err: any) => {
+        console.error(err);
       }
-    }
-}
+    });
+  }
 
+  handleTabChange(tab: string): void {
+    this.activeTab = tab;
+    this.currentPage = 1;
+    this.filterComments();
+  }
+
+  handlePageChange(page: number): void {
+    this.currentPage = page;
+  }
+
+  updateTabCounts(): void {
+
+    this.tabs[0].count = this.comments.length;
+
+    this.tabs[1].count = this.comments.filter(c => c.status === 'Pending').length;
+
+    this.tabs[2].count = this.comments.filter(c => c.status === 'Approved').length;
+  }
+
+  filterComments(): void {
+
+    if (this.activeTab === 'all') {
+      this.filteredComments = [...this.comments];
+      return;
+    }
+
+    this.filteredComments = this.comments.filter(
+      comment => comment.tabCategory === this.activeTab
+    );
+  }
+
+  confirmDelete(): void {
+
+    if (!this.deleteTargetId) {
+      return;
+    }
+
+    this.comment.delete(this.deleteTargetId).subscribe({
+
+      next: () => {
+
+        this.showDeleteModal = false;
+        this.fetchComments();
+      },
+
+      error: (err: any) => {
+
+        this.errorMsg = err.error?.message || 'Delete failed';
+      }
+    });
+  }
+
+  cancelDelete(): void {
+    this.deleteTargetId = '';
+    this.showDeleteModal = false;
+  }
+
+  get pagination(): PaginationConfig {
+
+    const totalPages = Math.ceil(this.totalResults / this.pageSize);
+
+    let start = Math.max(1, this.currentPage - 1);
+
+    let end = Math.min(totalPages, start + 2);
+
+    if (end - start < 2) {
+      start = Math.max(1, end - 2);
+    }
+
+    const pages: number[] = [];
+
+    for (let i = start; i <= end; i++) {
+      pages.push(i);
+    }
+
+    return {
+      showing: this.filteredComments.length,
+      total: this.totalResults,
+      pages,
+      current: this.currentPage
+    };
+  }
+
+}

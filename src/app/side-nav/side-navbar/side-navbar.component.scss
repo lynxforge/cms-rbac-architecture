@@ -3,23 +3,16 @@
   height: 100vh;
 }
 
-.layout-container {
-  display: flex;
-  height: 100vh;
-  width: 100%;
-  background: #f6f6f6;
-}
-
 .sidenav-wrapper {
   position: relative;
   height: 100%;
   min-height: 100vh;
   background: #fff;
   border-right: 1px solid #eee;
-  transition: width 0.3s ease;
+  transition: width 0.28s ease;
   overflow-x: hidden;
+  overflow-y: auto;
   padding: 14px 0;
-  box-shadow: none;
   flex-shrink: 0;
 
   &.expanded {
@@ -29,17 +22,38 @@
   &.collapsed {
     width: 4.5rem;
   }
+
+  @media (max-width: 640px) {
+    &.expanded {
+      width: 3.75rem;
+    }
+  }
+
+  &::-webkit-scrollbar {
+    width: 3px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: #e2e8f0;
+    border-radius: 3px;
+  }
 }
 
 .logo-section {
   display: flex;
   justify-content: center;
-  padding-bottom: 16px;
+  align-items: center;
+  padding: 4px 0 16px;
 
   .logo-full,
   .logo-small {
     height: 63px;
     width: 99px;
+    object-fit: contain;
   }
 }
 
@@ -52,50 +66,76 @@ mat-nav-list {
   align-items: center;
   gap: 12px;
   height: 48px;
-  padding: 0 16px;
+  padding: 0 14px;
   border-radius: 12px;
   font-size: 14px;
   font-weight: 500;
   cursor: pointer;
-  color: #333;
-  box-shadow: none;
+  color: #374151;
+  transition: background 0.15s ease, color 0.15s ease;
+  user-select: none;
+  margin-bottom: 2px;
 
   &:hover {
-    background: #f3f3f3;
+    background: #f3f4f6;
+    color: #111827;
   }
 
   &.active {
     background: #d2f55b;
     color: #000;
+    font-weight: 600;
   }
 
   .icon {
     font-size: 22px;
     min-width: 22px;
+    flex-shrink: 0;
+    color: inherit;
+  }
+
+  .label {
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 14px;
   }
 
   .arrow {
     margin-left: auto;
     font-size: 20px;
+    flex-shrink: 0;
+    color: #9ca3af;
+    transition: transform 0.2s ease;
   }
 }
 
 .submenu {
   margin-left: 36px;
-  padding-left: 16px;
+  padding-left: 14px;
   border-left: 2px solid #3f51ff;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 2px;
+  margin-bottom: 4px;
 }
 
 .submenu-item {
-  padding: 6px 0;
-  font-size: 14px;
-  color: #333;
+  display: block;
+  padding: 7px 8px;
+  font-size: 13.5px;
+  font-weight: 400;
+  color: #4b5563;
   text-decoration: none;
+  border-radius: 6px;
+  transition: background 0.12s ease, color 0.12s ease;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 
   &:hover {
+    background: #f3f4f6;
     color: #3f51ff;
   }
 }
@@ -103,14 +143,5 @@ mat-nav-list {
 .submenu-active {
   color: #3f51ff;
   font-weight: 600;
-}
-
-.main-wrapper {
-  flex: 1;
-  padding: 16px;
-  background: #f3f3f3;
-  overflow-y: auto;
-
-  margin-left: 0;
-  border-left: none;
+  background: #eef0ff;
 }
