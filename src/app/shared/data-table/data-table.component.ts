@@ -3,7 +3,7 @@ import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { PermissionService } from '../../core/permissions/permission.service';
 import { Permission } from '../../core/permissions/permissions';
 
-export type ColumnType = 'text' | 'status' | 'avatar' | 'applications' | 'date';
+export type ColumnType = 'text' | 'status' | 'avatar' | 'applications' | 'date' | 'badge' | 'tags' | 'link' | 'truncate';
 
 export interface Column<T = unknown> {
   field: keyof T;
