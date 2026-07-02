@@ -137,7 +137,7 @@ export class AuthService {
   }
 
   isLoggedIn(): boolean {
-    return !!this.getToken();
+    return this.loggedIn.value;
   }
 
   private readStoredUser(): AuthUser | null {
@@ -153,6 +153,7 @@ export class AuthService {
     try {
       return JSON.parse(raw) as AuthUser;
     } catch {
+      localStorage.removeItem('user');
       return null;
     }
   }

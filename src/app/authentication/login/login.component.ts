@@ -9,6 +9,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { Router, RouterModule } from '@angular/router';
 import { AuthService, LoginResponse } from '../../apiservice/auth.service';
+import { PermissionService } from '../../core/permissions/permission.service';
 
 @Component({
   selector: 'app-login',
@@ -36,6 +37,7 @@ export class LoginComponent implements OnInit {
   constructor(
     private fb: FormBuilder,
     private auth: AuthService,
+    private permService: PermissionService,
     private router: Router
   ) {
     this.loginForm = this.fb.group({
@@ -46,8 +48,14 @@ export class LoginComponent implements OnInit {
 
   ngOnInit(): void {
     if (this.auth.isLoggedIn()) {
-      this.router.navigate(['/dashboard']);
+      return;
     }
+
+    const landingRoute = this.permService.getLandingRoute();
+
+    this.router.navigate([landingRoute], {
+      replaceUrl: true
+    });
   }
 
   onLogin(): void {
@@ -66,9 +74,11 @@ export class LoginComponent implements OnInit {
 
         this.auth.setSession(res.token, res.admin);
 
+        const landingRoute = this.permService.getLandingRoute();
+
         setTimeout(() => {
-          this.router.navigate(['/dashboard'], { replaceUrl: true });
-        }, 1000);
+          this.router.navigate([landingRoute], { replaceUrl: true });
+        }, 500);
       },
       error: (err: HttpErrorResponse) => {
         const message = err.error?.message;

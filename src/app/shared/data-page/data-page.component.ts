@@ -35,16 +35,27 @@ export class DataPageComponent {
 
   @Input() pagination: PaginationConfig | null = null;
 
-  @Output() tabChange = new EventEmitter<string>();
+  @Output() readonly tabChange = new EventEmitter<string>();
 
-  @Output() pageChange = new EventEmitter<number>();
+  @Output() readonly pageChange = new EventEmitter<number>();
 
   onTabClick(value: string): void {
     this.tabChange.emit(value);
   }
 
   onPageClick(page: number): void {
-    if (page < 1) return;
+    if (!this.pagination) {
+      return;
+    }
+
+    if (page < 1 || page > this.pagination.pages.length) {
+      return;
+    }
+
+    if (page === this.pagination.current) {
+      return;
+    }
+
     this.pageChange.emit(page);
   }
 }

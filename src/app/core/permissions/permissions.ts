@@ -2,30 +2,10 @@ export const PERMISSIONS = {
 
     DASHBOARD_VIEW: 'dashboard.view',
 
-    USERS_VIEW: 'users.view',
-    USERS_CREATE: 'users.create',
-    USERS_EDIT: 'users.edit',
-    USERS_DELETE: 'users.delete',
-
     POSTS_VIEW: 'posts.view',
     POSTS_CREATE: 'posts.create',
     POSTS_EDIT: 'posts.edit',
     POSTS_DELETE: 'posts.delete',
-
-    PROJECTS_VIEW: 'projects.view',
-    PROJECTS_CREATE: 'projects.create',
-    PROJECTS_EDIT: 'projects.edit',
-    PROJECTS_DELETE: 'projects.delete',
-
-    MEDIA_VIEW: 'media.view',
-    MEDIA_UPLOAD: 'media.upload',
-    MEDIA_EDIT: 'media.edit',
-    MEDIA_DELETE: 'media.delete',
-
-    SERVICES_VIEW: 'services.view',
-    SERVICES_CREATE: 'services.create',
-    SERVICES_EDIT: 'services.edit',
-    SERVICES_DELETE: 'services.delete',
 
     CATEGORIES_VIEW: 'categories.view',
     CATEGORIES_CREATE: 'categories.create',
@@ -37,19 +17,72 @@ export const PERMISSIONS = {
     TAGS_EDIT: 'tags.edit',
     TAGS_DELETE: 'tags.delete',
 
-    COMMENTS_VIEW: 'comments.view',
-    COMMENTS_EDIT: 'comments.edit',
-    COMMENTS_DELETE: 'comments.delete',
+    MEDIA_VIEW: 'media.view',
+    MEDIA_UPLOAD: 'media.upload',
+    MEDIA_EDIT: 'media.edit',
+    MEDIA_DELETE: 'media.delete',
+
+    PODCAST_VIEW: 'podcast.view',
+    PODCAST_CREATE: 'podcast.create',
+    PODCAST_EDIT: 'podcast.edit',
+    PODCAST_DELETE: 'podcast.delete',
+
+    PODCAST_CATEGORY_VIEW: 'podcast-category.view',
+    PODCAST_CATEGORY_CREATE: 'podcast-category.create',
+    PODCAST_CATEGORY_EDIT: 'podcast-category.edit',
+    PODCAST_CATEGORY_DELETE: 'podcast-category.delete',
+
+    PODCAST_TAGS_VIEW: 'podcast-tags.view',
+    PODCAST_TAGS_CREATE: 'podcast-tags.create',
+    PODCAST_TAGS_EDIT: 'podcast-tags.edit',
+    PODCAST_TAGS_DELETE: 'podcast-tags.delete',
+
+    SERVICES_VIEW: 'services.view',
+    SERVICES_CREATE: 'services.create',
+    SERVICES_EDIT: 'services.edit',
+    SERVICES_DELETE: 'services.delete',
+
+    CAREERS_VIEW: 'careers.view',
+    CAREERS_CREATE: 'careers.create',
+    CAREERS_EDIT: 'careers.edit',
+    CAREERS_DELETE: 'careers.delete',
 
     FORMS_VIEW: 'forms.view',
     FORMS_CREATE: 'forms.create',
     FORMS_EDIT: 'forms.edit',
     FORMS_DELETE: 'forms.delete',
 
-    CAREERS_VIEW: 'careers.view',
-    CAREERS_CREATE: 'careers.create',
-    CAREERS_EDIT: 'careers.edit',
-    CAREERS_DELETE: 'careers.delete',
+    COMMENTS_VIEW: 'comments.view',
+    COMMENTS_EDIT: 'comments.edit',
+    COMMENTS_DELETE: 'comments.delete',
+
+    USERS_VIEW: 'users.view',
+    USERS_CREATE: 'users.create',
+    USERS_EDIT: 'users.edit',
+    USERS_DELETE: 'users.delete',
+
+    ANNOUNCEMENTS_VIEW: 'announcements.view',
+    ANNOUNCEMENTS_CREATE: 'announcements.create',
+    ANNOUNCEMENTS_EDIT: 'announcements.edit',
+    ANNOUNCEMENTS_DELETE: 'announcements.delete',
+
+    CLIENTINSIGHT_VIEW: 'clientinsight_view',
+    CLIENTINSIGHT_CREATE: 'clientinsight_create',
+    CLIENTINSIGHT_EDIT: 'clientinsight_edit',
+    CLIENTINSIGHT_DELETE: 'clientinsight_delete',
+
+    FAQS_VIEW: 'faqs.view',
+    FAQS_CREATE: 'faqs.create',
+    FAQS_EDIT: 'faqs.edit',
+    FAQS_DELETE: 'faqs.delete',
+
+    PROJECTS_VIEW: 'projects.view',
+    PROJECTS_CREATE: 'projects.create',
+    PROJECTS_EDIT: 'projects.edit',
+    PROJECTS_DELETE: 'projects.delete',
+
+    SETTINGS_VIEW: 'settings.view',
+    SETTINGS_EDIT: 'settings.edit'
 
 } as const;
 
@@ -65,6 +98,15 @@ export const RBAC_MODULES: RbacModule[] = [
     {
         name: 'Dashboard',
         permissions: [PERMISSIONS.DASHBOARD_VIEW],
+    },
+    {
+        name: 'Posts',
+        permissions: [
+            PERMISSIONS.POSTS_VIEW,
+            PERMISSIONS.POSTS_CREATE,
+            PERMISSIONS.POSTS_EDIT,
+            PERMISSIONS.POSTS_DELETE,
+        ],
     },
     {
         name: 'Users',

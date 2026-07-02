@@ -7,9 +7,6 @@ import { ProfileSettingsComponent } from './home/settings/profile-settings/profi
 import { RolesSettingsComponent } from './home/settings/roles-settings/roles-settings.component';
 import { NotificationSettingsComponent } from './home/settings/notification-settings/notification-settings.component';
 import { PasswordSettingsComponent } from './home/settings/password-settings/password-settings.component';
-// import { ClientInsightComponent } from './home/client-insight/client-insight/client-insight.component';
-// import { AddInsightComponent } from './home/client-insight/add-insight/add-insight.component';
-// import { AllUsersComponent } from './home/users/all-users/all-users.component';
 
 
 export const routes: Routes = [
@@ -45,6 +42,7 @@ export const routes: Routes = [
     canActivate: [authGuard],
     children: [
 
+      // Dashboard
       { path: 'dashboard', loadComponent: () => import('./home/dashboard/dashboard/dashboard.component').then(m => m.DashboardComponent), canActivate: [permissionGuard], data: { permission: 'dashboard.view' } },
 
       // Announcements (no backend RBAC permission yet)

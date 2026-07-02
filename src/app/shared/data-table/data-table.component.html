@@ -18,12 +18,12 @@
         </thead>
 
         <tbody>
-            @for (row of data; track row.id) {
-            <tr class="table-row" [class.selected]="isSelected(row)" (click)="$event.stopPropagation()">
+            @for (row of data; track trackByRow($index, row)) {
+            <tr class="table-row" [class.selected]="isSelected(row)">
 
                 <td class="checkbox-col">
                     <input type="checkbox" class="custom-checkbox" [checked]="isSelected(row)"
-                        (change)="toggleSelection(row)" />
+                        (click)="$event.stopPropagation()" (change)="toggleSelection(row)" />
                 </td>
 
                 @for (col of columns; track col.field) {
@@ -50,7 +50,7 @@
                     }
 
                     @else if (col.type === 'applications') {
-                    <button class="applications-btn" (click)="handleCellClick(col.field, row, $event)">
+                    <button type="button" class="applications-btn" (click)="handleCellClick(col.field, row, $event)">
                         {{ getCellValue(row, col.field) }}
                     </button>
                     }
@@ -100,7 +100,7 @@
                 <td class="actions-col">
                     <div class="actions-col-inner">
                         @for (action of visibleActions; track action.action) {
-                        @if (action.action !== 'add-child' || (row.level ?? 0) < 2) { <button class="action-btn"
+                        @if (action.action !== 'add-child' || (row.level ?? 0) < 2) { <button type="button" class="action-btn"
                             [class.add-child]="action.action==='add-child'" [class.danger]="action.danger"
                             (click)="handleAction(action.action, row, $event)">
                             @if(action.action==='add-child') {

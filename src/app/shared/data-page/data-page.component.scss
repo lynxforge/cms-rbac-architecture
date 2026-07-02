@@ -11,6 +11,7 @@
     justify-content: space-between;
     align-items: center;
     margin-bottom: 20px;
+    gap: 16px;
 }
 
 .page-title {
@@ -55,6 +56,8 @@
     transition: color 0.18s ease;
     white-space: nowrap;
     user-select: none;
+    border: none;
+    background: transparent;
 
     .tab-count {
         font-weight: 400;

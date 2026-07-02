@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { Component, EventEmitter, Input, Output, OnChanges, SimpleChanges, inject } from '@angular/core';
 import { PermissionService } from '../../core/permissions/permission.service';
 import { Permission } from '../../core/permissions/permissions';
 
@@ -44,7 +44,9 @@ export interface HasTree {
   templateUrl: './data-table.component.html',
   styleUrls: ['./data-table.component.scss']
 })
-export class DataTableComponent<T extends HasId & Partial<HasTree>> {
+export class DataTableComponent<T extends HasId & Partial<HasTree>> implements OnChanges {
+
+  private readonly permissionService = inject(PermissionService);
 
   @Input() data: T[] = [];
   @Input() columns: Column<T>[] = [];
@@ -57,19 +59,31 @@ export class DataTableComponent<T extends HasId & Partial<HasTree>> {
   @Output() cellClick = new EventEmitter<{ column: keyof T; row: T }>();
   @Output() treeToggle = new EventEmitter<T>();
 
-  selected = new Set<number | string>();
+  readonly selected = new Set<number | string>();
 
-  constructor(private permissionService: PermissionService) { }
-  get visibleActions(): Action[] {
-    return this.actions.filter(
-      a => !a.permission || this.permissionService.has(a.permission)
-    );
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['data']) {
+      this.syncSelection();
+    }
   }
 
+  get visibleActions(): Action[] {
+    return this.actions.filter(action => this.canShowAction(action));
+  }
+
+  canShowAction(action: Action): boolean {
+    return !action.permission || this.permissionService.has(action.permission);
+  }
+
+  trackByRow = (_: number, row: T): number | string => row.id;
+
   toggleSelection(row: T): void {
-    this.selected.has(row.id)
-      ? this.selected.delete(row.id)
-      : this.selected.add(row.id);
+    if (this.selected.has(row.id)) {
+      this.selected.delete(row.id);
+    } else {
+      this.selected.add(row.id);
+    }
+
     this.emitSelection();
   }
 
@@ -96,11 +110,11 @@ export class DataTableComponent<T extends HasId & Partial<HasTree>> {
   }
 
   toggleAll(event: Event): void {
-    const checked = (event.target as HTMLInputElement).checked;
+    const checked = (event.target as HTMLInputElement).checked;;
+    this.selected.clear();
+
     if (checked) {
-      this.data.forEach(r => this.selected.add(r.id));
-    } else {
-      this.selected.clear();
+      this.data.forEach(row => this.selected.add(row.id));
     }
     this.emitSelection();
   }
@@ -109,13 +123,12 @@ export class DataTableComponent<T extends HasId & Partial<HasTree>> {
     return row[field];
   }
 
-  getCellClass(col: Column<T>, value: unknown): string {
-    const key = String(value);
-    return col.classMap?.[key]?.toLowerCase() ?? '';
+  getCellClass(column: Column<T>, value: unknown): string {
+    return column.classMap?.[String(value)]?.toLowerCase() ?? '';
   }
 
   getInitials(value: unknown): string {
-    if (value === null || value === undefined) {
+    if (value == null) {
       return '?';
     }
 
@@ -125,25 +138,33 @@ export class DataTableComponent<T extends HasId & Partial<HasTree>> {
       return '?';
     }
 
-    return name
-      .split(' ')
-      .slice(0, 2)
-      .map(word => word.charAt(0))
-      .join('')
-      .toUpperCase();
+    return name.split(' ').slice(0, 2).map(part => part.charAt(0)).join('').toUpperCase();
   }
 
   handleAction(action: string, row: T, event?: Event): void {
     event?.stopPropagation();
+
     this.actionClick.emit({ action, row });
   }
 
   handleCellClick(column: keyof T, row: T, event: Event): void {
     event.stopPropagation();
+
     this.cellClick.emit({ column, row });
   }
 
+  private syncSelection(): void {
+    const validIds = new Set(this.data.map(row => row.id));
+
+    Array.from(this.selected).forEach(id => {
+      if (!validIds.has(id)) {
+        this.selected.delete(id);
+      }
+    });
+    this.emitSelection();
+  }
+
   private emitSelection(): void {
-    this.selectionChange.emit(this.data.filter(r => this.selected.has(r.id)));
+    this.selectionChange.emit(this.data.filter(row => this.selected.has(row.id)));
   }
 }
