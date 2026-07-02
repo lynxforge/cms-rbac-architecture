@@ -1,36 +1,165 @@
-<div class="dialog-container">
-  <div class="dialog-header">
-    <h2>{{ isEditMode ? 'Edit Category' : 'Add New Category' }}</h2>
-    <button class="close-btn" (click)="cancel()">✕</button>
+<div class="category-form">
+
+  <div class="form-header">
+
+    <h2>
+
+      {{ isEditMode ? 'Edit Category' : 'Add New Category' }}
+
+    </h2>
+
+    <button type="button" class="close-btn" (click)="cancel()">
+
+      <i class="bi bi-x-lg"></i>
+
+    </button>
+
   </div>
 
+  <form [formGroup]="categoryForm" (ngSubmit)="onSubmit()">
 
-  <form [formGroup]="categoryForm">
+    <!-- Category Name -->
 
-    <label>Category Name <span>*</span></label>
-    <input type="text" placeholder="Enter name" formControlName="name" />
+    <div class="form-group">
 
-    <a class="sub-link">+ Create new subcategory</a>
+      <label>
 
-    <label>Status <span>*</span></label>
-    <select formControlName="status">
-      <option value="" disabled selected>Select status</option>
-      <option value="Active">Active</option>
-      <option value="Inactive">Inactive</option>
-    </select>
+        Category Name
+        <span>*</span>
 
-    <label>Description</label>
-    <textarea rows="4" placeholder="Write description..." formControlName="description"></textarea>
+      </label>
 
-    <div class="dialog-footer">
-      <button type="button" class="cancel-btn" (click)="cancel()">Cancel</button>
-      <button type="button" class="save-btn" (click)="onSubmit()" [disabled]="isLoading">
-        {{ isEditMode ? 'Save' : 'Save' }}
-      </button>
+      <input type="text" class="form-control" formControlName="name" placeholder="Enter category name">
+
+      @if(isInvalid('name')){
+
+      <small class="text-danger">
+
+        {{ getError('name') }}
+
+      </small>
+
+      }
+
     </div>
 
-    @if (errorMsg) {
-    <p class="error-text">{{ errorMsg }}</p>
+    <!-- Slug -->
+
+    <div class="form-group">
+
+      <label>
+
+        Slug
+
+      </label>
+
+      <input type="text" class="form-control" formControlName="slug" readonly>
+
+      <small>
+
+        Slug is automatically generated.
+
+      </small>
+
+    </div>
+
+    <!-- Status -->
+
+    <div class="form-group">
+
+      <label>
+
+        Status
+        <span>*</span>
+
+      </label>
+
+      <select class="form-select" formControlName="status">
+
+        <option value="Active">
+
+          Active
+
+        </option>
+
+        <option value="Inactive">
+
+          Inactive
+
+        </option>
+
+      </select>
+
+    </div>
+
+    <!-- Description -->
+
+    <div class="form-group">
+
+      <label>
+
+        Description
+
+      </label>
+
+      <textarea rows="5" class="form-control" formControlName="description" placeholder="Write category description">
+
+            </textarea>
+
+    </div>
+
+    <!-- Image Upload -->
+
+    <div class="form-group">
+
+      <label>
+
+        Category Image
+
+      </label>
+
+      <input type="file" accept="image/*" (change)="onImageSelected($event)">
+
+    </div>
+
+    @if(imagePreview){
+
+    <div class="preview-box">
+
+      <img [src]="imagePreview" alt="preview">
+
+    </div>
+
     }
+
+    <!-- Footer -->
+
+    <div class="form-footer">
+
+      <button type="button" class="btn btn-outline-secondary" (click)="cancel()">
+
+        Cancel
+
+      </button>
+
+      <button type="submit" class="btn btn-success" [disabled]="categoryForm.invalid || isLoading">
+
+        @if(isLoading){
+
+        Saving...
+
+        }
+
+        @else{
+
+        {{ isEditMode ? 'Update Category' : 'Save Category' }}
+
+        }
+
+      </button>
+
+    </div>
+
   </form>
+
 </div>

@@ -3,7 +3,7 @@ import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { PermissionService } from '../../core/permissions/permission.service';
 import { Permission } from '../../core/permissions/permissions';
 
-export type ColumnType = 'text' | 'status' | 'avatar' | 'applications' | 'date' | 'badge' | 'tags' | 'link' | 'truncate';
+export type ColumnType = 'text' | 'status' | 'avatar' | 'applications' | 'date' | 'badge' | 'tags' | 'link' | 'truncate' | 'tree';
 
 export interface Column<T = unknown> {
   field: keyof T;
@@ -30,6 +30,13 @@ export interface HasId {
   id: number | string;
 }
 
+export interface HasTree {
+  level?: number;
+  hasChildren?: boolean;
+  expanded?: boolean;
+  name?: string;
+}
+
 @Component({
   selector: 'app-data-table',
   standalone: true,
@@ -37,7 +44,7 @@ export interface HasId {
   templateUrl: './data-table.component.html',
   styleUrls: ['./data-table.component.scss']
 })
-export class DataTableComponent<T extends HasId> {
+export class DataTableComponent<T extends HasId & Partial<HasTree>> {
 
   @Input() data: T[] = [];
   @Input() columns: Column<T>[] = [];
@@ -48,6 +55,7 @@ export class DataTableComponent<T extends HasId> {
   @Output() statusToggle = new EventEmitter<T>();
   @Output() selectionChange = new EventEmitter<T[]>();
   @Output() cellClick = new EventEmitter<{ column: keyof T; row: T }>();
+  @Output() treeToggle = new EventEmitter<T>();
 
   selected = new Set<number | string>();
 
@@ -63,6 +71,12 @@ export class DataTableComponent<T extends HasId> {
       ? this.selected.delete(row.id)
       : this.selected.add(row.id);
     this.emitSelection();
+  }
+
+  toggleTree(row: T, event: Event): void {
+    event.stopPropagation();
+    row.expanded = !row.expanded;
+    this.treeToggle.emit(row);
   }
 
   isSelected(row: T): boolean {
