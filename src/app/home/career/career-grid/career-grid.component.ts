@@ -59,7 +59,7 @@ export class CareerGridComponent implements OnInit {
 
   tabs: Tab[] = [
     {
-      label: 'All',
+      label: 'All Careers',
       value: 'all',
       count: 0
     },

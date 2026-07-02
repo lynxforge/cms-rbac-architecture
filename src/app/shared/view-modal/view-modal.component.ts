@@ -4,7 +4,7 @@ import { Component, Input, Output, EventEmitter } from '@angular/core';
 export interface ViewField {
   label: string;
   key: string;
-  type?: 'text' | 'status' | 'image';
+  type?: 'text' | 'status' | 'image' | 'list';
 }
 
 @Component({
@@ -14,7 +14,6 @@ export interface ViewField {
   templateUrl: './view-modal.component.html',
   styleUrls: ['./view-modal.component.scss']
 })
-
 export class ViewModalComponent {
   @Input() open = false;
   @Input() data: any = {};

@@ -1,0 +1,103 @@
+.permission-table-wrapper {
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.permission-table {
+    margin-bottom: 0;
+    min-width: 520px;
+
+    thead th {
+        background-color: #f8fafc;
+        color: #475569;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        white-space: nowrap;
+        padding: 12px 16px;
+        border-bottom: 2px solid #e2e8f0;
+        vertical-align: middle;
+    }
+
+    tbody tr {
+        transition: background-color 0.12s ease;
+
+        &:hover {
+            background-color: #f8fafc;
+        }
+
+        &:last-child td {
+            border-bottom: none;
+        }
+    }
+
+    tbody td {
+        padding: 11px 16px;
+        vertical-align: middle;
+        font-size: 13.5px;
+        color: #334155;
+        border-color: #f1f5f9;
+    }
+
+    .module-label {
+        font-weight: 600;
+        color: #1e293b;
+        font-size: 13.5px;
+        user-select: none;
+    }
+
+    .form-check-input {
+        width: 16px;
+        height: 16px;
+        cursor: pointer;
+        border-color: #94a3b8;
+        margin: 0;
+
+        &:checked {
+            background-color: #84cc16;
+            border-color: #84cc16;
+        }
+
+        &:indeterminate {
+            background-color: #84cc16;
+            border-color: #84cc16;
+        }
+
+        &:focus {
+            box-shadow: 0 0 0 3px rgba(132, 204, 22, 0.2);
+            border-color: #84cc16;
+        }
+
+        &:hover:not(:disabled) {
+            border-color: #65a30d;
+        }
+    }
+
+    .no-action {
+        display: block;
+        width: 16px;
+        height: 16px;
+        margin: 0 auto;
+        background-color: #f1f5f9;
+        border-radius: 3px;
+    }
+}
+
+@media (max-width: 576px) {
+    .permission-table-wrapper {
+        border-radius: 8px;
+    }
+
+    .permission-table {
+
+        thead th,
+        tbody td {
+            padding: 10px 12px;
+            font-size: 12.5px;
+        }
+    }
+}

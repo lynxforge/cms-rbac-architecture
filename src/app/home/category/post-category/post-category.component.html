@@ -1,47 +1,73 @@
-<app-data-page title="Categories" [showHeader]="true" [showTabs]="true" [showPagination]="true" [tabs]="tabs"
+<app-data-page title="Category" [showHeader]="true" [showTabs]="true" [showPagination]="true" [tabs]="tabs"
   [activeTab]="activeTab" [pagination]="pagination" (tabChange)="handleTabChange($event)"
   (pageChange)="handlePageChange($event)">
 
+  <button header-actions class="btn-export" (click)="exportCategories()">
+
+    <i class="bi bi-upload"></i>
+    Export
+    <i class="bi bi-chevron-down"></i>
+
+  </button>
+
   <button header-actions class="btn-add" (click)="openAddCategory()">
+
     <i class="bi bi-plus-lg"></i>
-    Add Category
+    Add New Category
+
   </button>
 
   <button tab-actions class="icon-btn" title="Search">
+
     <i class="bi bi-search"></i>
+
   </button>
 
   <button tab-actions class="icon-btn" title="Sort">
-    <i class="bi bi-arrow-down-up"></i>
-  </button>
 
+    <i class="bi bi-filter"></i>
+
+  </button>
 
   <div table>
 
-    @if (isLoading) {
+    @if(isLoading){
 
     <div class="loading-wrapper">
 
-      <div class="spinner-border"></div>
+      <div class="spinner-border text-success"></div>
 
     </div>
 
     } @else {
 
-    <app-data-table [data]="filteredCategories" [columns]="columns" [actions]="actions"
-      (actionClick)="handleAction($event)" (selectionChange)="handleSelectionChange($event)">
+    <app-data-table [data]="displayedCategories" [columns]="columns" [actions]="actions"
+      (selectionChange)="handleSelectionChange($event)" (actionClick)="handleAction($event)"
+      (statusToggle)="toggleStatus($event)">
+
     </app-data-table>
-
-    }
-
-    @if (errorMsg) {
-
-    <div class="error-box">
-      {{ errorMsg }}
-    </div>
 
     }
 
   </div>
 
 </app-data-page>
+
+<app-view-modal [open]="showViewModal" [data]="selectedCategory" [fields]="viewFields" (close)="closeViewModal()">
+
+</app-view-modal>
+
+<app-confirm-modal [open]="showDeleteModal" title="Delete Category"
+  message="Are you sure you want to delete this category?" (confirm)="confirmDelete()" (close)="cancelDelete()">
+
+</app-confirm-modal>
+
+<app-confirm-modal [open]="showBulkDeleteModal" title="Delete Categories" message="Delete selected categories?"
+  (confirm)="confirmBulkDelete()" (close)="cancelBulkDelete()">
+
+</app-confirm-modal>
+
+<app-confirm-modal [open]="showDeleteAllModal" title="Delete All" message="Delete all categories?"
+  (confirm)="confirmDeleteAll()" (close)="cancelDeleteAll()">
+
+</app-confirm-modal>

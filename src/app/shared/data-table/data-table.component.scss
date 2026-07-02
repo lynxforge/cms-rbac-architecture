@@ -1,14 +1,15 @@
 .table-card {
     background: #ffffff;
-    overflow: hidden;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
 }
 
 table {
     width: 100%;
+    min-width: 640px;
     border-collapse: collapse;
     font-family: "Inter", sans-serif;
 }
-
 
 thead tr {
     background: #f8fafc;
@@ -119,6 +120,8 @@ tbody tr {
     font-size: 12.5px;
     font-weight: 600;
     white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.15s ease;
 
     &:hover {
         transform: translateY(-1px);
@@ -140,7 +143,7 @@ tbody tr {
 
 .status-pill.status-active {
     background: #ecfdf5;
-    color: #166534;
+    color: #ccf654;
 
     .status-dot {
         background: #22c55e;
@@ -148,7 +151,7 @@ tbody tr {
 
     &:hover {
         background: #dcfce7;
-        color: #14532d;
+        color: #ccf654;
     }
 }
 
@@ -206,84 +209,121 @@ tbody tr {
 
 .table-row:hover .actions-col {
     opacity: 1;
-    transform: trnslateX(0);
+    transform: translateX(0);
 }
 
 .actions-col-inner {
     display: flex;
     align-items: center;
-    justify-content: flex-end;
     gap: 8px;
 }
 
 .action-btn {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
     border: none;
-    outline: none;
     background: transparent;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 8px;
+    transition: .2s;
     display: flex;
     align-items: center;
     justify-content: center;
+    color: #667085;
+}
+
+.action-btn:hover {
+    background: #F2F4F7;
+}
+
+.action-btn.danger:hover {
+    color: #D92D20;
+    background: #FEF3F2;
+}
+
+.action-btn.add-child {
+    background: #ECFDF3;
+    color: #ccf654;
+    padding: 6px 12px;
+    border-radius: 8px;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.action-btn.add-child:hover {
+    background: #D1FADF;
+}
+
+.tree-cell {
+    display: flex;
+    align-items: center;
+    position: relative;
+    min-height: 48px;
+    gap: 10px;
+    width: 100%;
+}
+
+.tree-toggle {
+    border: none;
+    background: transparent;
+    padding: 0;
+    margin: 0;
     cursor: pointer;
-    transition:
-        background-color 0.2s ease,
-        transform 0.18s ease,
-        box-shadow 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
 
-    i {
-        font-size: 20px;
-        color: #1e293b;
-        transition: color 0.2s ease;
-    }
+.tree-circle {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 1px solid #D0D5DD;
+    background: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: .2s;
+}
 
-    &:hover {
-        background: #f1f5f9;
-        transform: translateX(-1px);
+.tree-circle:hover {
+    background: #F5F7FA;
+}
 
-        i {
-            color: #0f172a;
-        }
-    }
+.tree-circle i {
+    font-size: 12px;
+    color: #475467;
+}
 
-    &:active {
-        transform: scale(0.92);
-    }
+.tree-empty {
+    width: 22px;
+    height: 22px;
+    display: inline-block;
+    flex-shrink: 0;
+}
 
-    &.view-btn {
-        &:hover {
-            background: rgba(59, 130, 246, 0.12);
+.tree-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: #344054;
+    white-space: nowrap;
+}
 
-            i {
-                color: #2563eb;
-            }
-        }
-    }
+.tree-connector {
+    width: 20px;
+    height: 1px;
+    background: #D0D5DD;
+    position: relative;
+}
 
-    &.edit-btn {
-        &:hover {
-            background: rgba(15, 23, 42, 0.08);
-
-            i {
-                color: #0f172a;
-            }
-        }
-    }
-
-    &.danger {
-        i {
-            color: #ef4444;
-        }
-
-        &:hover {
-            background: rgba(239, 68, 68, 0.12);
-
-            i {
-                color: #dc2626;
-            }
-        }
-    }
+.tree-connector::before {
+    content: "";
+    position: absolute;
+    left: 9px;
+    top: -18px;
+    width: 1px;
+    height: 37px;
+    background: #D0D5DD;
 }
 
 .empty-state {
@@ -299,5 +339,36 @@ tbody tr {
 
     span {
         font-size: 14px;
+    }
+}
+
+@media (hover: none),
+(max-width: 768px) {
+    .actions-col {
+        opacity: 1;
+    }
+}
+
+@media (max-width: 576px) {
+
+    th,
+    td {
+        padding: 10px 12px;
+        font-size: 12.5px;
+    }
+
+    .avatar-img,
+    .avatar-fallback {
+        width: 30px;
+        height: 30px;
+    }
+
+    .action-btn {
+        width: 34px;
+        height: 34px;
+
+        i {
+            font-size: 17px;
+        }
     }
 }

@@ -1,197 +1,169 @@
-<div class="add-post-container">
+<div class="podcast-page">
     <div class="page-header">
-        <div class="left">
-        <button class="icon-btn" (click)="goBack()">
-  <i class="bi bi-arrow-left"></i>
-</button>
-            <h2>Add Post</h2>
+        <div>
+            <h2> {{ isEditMode ? 'Edit Podcast' : 'Add Podcast' }} </h2>
+            <p> Manage podcast details </p>
         </div>
 
-        <div class="actions">
-            <button class="cancel-btn">Cancel</button>
-            <button class="publish-btn">Publish</button>
+        <div class="header-actions">
+            <button class="btn-cancel" (click)="cancel()">
+                Cancel
+            </button>
+
+            <button class="btn-publish" (click)="publishPodcast()" [disabled]="isSaving">
+                {{ isEditMode ? 'Update Podcast' : 'Publish Podcast' }}
+            </button>
         </div>
     </div>
 
-    <div class="form-grid">
-        <div class="left-form">
-            <div class="form-group">
-                <label>Title <span>*</span></label>
-                <input type="text" placeholder="Enter title" />
-            </div>
+    <form [formGroup]="podcastForm" class="row g-4">
+        <div class="col-lg-8">
+            <div class="form-card">
+                <div class="mb-4">
+                    <label>
+                        Podcast Title
+                    </label>
 
-            <div class="form-group">
-                <label>Feature Image <span>*</span></label>
+                    <input class="form-control" type="text" formControlName="title" (keyup)="generateSlug()"
+                        placeholder="Enter podcast title">
+                    @if(hasError('title')){
+                    <small class="text-danger">
+                        Podcast title is required.
+                    </small>
+                    }
+                </div>
 
-                <div class="upload-box">
-                    <p>Drop files to upload</p>
-                    <p class="text-center" style="color: gray;">or</p>
-                    <button>Select Files</button>
-                    <small>Maximum upload file size: 256 MB.</small>
+                <div class="mb-4">
+                    <label>Video URL</label>
+                    <input class="form-control" type="text" formControlName="videoUrl"
+                        placeholder="https://youtube.com/...">
+                </div>
+
+                <div class="mb-4">
+                    <label> Slug </label>
+                    <input class="form-control" type="text" formControlName="slug">
+                </div>
+
+                <div class="mb-4">
+                    <label> Duration </label>
+                    <input class="form-control" type="number" formControlName="duration" placeholder="Minutes">
+                </div>
+
+                <div class="mb-3">
+                    <label> Description </label>
+                    <textarea rows="10" class="form-control" formControlName="description"></textarea>
+                    @if(hasError('description')){
+                    <small class="text-danger"> Description is required. </small>
+                    }
                 </div>
             </div>
-
-            <div class="form-group">
-                <label>Slug <span>*</span></label>
-                <input type="text" placeholder="Slug xyz" />
-            </div>
-
-            <div class="form-group">
-                <label>Content</label>
-
-                <div class="editor-wrapper">
-
-                    <div class="toolbar">
-                        <select (change)="setParagraph($event)">
-                            <option value="p">Paragraph</option>
-                            <option value="h1">Heading 1</option>
-                            <option value="h2">Heading 2</option>
-                        </select>
-
-                        <button type="button" (click)="format('bold')"><b>B</b></button>
-                        <button type="button" (click)="format('italic')"><i>I</i></button>
-                        <button type="button" (click)="format('underline')"><u>U</u></button>
-
-                        <button type="button" (click)="format('insertUnorderedList')">•</button>
-                        <button type="button" (click)="format('insertOrderedList')">1.</button>
-
-                        <button type="button" (click)="addLink()">🔗</button>
-                        <button type="button" (click)="addImage()">🖼</button>
-                        <button type="button" (click)="insertTable()">▦</button>
-
-                        <button type="button" (click)="clearFormatting()">⋯</button>
-                    </div>
-
-                    <div #editor class="editor" contenteditable="true" placeholder="Write description..."
-                        (input)="updateWordCount()"></div>
-
-                    <div class="word-count">
-                        Word count : {{ wordCount }}
-                    </div>
-                </div>
-            </div>
-
-
         </div>
 
-        <div class="right-form">
+        <div class="col-lg-4">
+            <div class="form-card">
+                <h5>
+                    Podcast Settings
+                </h5>
+                <hr>
 
-            <div class="card">
+                <div class="mb-4">
+                    <label class="form-label">
+                        Feature Image
+                    </label>
 
-                <div class="form-group">
-                    <label>Status <span>*</span></label>
-                    <select>
-                        <option>Select status</option>
+                    @if(previewImage){
+                    <div class="image-preview">
+                        <img [src]="previewImage" alt="Podcast Image">
+                        <button type="button" class="remove-image" (click)="removeImage()">
+                            <i class="bi bi-x-lg"></i>
+                        </button>
+                    </div>
+
+                    } @else {
+                    <label class="upload-box">
+                        <i class="bi bi-cloud-upload"></i>
+                        <span>
+                            Click to upload image
+                        </span>
+                        <input type="file" hidden accept="image/*" (change)="onImageSelected($event)">
+                    </label>
+                    }
+                </div>
+
+                <div class="mb-4">
+                    <label>
+                        Upload Video
+                    </label>
+                    <input type="file" class="form-control" accept="video/*" (change)="onVideoSelected($event)">
+                </div>
+
+                <div class="mb-4">
+                    <label>
+                        Status
+                    </label>
+
+                    <select class="form-select" formControlName="status">
+                        @for(status of statusOptions; track status){
+                        <option [value]="status">
+                            {{ status }}
+                        </option>
+                        }
                     </select>
                 </div>
 
-                <div class="form-group">
-                    <label>Publish date <span>*</span></label>
-                    <input type="datetime-local" />
+                <div class="mb-4">
+                    <label>
+                        Publish Date
+                    </label>
+                    <input class="form-control" type="datetime-local" formControlName="publishDate">
                 </div>
 
-                <div class="form-group">
-                    <label>Author <span>*</span></label>
-                    <select>
-                        <option>Select author</option>
+                <div class="mb-4">
+                    <label>
+                        Category
+                    </label>
+
+                    <select class="form-select" formControlName="category">
+                        <option value="">
+                            Select Category
+                        </option>
+
+                        @for(category of categories; track category._id){
+                        <option [value]="category._id">
+                            {{ category.name }}
+                        </option>
+                        }
                     </select>
                 </div>
 
+
+                <div class="mb-3">
+                    <label>
+                        Tags
+                    </label>
+
+                    <div class="tag-selector">
+                        @for(tag of tags; track tag._id){
+                        <button type="button" class="tag-chip" [class.active]="isTagSelected(tag)"
+                            (click)="toggleTag(tag)">
+                            {{ tag.name }}
+                        </button>
+                        }
+                    </div>
+                </div>
+
+                @if(selectedTags.length){
+                <div class="selected-tags">
+
+                    @for(tag of selectedTags; track tag._id; let i = $index){
+                    <span class="selected-chip">
+                        {{ tag.name }}
+                        <i class="bi bi-x" (click)="removeTag(i)"></i>
+                    </span>
+                    }
+                </div>
+                }
             </div>
-
-            <div class="card">
-
-                <label>Category <span>*</span></label>
-
-                <div class="checkbox">
-                    <input type="checkbox" /> Category xyz
-                </div>
-
-                <div class="checkbox sub">
-                    <input type="checkbox" /> Sub category xyz
-                </div>
-
-                <div class="checkbox sub">
-                    <input type="checkbox" /> Sub category xyz
-                </div>
-
-                <div class="checkbox">
-                    <input type="checkbox" /> Category xyz
-                </div>
-
-                <div class="checkbox sub">
-                    <input type="checkbox" /> Sub category xyz
-                </div>
-
-                <!-- <a class="add-category">+ Create new category</a> -->
-<a class="add-category" (click)="openCategoryModal()">+ Create new category</a>
-
-            </div>
-
-            <div class="card">
-
-                <label>Tags</label>
-
-                <div class="tags">
-                    <span class="tag">Tags xyz <i class="bi bi-x"></i></span>
-                    <span class="tag">Tags xyz <i class="bi bi-x"></i></span>
-                    <span class="tag">Tags xyz <i class="bi bi-x"></i></span>
-                    <input type="text" placeholder="Add tags" />
-                </div>
-
-                <p class="hint">
-                    Separate with commas or the Enter key.
-                </p>
-
-                <p class="used">
-                    <strong>Most Used:</strong> UX design, UI design, UI, UX, Figma,
-                    Design inspiration, UIUXkey.
-                </p>
-
-            </div>
-
         </div>
-
-    </div>
-
-</div>
-<!-- BACKDROP -->
-<div class="cat-backdrop" *ngIf="showCategoryModal" (click)="closeCategoryModal()"></div>
-
-<!-- RIGHT SLIDE MODAL -->
-<div class="cat-modal" *ngIf="showCategoryModal">
-
-  <div class="cat-header">
-    <div class="cat">Add Category</div>
-    <button class="close-btn" (click)="closeCategoryModal()">✕</button>
-  </div>
-
-  <div class="cat-body">
-
-    <div class="form-group">
-      <label>Category Name <span>*</span></label>
-      <input type="text" placeholder="Enter name">
-    </div>
-
-    <a class="link">+ Create new subcategory</a>
-
-    <div class="form-group">
-      <label>Status <span>*</span></label>
-      <select>
-        <option>Select status</option>
-      </select>
-    </div>
-
-    <div class="form-group">
-      <label>Description</label>
-      <textarea placeholder="Write description..."></textarea>
-    </div>
-
-  </div>
-
-  <div class="cat-footer">
-    <button class="cancel" (click)="closeCategoryModal()">Cancel</button>
-    <button class="save">Save</button>
-  </div>
-
+    </form>
 </div>

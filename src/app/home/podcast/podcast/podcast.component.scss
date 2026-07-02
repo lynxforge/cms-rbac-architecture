@@ -1,248 +1,188 @@
-.top-header {
-  display: flex;
-  justify-content: space-between;
+:host {
+  display: block;
+}
+
+.btn-delete,
+.btn-export,
+.btn-grid,
+.btn-add {
+  height: 38px;
+  border: none;
+  border-radius: 10px;
+  display: inline-flex;
   align-items: center;
-  margin-top: 60px;
-  h2 {
-    font-size: 22px;
-    font-weight: 600;
+  justify-content: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all .25s ease;
+  padding: 0 18px;
+}
+
+.btn-delete {
+  width: 40px;
+  padding: 0;
+  background: #fee2e2;
+  color: #dc2626;
+
+  &:hover {
+    background: #fecaca;
+    transform: translateY(-1px);
+  }
+
+  &:disabled {
+    opacity: .5;
+    cursor: not-allowed;
   }
 }
-.action-buttons {
+
+.btn-export {
+  background: white;
+  color: #374151;
+  border: 1px solid #E5E7EB;
+
+  &:hover {
+    background: #F9FAFB;
+  }
+
+}
+
+.btn-grid {
+  background: white;
+  color: #374151;
+  border: 1px solid #E5E7EB;
+
+  &:hover {
+    background: #F9FAFB;
+  }
+}
+
+.btn-add {
+  background: #CCF654;
+  color: #23340A;
+
+  &:hover {
+    background: #b8e24c;
+    transform: translateY(-1px);
+  }
+}
+
+.icon-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  border: 1px solid #E5E7EB;
+  background: white;
+  color: #64748B;
+  transition: .2s;
   display: flex;
-  gap: 12px;
   align-items: center;
+  justify-content: center;
+
+  &:hover {
+    background: #F8FAFC;
+    color: #111827;
+  }
+}
+
+.loading-wrapper {
+  height: 420px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.spinner-border {
+  color: #CCF654;
+  width: 3rem;
+  height: 3rem;
 }
 
 .view-toggle {
   display: flex;
-  background: #ffffff;
-  padding: 2px;
-  border-radius: 9px;
-  width: 80px;
-  height: 40px;
-}
-
-.toggle-btn {
-  width: 40px;
-  height: 36px;
-  border-radius: 8px;
-  border: none;
-  background: transparent;
-  cursor: pointer;
-  display: flex;
   align-items: center;
-  justify-content: center;
-}
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
 
-.toggle-btn.active {
-  background: #d7f54c; 
-}
+  a {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #64748b;
+    text-decoration: none;
+    transition: all 0.2s ease;
 
-.list-icon {
-  width: 16px;
-  height: 12px;
-  position: relative;
- 
+    i {
+      font-size: 14px;
+    }
 
-  &::before,
-  &::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    right: 0;
-    height: 2px;
-    background: #000;
-    border-radius: 2px;
-  }
+    &:hover {
+      background: #f1f5f9;
+      color: #0f172a;
+    }
 
-  &::before {
-    top: 0;
-    box-shadow: 0 4px 0 #000, 0 8px 0 #000;
-  }
-}
+    &.active {
+      background: #ccf654;
+      color: #1a2e05;
 
-.grid-icon {
-  width: 12px;
-  height: 12px;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 2px;
-  margin-top: 9px;
-  margin-left: 9px;
-  margin-right: 9px;
-}
-
-.grid-icon span {
-  width: 7px;
-  height: 7px;
-  border: 2px solid #000;
-  border-radius: 3px;
-  background: transparent;
-}
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 16px;
-  font-size: 14px;
-  font-weight: 500;
-  border-radius: 10px;
-  border: 1px solid #e5e5e5;
-  background-color: #fff;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.export-btn {
-  color: #222;
-
-  i {
-    font-size: 16px;
-  }
-
-  &:hover {
-    background-color: #f5f5f5;
-  }
-}
-.add-user-link {
-  color: #000;
-  text-decoration: none; 
-}
-.add-btn {
-  background-color: #d8f275;
-  color: #000;
-  border: none;
-  font-weight: 600;
-
-
-  i {
-    font-size: 16px;
-  }
-
-  &:hover {
-    background-color: #cfee5e;
+      box-shadow: 0 2px 8px rgba(204, 246, 84, 0.35);
+    }
   }
 }
 
-.tabs-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 16px 20px 10px;
-  background-color: #fff;
-}
-
-.tabs {
-  display: flex;
-  gap: 28px;
-}
-
-.tab {
-  font-size: 15px;
-  font-weight: 500;
-  color:#465FFF ;
-  cursor: pointer;
-  position: relative;
-}
-
-.tab .count {
-  color: #9ca3af;
-  font-weight: 400;
-}
-
-.tab.active {
-  color: #000;
-  font-weight: 600;
-}
-
-.tab-actions {
-  display: flex;
-  gap: 8px;
-}
-
-.icon-action {
-  border-radius: 8px;
-  border: 1px solid #e5e7eb;
-  background: #fff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  gap: 10px;
-
-  i {
-    font-size: 16px;
-    color: #111827;
-  }
-
-  &:hover {
-    background: #f3f4f6;
-  }
-}
-.dotted-divider {
-  border-bottom: 1px dashed #d1d5db;
-  margin: 0 20px;
-}
-
-.table-wrapper {
-  background: #fff;
-  border-radius: 10px;
-}
-
-table {
-  width: 100%;
-  background-color: #fff;
-}
-
-.mat-header-cell {
-  font-size: 14px;
-  font-weight: 500;
-  color: #45526d;
-  background-color: #fafbfb;
-}
-
-.title-cell {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.thumb {
-  width: 36px;
-  height: 36px;
-  border-radius: 6px;
-  border: 1px solid #E0E0E0;
-  background: #F6F6F6;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.url {
-  color: #111;
-}
-
-.status {
+.error-box {
+  margin-top: 18px;
+  border-radius: 12px;
+  background: #FEF2F2;
+  border: 1px solid #FECACA;
+  color: #DC2626;
+  padding: 14px 18px;
   font-weight: 500;
 }
 
-.date {
-  font-size: 12px;
-  color: #6b7280;
+app-data-table {
+  display: block;
+  animation: fadeIn .25s ease;
 }
 
-.actions {
-  display: flex;
-  gap: 14px;
-
-  mat-icon {
-    cursor: pointer;
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
   }
 
-  .delete {
-    color: #ef4444;
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width:992px) {
+
+  .btn-export span,
+  .btn-grid span,
+  .btn-add span {
+    display: none;
+  }
+}
+
+@media (max-width:768px) {
+
+  .btn-export,
+  .btn-grid,
+  .btn-add {
+    padding: 0 14px;
+  }
+}
+
+@media (max-width:576px) {
+  .btn-grid {
+    display: none;
   }
 }

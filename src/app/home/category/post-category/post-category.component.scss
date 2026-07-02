@@ -2,41 +2,65 @@
   display: block;
 }
 
-app-data-table {
-  display: block;
-  animation: fadeIn 0.25s ease;
+.btn-add {
+  background: #ccf654;
+  color: #111827;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
 }
 
-@keyframes fadeIn {
+.btn-export {
+  background: white;
+  border: 1px solid #E5E7EB;
+  border-radius: 10px;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
 
-  from {
-    opacity: 0;
-    transform: translateY(4px);
-  }
+.btn-delete {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  border: 1px solid #E5E7EB;
+  background: white;
+  color: #6B7280;
 
-  to {
-    opacity: 1;
-    transform: translateY(0);
+  &.active {
+    background: #FEF2F2;
+    color: #DC2626;
   }
 }
 
-@media (max-width: 768px) {
+.icon-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  border: 1px solid #E5E7EB;
+  background: white;
 
-  .btn-add {
-    padding: 0 14px;
-    font-size: 13px;
+  &:hover {
+    background: #F9FAFB;
   }
 }
 
-@media (max-width: 576px) {
+.loading-wrapper {
+  height: 300px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
 
-  .btn-add {
-    width: 40px;
-    padding: 0;
-    justify-content: center;
-  }
-
-  .btn-add span {
-    display: none;
-  }
+.error-box {
+  margin-top: 18px;
+  padding: 14px;
+  border-radius: 8px;
+  background: #FEF2F2;
+  color: #DC2626;
 }

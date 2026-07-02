@@ -1,33 +1,55 @@
-import { Component, EventEmitter, Output } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, EventEmitter, Output, OnInit, OnDestroy } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import { MatListModule } from '@angular/material/list';
+import { Subscription } from 'rxjs';
 import { AuthService } from '../../apiservice/auth.service';
-// import { LayoutService } from '../../layout.service';
+import { PermissionService } from '../../core/permissions/permission.service';
+import { PERMISSIONS, Permission } from '../../core/permissions/permissions';
+
+interface NavChild {
+  label: string;
+  link: string;
+  permission?: Permission;
+}
+
+interface NavItem {
+  label: string;
+  icon: string;
+  link?: string;
+  expanded?: boolean;
+  permission?: Permission;
+  adminOnly?: boolean;
+  children?: NavChild[];
+}
 
 @Component({
   selector: 'app-side-navbar',
   standalone: true,
-  imports: [
-    CommonModule,
-    RouterModule,
-    MatIconModule,
-    MatListModule
-  ],
+  imports: [RouterModule, MatIconModule, MatListModule],
   templateUrl: './side-navbar.component.html',
   styleUrl: './side-navbar.component.scss'
 })
-export class SideNavbarComponent {
+export class SideNavbarComponent implements OnInit, OnDestroy {
 
   @Output() hoverChange = new EventEmitter<boolean>();
 
   expanded = false;
 
-  // constructor(private layoutService: LayoutService) {
-  //   this.layoutService.sidenavExpanded$
-  //     .subscribe(val => this.expanded = val);
-  // }
+  private userSub!: Subscription;
+
+  constructor(
+    private auth: AuthService,
+    readonly permissionService: PermissionService
+  ) { }
+
+  ngOnInit(): void {
+    this.userSub = this.auth.currentUser$.subscribe();
+  }
+
+  ngOnDestroy(): void {
+    this.userSub.unsubscribe();
+  }
 
   onMouseEnter(): void {
     this.expanded = true;
@@ -39,106 +61,87 @@ export class SideNavbarComponent {
     this.hoverChange.emit(false);
   }
 
-  toggle(item: any): void {
+  toggle(item: NavItem): void {
     item.expanded = !item.expanded;
   }
 
-  constructor(private auth: AuthService) {
-    const role = (this.auth.getRole() || '').toLowerCase();
-    const permissions = this.auth.getPermissions();
-    
-    // 1. If Custom Permissions exist, use them
-    if (permissions.length > 0) {
-      this.navItems = this.navItems.filter(item => this.hasPermission(item, permissions));
-    } 
-    // 2. Otherwise, fall back to Role-based defaults
-    else if (['author', 'contributor'].includes(role)) {
-      this.navItems = this.navItems.filter(item => 
-        ['Dashboard', 'Post', 'Media'].includes(item.label)
-      );
-    } else if (role === 'user') {
-       this.navItems = this.navItems.filter(item => item.label === 'Dashboard');
-    }
-    // Admin, Editor, Manager see all items by default
+  canSeeItem(item: NavItem): boolean {
+    if (this.permissionService.isAdmin()) return true;
+    if (item.adminOnly) return false;
+    if (!item.permission) return true;
+    return this.permissionService.has(item.permission);
   }
 
-  hasPermission(item: any, permissions: string[]): boolean {
-    const keyMap: any = {
-      'Dashboard': 'dashboard',
-      'Post': ['posts', 'categories', 'tags'],
-      'Comments': 'comments',
-      'Services': ['services', 'faqs'],
-      'Career': 'careers',
-      'Podcast': 'podcasts',
-      'Client Insight': 'clientInsight',
-      'Forms': 'forms',
-      'Announcement': 'announcements',
-      'Media': 'media',
-      'Users': 'users',
-      'Settings': 'settings'
-    };
-
-    const key = keyMap[item.label];
-    if (!key) return true; // Default show if no key defined
-
-    if (Array.isArray(key)) {
-      return key.some(k => permissions.includes(k));
-    }
-
-    return permissions.includes(key);
+  canSeeChild(child: NavChild): boolean {
+    if (this.permissionService.isAdmin()) return true;
+    if (!child.permission) return true;
+    return this.permissionService.has(child.permission);
   }
 
-  navItems = [
+  hasVisibleChildren(item: NavItem): boolean {
+    if (!item.children) return false;
+    return item.children.some(c => this.canSeeChild(c));
+  }
+
+  readonly navItems: NavItem[] = [
     {
       label: 'Dashboard',
       icon: 'space_dashboard',
-      link: '/dashboard'
+      link: '/dashboard',
+      permission: PERMISSIONS.DASHBOARD_VIEW
     },
     {
       label: 'Media',
       icon: 'image',
-      link: '/media'
+      link: '/media',
+      permission: PERMISSIONS.MEDIA_VIEW
     },
     {
       label: 'Post',
       icon: 'article',
       expanded: false,
+      permission: PERMISSIONS.POSTS_VIEW,
       children: [
-        { label: 'All Post', link: '/all-post-list' },
-        { label: 'Add Post', link: '/add-post' },
-        { label: 'Category', link: '/post-category' },
-        { label: 'Tags', link: '/post-tags' }
+        { label: 'All Posts', link: '/all-post-list', permission: PERMISSIONS.POSTS_VIEW },
+        { label: 'Add Post', link: '/add-post', permission: PERMISSIONS.POSTS_CREATE },
+        { label: 'Category', link: '/post-category', permission: PERMISSIONS.CATEGORIES_VIEW },
+        { label: 'Tags', link: '/post-tags', permission: PERMISSIONS.TAGS_VIEW }
       ]
     },
     {
       label: 'Comments',
       icon: 'chat_bubble_outline',
-      link: '/comments'
+      link: '/comments',
+      permission: PERMISSIONS.COMMENTS_VIEW
     },
     {
       label: 'Services',
       icon: 'layers',
+      permission: PERMISSIONS.SERVICES_VIEW,
+      expanded: false,
       children: [
-        { label: 'All services', link: '/services' },
-        { label: 'FAQs', link: '/faqs' },
+        { label: 'All Services', link: '/services', permission: PERMISSIONS.SERVICES_VIEW },
+        { label: 'FAQs', link: '/faqs' }
       ]
     },
     {
       label: 'Career',
       icon: 'work',
-      link: '/career-list'
+      link: '/career-list',
+      permission: PERMISSIONS.CAREERS_VIEW
     },
     {
       label: 'Podcast',
       icon: 'mic',
+      
+      expanded: false,
       children: [
-        { label: 'All Podcast', link: '/podcast' },
+        { label: 'All Podcasts', link: '/podcast' },
         { label: 'Add Podcast', link: '/add-podcast' },
         { label: 'Category', link: '/pod-category' },
         { label: 'Tags', link: '/pod-tags' }
       ]
     },
-
     {
       label: 'Client Insight',
       icon: 'insights',
@@ -147,9 +150,11 @@ export class SideNavbarComponent {
     {
       label: 'Forms',
       icon: 'description',
+      permission: PERMISSIONS.FORMS_VIEW,
+      expanded: false,
       children: [
-        { label: 'All Forms', link: '/forms' },
-        { label: 'Form Entries', link: '/job-form-entries' }
+        { label: 'All Forms', link: '/forms', permission: PERMISSIONS.FORMS_VIEW },
+        { label: 'Form Entries', link: '/job-form-entries', permission: PERMISSIONS.FORMS_VIEW }
       ]
     },
     {
@@ -160,7 +165,8 @@ export class SideNavbarComponent {
     {
       label: 'Users',
       icon: 'group',
-      link: '/all-users'
+      link: '/all-users',
+      permission: PERMISSIONS.USERS_VIEW
     },
     {
       label: 'Settings',

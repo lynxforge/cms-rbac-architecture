@@ -1,22 +1,34 @@
 import { Injectable } from '@angular/core';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+
+export interface AnnouncementApiResponse {
+  _id: string;
+  title: string;
+  status: string;
+  featureImage?: string;
+  createdBy?: { name?: string } | string;
+  category?: { name?: string } | string;
+  mode?: string;
+  createdAt: string;
+  updatedAt?: string;
+}
+
+export interface AnnouncementListResponse {
+  announcements: AnnouncementApiResponse[];
+  total?: number;
+}
 
 @Injectable({ providedIn: 'root' })
 export class AnnouncementService {
 
-  //private api = 'http://192.168.1.6:5000/api/admin/announcements';
+  // private api = 'http://192.168.1.6:5000/api/admin/announcements';
   // private api = 'http://192.168.0.135:5000/api/admin/announcements';
   private api = 'http://localhost:5000/api/admin/announcements';
 
   constructor(private http: HttpClient) { }
 
-  private getHeaders(): HttpHeaders {
-    const token = sessionStorage.getItem('token');
-    return new HttpHeaders({ Authorization: `Bearer ${token}` });
-  }
-
-  private buildFormData(data: any, file?: File): FormData {
+  private buildFormData(data: Record<string, unknown>, file?: File): FormData {
     const formData = new FormData();
     Object.keys(data).forEach(key => {
       const value = data[key];
@@ -24,38 +36,38 @@ export class AnnouncementService {
       if (Array.isArray(value)) {
         formData.append(key, JSON.stringify(value));
       } else {
-        formData.append(key, value);
+        formData.append(key, value as string | Blob);
       }
     });
     if (file) formData.append('featureImage', file);
     return formData;
   }
 
-  getAll(): Observable<any> {
-    return this.http.get(this.api, { headers: this.getHeaders() });
+  getAll(): Observable<AnnouncementListResponse | AnnouncementApiResponse[]> {
+    return this.http.get<AnnouncementListResponse | AnnouncementApiResponse[]>(this.api);
   }
 
-  getById(id: string): Observable<any> {
-    return this.http.get(`${this.api}/${id}`, { headers: this.getHeaders() });
+  getById(id: string): Observable<AnnouncementApiResponse> {
+    return this.http.get<AnnouncementApiResponse>(`${this.api}/${id}`);
   }
 
-  create(data: any, file?: File): Observable<any> {
-    return this.http.post(this.api, this.buildFormData(data, file), { headers: this.getHeaders() });
+  create(data: Record<string, unknown>, file?: File): Observable<AnnouncementApiResponse> {
+    return this.http.post<AnnouncementApiResponse>(this.api, this.buildFormData(data, file));
   }
 
-  update(id: string, data: any, file?: File): Observable<any> {
-    return this.http.put(`${this.api}/${id}`, this.buildFormData(data, file), { headers: this.getHeaders() });
+  update(id: string, data: Record<string, unknown>, file?: File): Observable<AnnouncementApiResponse> {
+    return this.http.put<AnnouncementApiResponse>(`${this.api}/${id}`, this.buildFormData(data, file));
   }
 
-  delete(id: string): Observable<any> {
-    return this.http.delete(`${this.api}/${id}`, { headers: this.getHeaders() });
+  delete(id: string): Observable<void> {
+    return this.http.delete<void>(`${this.api}/${id}`);
   }
 
-  deleteAll(): Observable<any> {
-    return this.http.delete(`${this.api}`, { headers: this.getHeaders() });
+  deleteAll(): Observable<void> {
+    return this.http.delete<void>(`${this.api}`);
   }
 
-  bulkDelete(ids: string[]): Observable<any> {
-    return this.http.delete(`${this.api}/bulk`, { headers: this.getHeaders(), body: { ids } });
+  bulkDelete(ids: string[]): Observable<void> {
+    return this.http.delete<void>(`${this.api}/bulk`, { body: { ids } });
   }
 }

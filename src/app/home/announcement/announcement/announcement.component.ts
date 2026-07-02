@@ -51,7 +51,7 @@ export class AnnouncementComponent implements OnInit {
     { label: 'All', value: 'all', count: 0 },
     { label: 'Published', value: 'Published', count: 0 },
     { label: 'Draft', value: 'Draft', count: 0 },
-    { label: 'Scheduled', value: 'Scheduled', count: 0 },
+    { label: 'Scheduled', value: 'Scheduled', count: 0 }
   ];
 
   columns: Column<AnnouncementData>[] = [

@@ -1,12 +1,16 @@
-import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms'; 
-import { MatTableModule } from '@angular/material/table';
-import { MatIconModule } from '@angular/material/icon';
-import { MatButtonModule } from '@angular/material/button';
+import { Component, inject, OnInit, PLATFORM_ID } from '@angular/core';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { DataTableComponent, Column, Action, ActionEvent } from '../../../shared/data-table/data-table.component';
+import { DataPageComponent, Tab, PaginationConfig } from '../../../shared/data-page/data-page.component';
+import { ConfirmModalComponent } from '../../../shared/confirm-modal/confirm-modal.component';
+import { ViewModalComponent, ViewField } from '../../../shared/view-modal/view-modal.component';
+import { HomeRoutingModule } from '../../home-routing.module';
+import { Router, RouterLink } from '@angular/router';
+import { FaqsService } from '../../../apiservice/faqs.service';
+// import { faqsService } from '../../../apiservice/faqs.service';
 
-
-interface FAQ {
+export interface FAQs {
+  id: string;
   question: string;
   answer: string;
   page: string;
@@ -16,83 +20,211 @@ interface FAQ {
 @Component({
   selector: 'app-faqs',
   standalone: true,
-  imports: [CommonModule,
- FormsModule,
- MatTableModule,
- MatButtonModule,
- MatIconModule,
-  ],
+  imports: [CommonModule, RouterLink, DataPageComponent, DataTableComponent, ConfirmModalComponent, ViewModalComponent],
   templateUrl: './faqs.component.html',
-  styleUrls: ['./faqs.component.scss']
+  styleUrl: './faqs.component.scss'
 })
-export class FaqsComponent {
-   rows = [
-    { title1: 'Behind every powerful app, seamless website..', title2: 'Behind every powerful app, seamless website..', page: 'Home', status: 'Inactive' },
-    { title1: 'Behind every powerful app, seamless website..', title2: 'Behind every powerful app, seamless website..', page: 'Services', status: 'Inactive' },
-    { title1: 'Behind every powerful app, seamless website..', title2: 'Behind every powerful app, seamless website..', page: 'Service - Web Development', status: 'Inactive' },
-    { title1: 'Behind every powerful app, seamless website..', title2: 'Behind every powerful app, seamless website..', page: 'Service - App Development', status: 'Inactive' },
-    { title1: 'Behind every powerful app, seamless website..', title2: 'Behind every powerful app, seamless website..', page: 'Service - Business Intelligence', status: 'Inactive' },
-    { title1: 'Behind every powerful app, seamless website..', title2: 'Behind every powerful app, seamless website..', page: 'Service - Digital Marketing', status: 'Active' },
-    { title1: 'Behind every powerful app, seamless website..', title2: 'Behind every powerful app, seamless website..', page: 'About', status: 'Active' },
-    { title1: 'Behind every powerful app, seamless website..', title2: 'Behind every powerful app, seamless website..', page: 'Blogs Detail', status: 'Active' },
-    { title1: 'Behind every powerful app, seamless website..', title2: 'Behind every powerful app, seamless website..', page: 'Podcast', status: 'Active' },
-    { title1: 'Behind every powerful app, seamless website..', title2: 'Behind every powerful app, seamless website..', page: 'Client Insight', status: 'Active' },
+
+export class FaqsComponent implements OnInit {
+
+  faqs: FAQs[] = [];
+  filteredFaqs: FAQs[] = [];
+  isLoading = false;
+  errorMsg = '';
+  activeTab = 'all';
+  currentPage = 1;
+  pageSize = 10;
+  totalResults = 0;
+  deleteTargetId = '';
+  selectedIds: string[] = [];
+  selectedRows: FAQs[] = [];
+  showDeleteModal = false;
+  showBulkDeleteModal = false;
+  showDeleteAllModal = false;
+  selectedFaqs: FAQs | null = null;
+  showViewModal = false;
+
+
+  columns: Column<FAQs>[] = [
+    { field: 'question', header: 'Questions' },
+    { field: 'answer', header: 'Answers' },
+    { field: 'page', header: 'Page' },
+    { field: 'status', header: 'Status', type: 'status', classMap: { Active: 'active', Inactive: 'inactive' } },
   ];
 
-  statusList = ['Active', 'Inactive'];
-  showDeleteModal = false;
-   onView() {
-    console.log('View clicked');
+  actions: Action[] = [
+    { iconClass: 'bi bi-eye', action: 'view', label: 'View' },
+    { iconClass: 'bi bi-pencil', action: 'edit', label: 'Edit' },
+    { iconClass: 'bi bi-trash', action: 'delete', label: 'Delete', danger: true }
+  ];
+
+  viewFields: ViewField[] = [
+    { label: 'Question', key: 'question' },
+    { label: 'Answer', key: 'answer' },
+    { label: 'Page', key: 'page' },
+    { label: 'Status', key: 'status', type: 'status' },
+  ];
+
+  constructor(private FAQs: FaqsService, private router: Router) { }
+
+
+  ngOnInit() { this.fetchFAQs(); }
+
+  fetchFAQs(): void {
+
+    this.isLoading = true;
+
+    this.FAQs.getAll().subscribe({
+
+      next: (res: any) => {
+
+        const data = res.faqs || res;
+
+        this.faqs = data.map((faq: any) => ({
+
+          id: faq._id,
+          question: faq.question,
+          answer: faq.answer,
+          page: faq.page || 'General',
+          status: faq.status || 'Active'
+        }));
+
+        this.filteredFaqs = [...this.faqs];
+        this.totalResults = this.faqs.length;
+        this.isLoading = false;
+      },
+
+      error: (err: any) => {
+        this.errorMsg = err.error?.message || 'Failed to load FAQs';
+        this.isLoading = false;
+      }
+    });
   }
 
-  onEdit() {
-    console.log('Edit clicked');
+  handleSelectionChange(rows: FAQs[]): void {
+    this.selectedRows = rows;
+    this.selectedIds = rows.map(row => row.id);
   }
 
-  onDeleteClick() {
+  handleAction(event: ActionEvent<FAQs>): void {
+    switch (event.action) {
+
+      case 'view':
+        this.viewFaq(event.row);
+        break;
+
+      case 'edit':
+        this.editFaq(event.row);
+        break;
+
+      case 'delete':
+        this.deleteFaq(event.row);
+        break;
+    }
+  }
+
+  handlePageChange(page: number): void {
+    this.currentPage = page;
+  }
+
+  viewFaq(item: FAQs): void {
+    this.selectedFaqs = item;
+    this.showViewModal = true;
+  }
+
+  editFaq(item: FAQs): void {
+    this.router.navigate(['/faqs/edit', item.id]);
+  }
+
+  deleteFaq(item: FAQs): void {
+    this.selectedFaqs = item;
+    this.deleteTargetId = item.id;
     this.showDeleteModal = true;
   }
-  
-openDetailsModal(row: any) {
-  console.log("Details modal open:", row);
-}
-openEditModal(row: any) {
-  console.log("Edit modal opened:", row);
-}
-// pagedData: CustomComponent[] = [];
-  
-    currentPage: number = 2;
-    pageSize: number = 10;
-    totalPages: number = 3;
-    pageNumbers: number[] = [1, 2, 3];
-  
-    totalResults: number = 125;
-    showingNumber: number = 10;
-  
-    // constructor(private dialog: MatDialog) {
-    //   this.updatePagedData();
-    // }
-    constructor(
-  // private router: Router,
-  // private dialog: MatDialog
-) {
-  this.updatePagedData();
-}
 
-  
-    updatePagedData(): void {
-      // this.pagedData = this.dataSource.data.slice(0, this.pageSize);
-    }
-  
-    changePage(page: number): void {
-      if (page >= 1 && page <= this.totalPages) {
-        this.currentPage = page;
-        this.updatePagedData();
-        // this.selection.clear();
+  cancelDelete(): void {
+    this.deleteTargetId = '';
+    this.showDeleteModal = false;
+  }
+
+  confirmDelete(): void {
+
+    if (!this.deleteTargetId) return;
+
+    this.FAQs.delete(this.deleteTargetId).subscribe({
+
+      next: () => {
+        this.showDeleteModal = false;
+        this.fetchFAQs();
+      },
+
+      error: (err: any) => {
+        this.errorMsg = err.error?.message || 'Delete failed';
       }
+    });
+  }
+
+  cancelBulkDelete(): void {
+    this.showBulkDeleteModal = false;
+  }
+
+  cancelDeleteAll(): void {
+    this.showDeleteAllModal = false;
+  }
+
+  confirmBulkDelete(): void {
+
+    this.FAQs.bulkDelete(this.selectedIds).subscribe({
+
+      next: () => {
+        this.showBulkDeleteModal = false;
+        this.fetchFAQs();
+      },
+
+      error: (err: any) => {
+        this.errorMsg = err.error?.message || 'Bulk delete failed';
+      }
+    });
+  }
+
+  confirmDeleteAll(): void {
+
+    this.FAQs.deleteAll().subscribe({
+
+      next: () => {
+        this.showDeleteAllModal = false;
+        this.fetchFAQs;
+      },
+
+      error: (err: any) => {
+        this.errorMsg = err.error?.message || 'Delete all failed';
+      }
+    });
+  }
+
+  get pagination(): PaginationConfig {
+
+    const totalPages = Math.ceil(this.totalResults / this.pageSize);
+
+    let start = Math.max(1, this.currentPage - 1);
+
+    let end = Math.min(totalPages, start + 2);
+
+    if (end - start < 2) {
+      start = Math.max(1, end - 2);
     }
 
+    const pages: number[] = [];
+
+    for (let i = start; i <= end; i++) {
+      pages.push(i);
+    }
+
+    return {
+      showing: this.filteredFaqs.length,
+      total: this.totalResults,
+      pages,
+      current: this.currentPage
+    };
+  }
 }
-
-
-
