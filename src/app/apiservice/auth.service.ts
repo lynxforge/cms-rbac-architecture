@@ -61,10 +61,14 @@ export class AuthService {
     const token = localStorage.getItem('token');
     const user = this.readStoredUser();
 
-    this.loggedIn.next(!!token);
+    const authenticated = !!token && !!user;
 
-    if (user) {
+    this.loggedIn.next(authenticated);
+
+    if (authenticated) {
       this.currentUserSubject.next(user);
+    } else {
+      this.logout();
     }
   }
 
@@ -116,6 +120,8 @@ export class AuthService {
     if (isPlatformBrowser(this.platformId)) {
       localStorage.removeItem('token');
       localStorage.removeItem('user');
+
+      sessionStorage.clear();
     }
     this.currentUserSubject.next(null);
     this.loggedIn.next(false);
@@ -138,6 +144,10 @@ export class AuthService {
 
   isLoggedIn(): boolean {
     return this.loggedIn.value;
+  }
+
+  hasPermission(permission: string): boolean {
+    return this.getPermissions().includes(permission);
   }
 
   private readStoredUser(): AuthUser | null {

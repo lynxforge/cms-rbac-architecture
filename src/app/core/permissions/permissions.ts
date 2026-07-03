@@ -97,7 +97,7 @@ export const RBAC_MODULES: RbacModule[] = [
 
     {
         name: 'Dashboard',
-        permissions: [PERMISSIONS.DASHBOARD_VIEW],
+        permissions: [PERMISSIONS.DASHBOARD_VIEW]
     },
     {
         name: 'Posts',
@@ -105,53 +105,8 @@ export const RBAC_MODULES: RbacModule[] = [
             PERMISSIONS.POSTS_VIEW,
             PERMISSIONS.POSTS_CREATE,
             PERMISSIONS.POSTS_EDIT,
-            PERMISSIONS.POSTS_DELETE,
-        ],
-    },
-    {
-        name: 'Users',
-        permissions: [
-            PERMISSIONS.USERS_VIEW,
-            PERMISSIONS.USERS_CREATE,
-            PERMISSIONS.USERS_EDIT,
-            PERMISSIONS.USERS_DELETE,
-        ],
-    },
-    {
-        name: 'Posts',
-        permissions: [
-            PERMISSIONS.POSTS_VIEW,
-            PERMISSIONS.POSTS_CREATE,
-            PERMISSIONS.POSTS_EDIT,
-            PERMISSIONS.POSTS_DELETE,
-        ],
-    },
-    {
-        name: 'Projects',
-        permissions: [
-            PERMISSIONS.PROJECTS_VIEW,
-            PERMISSIONS.PROJECTS_CREATE,
-            PERMISSIONS.PROJECTS_EDIT,
-            PERMISSIONS.PROJECTS_DELETE,
-        ],
-    },
-    {
-        name: 'Media',
-        permissions: [
-            PERMISSIONS.MEDIA_VIEW,
-            PERMISSIONS.MEDIA_UPLOAD,
-            PERMISSIONS.MEDIA_EDIT,
-            PERMISSIONS.MEDIA_DELETE,
-        ],
-    },
-    {
-        name: 'Services',
-        permissions: [
-            PERMISSIONS.SERVICES_VIEW,
-            PERMISSIONS.SERVICES_CREATE,
-            PERMISSIONS.SERVICES_EDIT,
-            PERMISSIONS.SERVICES_DELETE,
-        ],
+            PERMISSIONS.POSTS_DELETE
+        ]
     },
     {
         name: 'Categories',
@@ -159,8 +114,8 @@ export const RBAC_MODULES: RbacModule[] = [
             PERMISSIONS.CATEGORIES_VIEW,
             PERMISSIONS.CATEGORIES_CREATE,
             PERMISSIONS.CATEGORIES_EDIT,
-            PERMISSIONS.CATEGORIES_DELETE,
-        ],
+            PERMISSIONS.CATEGORIES_DELETE
+        ]
     },
     {
         name: 'Tags',
@@ -168,25 +123,45 @@ export const RBAC_MODULES: RbacModule[] = [
             PERMISSIONS.TAGS_VIEW,
             PERMISSIONS.TAGS_CREATE,
             PERMISSIONS.TAGS_EDIT,
-            PERMISSIONS.TAGS_DELETE,
-        ],
+            PERMISSIONS.TAGS_DELETE
+        ]
     },
     {
-        name: 'Comments',
+        name: 'Media',
         permissions: [
-            PERMISSIONS.COMMENTS_VIEW,
-            PERMISSIONS.COMMENTS_EDIT,
-            PERMISSIONS.COMMENTS_DELETE,
-        ],
+            PERMISSIONS.MEDIA_VIEW,
+            PERMISSIONS.MEDIA_UPLOAD,
+            PERMISSIONS.MEDIA_EDIT,
+            PERMISSIONS.MEDIA_DELETE
+        ]
     },
     {
-        name: 'Forms',
+        name: 'Podcasts',
         permissions: [
-            PERMISSIONS.FORMS_VIEW,
-            PERMISSIONS.FORMS_CREATE,
-            PERMISSIONS.FORMS_EDIT,
-            PERMISSIONS.FORMS_DELETE,
-        ],
+            PERMISSIONS.PODCAST_VIEW,
+            PERMISSIONS.PODCAST_CREATE,
+            PERMISSIONS.PODCAST_EDIT,
+            PERMISSIONS.PODCAST_DELETE,
+
+            PERMISSIONS.PODCAST_CATEGORY_VIEW,
+            PERMISSIONS.PODCAST_CATEGORY_CREATE,
+            PERMISSIONS.PODCAST_CATEGORY_EDIT,
+            PERMISSIONS.PODCAST_CATEGORY_DELETE,
+
+            PERMISSIONS.PODCAST_TAGS_VIEW,
+            PERMISSIONS.PODCAST_TAGS_CREATE,
+            PERMISSIONS.PODCAST_CATEGORY_EDIT,
+            PERMISSIONS.PODCAST_CATEGORY_DELETE
+        ]
+    },
+    {
+        name: 'Services',
+        permissions: [
+            PERMISSIONS.SERVICES_VIEW,
+            PERMISSIONS.SERVICES_EDIT,
+            PERMISSIONS.SERVICES_CREATE,
+            PERMISSIONS.SERVICES_DELETE
+        ]
     },
     {
         name: 'Careers',
@@ -194,8 +169,76 @@ export const RBAC_MODULES: RbacModule[] = [
             PERMISSIONS.CAREERS_VIEW,
             PERMISSIONS.CAREERS_CREATE,
             PERMISSIONS.CAREERS_EDIT,
-            PERMISSIONS.CAREERS_DELETE,
-        ],
+            PERMISSIONS.CAREERS_DELETE
+        ]
     },
-
+    {
+        name: 'Forms',
+        permissions: [
+            PERMISSIONS.FORMS_VIEW,
+            PERMISSIONS.FORMS_CREATE,
+            PERMISSIONS.FORMS_EDIT,
+            PERMISSIONS.FORMS_DELETE
+        ]
+    },
+    {
+        name: 'Comments',
+        permissions: [
+            PERMISSIONS.COMMENTS_VIEW,
+            PERMISSIONS.COMMENTS_EDIT,
+            PERMISSIONS.COMMENTS_DELETE
+        ]
+    },
+    {
+        name: 'Users',
+        permissions: [
+            PERMISSIONS.USERS_VIEW,
+            PERMISSIONS.USERS_CREATE,
+            PERMISSIONS.USERS_EDIT,
+            PERMISSIONS.USERS_DELETE
+        ]
+    },
+    {
+        name: 'Announcements',
+        permissions: [
+            PERMISSIONS.ANNOUNCEMENTS_VIEW,
+            PERMISSIONS.ANNOUNCEMENTS_CREATE,
+            PERMISSIONS.ANNOUNCEMENTS_EDIT,
+            PERMISSIONS.ANNOUNCEMENTS_DELETE
+        ]
+    },
+    {
+        name: 'Client Insights',
+        permissions: [
+            PERMISSIONS.CLIENTINSIGHT_VIEW,
+            PERMISSIONS.CLIENTINSIGHT_CREATE,
+            PERMISSIONS.CLIENTINSIGHT_EDIT,
+            PERMISSIONS.CLIENTINSIGHT_DELETE
+        ]
+    },
+    {
+        name: 'FAQs',
+        permissions: [
+            PERMISSIONS.FAQS_VIEW,
+            PERMISSIONS.FAQS_EDIT,
+            PERMISSIONS.FAQS_CREATE,
+            PERMISSIONS.FAQS_DELETE
+        ]
+    },
+    {
+        name: 'Projects',
+        permissions: [
+            PERMISSIONS.PROJECTS_VIEW,
+            PERMISSIONS.PROJECTS_CREATE,
+            PERMISSIONS.PROJECTS_EDIT,
+            PERMISSIONS.PROJECTS_DELETE
+        ]
+    },
+    {
+        name: 'Settings',
+        permissions: [
+            PERMISSIONS.SETTINGS_VIEW,
+            PERMISSIONS.SETTINGS_EDIT
+        ]
+    }
 ];
