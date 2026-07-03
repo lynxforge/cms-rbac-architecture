@@ -67,15 +67,15 @@ export class DataTableComponent<T extends HasId & Partial<HasTree>> implements O
     }
   }
 
-  get visibleActions(): Action[] {
-    return this.actions.filter(action => this.canShowAction(action));
+  canUseAction(action: Action): boolean {
+    if (!action.permission) {
+      return true;
+    }
+
+    return this.permissionService.has(action.permission);
   }
 
-  canShowAction(action: Action): boolean {
-    return !action.permission || this.permissionService.has(action.permission);
-  }
-
-  trackByRow = (_: number, row: T): number | string => row.id;
+  trackByRow = (index: number, row: T): number | string => row.id ?? index;
 
   toggleSelection(row: T): void {
     if (this.selected.has(row.id)) {
@@ -119,8 +119,10 @@ export class DataTableComponent<T extends HasId & Partial<HasTree>> implements O
     this.emitSelection();
   }
 
-  getCellValue<K extends keyof T>(row: T, field: K): T[K] {
-    return row[field];
+  getCellValue<K extends keyof T>(row: T, field: K): any {
+    const value = row[field];
+
+    return value === null || value === undefined || value === '' ? '-' : value;
   }
 
   getCellClass(column: Column<T>, value: unknown): string {
@@ -139,6 +141,26 @@ export class DataTableComponent<T extends HasId & Partial<HasTree>> implements O
     }
 
     return name.split(' ').slice(0, 2).map(part => part.charAt(0)).join('').toUpperCase();
+  }
+
+  onImageLoad(event: Event): void {
+    const img = event.target as HTMLImageElement;
+    const fallback = img.nextElementSibling as HTMLElement;
+
+    if (fallback) {
+      fallback.style.display = 'none';
+    }
+    img.style.display = 'block';
+  }
+
+  onImageError(event: Event): void {
+    const img = event.target as HTMLImageElement;
+    img.style.display = 'none';
+    const fallback = img.nextElementSibling as HTMLElement;
+
+    if (fallback) {
+      fallback.style.display = 'flex';
+    }
   }
 
   handleAction(action: string, row: T, event?: Event): void {

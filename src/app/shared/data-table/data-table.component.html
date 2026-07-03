@@ -11,7 +11,7 @@
                 <th>{{ col.header }}</th>
                 }
 
-                @if (visibleActions.length) {
+                @if (actions.length) {
                 <th class="actions-header"></th>
                 }
             </tr>
@@ -19,7 +19,7 @@
 
         <tbody>
             @for (row of data; track trackByRow($index, row)) {
-            <tr class="table-row" [class.selected]="isSelected(row)">
+            <tr class="table-row" [class.selected]="isSelected(row)" (click)="rowClick.emit(row)">
 
                 <td class="checkbox-col">
                     <input type="checkbox" class="custom-checkbox" [checked]="isSelected(row)"
@@ -31,12 +31,15 @@
 
                     @if (col.type === 'avatar') {
                     <div class="avatar-cell">
-                        <img [src]="getCellValue(row, col.avatarField!)" [alt]="getCellValue(row, col.field)"
-                            class="avatar-img"
-                            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" />
-                        <div class="avatar-fallback" style="display:none">
+
+                        <img [src]="getCellValue(row, col.avatarField!)"] [alt]="getCellValue(row, col.field)"
+                            class="avatar-img" (load)="onImageLoad($event)" (error)="onImageError($event)">
+
+                        <div class="avatar-fallback">
                             {{ getInitials(getCellValue(row, col.field)) }}
                         </div>
+
+
                         <span class="avatar-name">{{ getCellValue(row, col.field) }}</span>
                     </div>
                     }
@@ -91,16 +94,23 @@
 
                     </div>
 
+                    } @else {
+                    <span class="cell-text">
+                        {{ getCellValue(row, col.field) }}
+                    </span>
                     }
 
                 </td>
                 }
 
-                @if (visibleActions.length) {
+                @if (actions.length) {
                 <td class="actions-col">
                     <div class="actions-col-inner">
-                        @for (action of visibleActions; track action.action) {
-                        @if (action.action !== 'add-child' || (row.level ?? 0) < 2) { <button type="button" class="action-btn"
+                        @for (action of actions; track action.action) {
+                        @if (action.action !== 'add-child' || (row.level ?? 0) < 2) { <button type="button"
+                            class="action-btn" [disabled]="!canUseAction(action)"
+                            [class.permission-disabled]="!canUseAction(action)"
+                            [title]="!canUseAction(action) ? 'You do not have permission to perform this action' : (action.label || action.action)"
                             [class.add-child]="action.action==='add-child'" [class.danger]="action.danger"
                             (click)="handleAction(action.action, row, $event)">
                             @if(action.action==='add-child') {
@@ -121,7 +131,7 @@
 
             @if (!data.length) {
             <tr>
-                <td [colSpan]="columns.length + (visibleActions.length ? 2 : 1)" class="empty-state">
+                <td [colSpan]="columns.length + (actions.length ? 2 : 1)" class="empty-state">
                     <i class="bi bi-inbox"></i>
                     <span>No Categories Found</span>
                 </td>

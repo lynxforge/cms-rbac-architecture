@@ -20,6 +20,7 @@ export class PermissionTableComponent implements OnChanges {
 
   private static readonly ACTION_ALIASES: Record<string, string[]> = {
     create: ['create', 'upload'],
+    upload: ['upload', 'create']
   };
 
   ngOnChanges(changes: SimpleChanges): void {
@@ -33,14 +34,19 @@ export class PermissionTableComponent implements OnChanges {
     return permissions.some(p => suffixes.some(s => p.endsWith(`.${s}`)));
   }
 
-  getPermission(permissions: Permission[], action: string): Permission {
+  getPermission(permissions: Permission[], action: string): Permission | null {
     const suffixes = PermissionTableComponent.ACTION_ALIASES[action] ?? [action];
-    return permissions.find(p =>
-      suffixes.some(s => p.endsWith(`.${s}`))
-    ) as Permission;
+
+    return (permissions.find(p =>
+      suffixes.some(s => p.endsWith(`.${s}`))) ?? null
+    );
   }
 
-  isChecked(permission: Permission): boolean {
+  isChecked(permission: Permission | null): boolean {
+    if (!permission) {
+      return false;
+    }
+
     return this.selectedPermissions.has(permission);
   }
 
@@ -53,7 +59,10 @@ export class PermissionTableComponent implements OnChanges {
     return checked > 0 && checked < module.permissions.length;
   }
 
-  togglePermission(permission: Permission, checked: boolean): void {
+  togglePermission(permission: Permission | null, checked: boolean): void {
+    if (!permission) {
+      return;
+    }
     checked
       ? this.selectedPermissions.add(permission)
       : this.selectedPermissions.delete(permission);

@@ -94,6 +94,7 @@ tbody tr {
 }
 
 .avatar-fallback {
+    display: flex;
     width: 36px;
     height: 36px;
     border-radius: 50%;
@@ -203,8 +204,8 @@ tbody tr {
 
 .actions-col {
     padding-right: 18px;
-    opacity: 0;
-    transform: translateX(8px);
+    opacity: 1;
+    transform: translateX(0);
     transition:
         opacity 0.25s ease,
         transform 0.25s ease;

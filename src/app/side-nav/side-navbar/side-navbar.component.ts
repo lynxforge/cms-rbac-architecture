@@ -121,7 +121,7 @@ export class SideNavbarComponent implements OnInit, OnDestroy {
       expanded: false,
       children: [
         { label: 'All Services', link: '/services', permission: PERMISSIONS.SERVICES_VIEW },
-        { label: 'FAQs', link: '/faqs' }
+        { label: 'FAQs', link: '/faqs', permission: PERMISSIONS.FAQS_VIEW }
       ]
     },
     {
@@ -133,19 +133,20 @@ export class SideNavbarComponent implements OnInit, OnDestroy {
     {
       label: 'Podcast',
       icon: 'mic',
-      
+      permission: PERMISSIONS.PODCASTS_VIEW,
       expanded: false,
       children: [
-        { label: 'All Podcasts', link: '/podcast' },
-        { label: 'Add Podcast', link: '/add-podcast' },
-        { label: 'Category', link: '/pod-category' },
-        { label: 'Tags', link: '/pod-tags' }
+        { label: 'All Podcasts', link: '/podcast', permission: PERMISSIONS.PODCASTS_VIEW },
+        { label: 'Add Podcast', link: '/add-podcast', permission: PERMISSIONS.PODCASTS_CREATE }
+        // { label: 'Category', link: '/pod-category' },
+        // { label: 'Tags', link: '/pod-tags' }
       ]
     },
     {
       label: 'Client Insight',
       icon: 'insights',
-      link: '/client-insight'
+      link: '/client-insight',
+      permission: PERMISSIONS.CLIENTINSIGHT_VIEW
     },
     {
       label: 'Forms',
@@ -160,7 +161,8 @@ export class SideNavbarComponent implements OnInit, OnDestroy {
     {
       label: 'Announcement',
       icon: 'campaign',
-      link: '/announcement'
+      link: '/announcement',
+      permission: PERMISSIONS.ANNOUNCEMENTS_VIEW
     },
     {
       label: 'Users',
@@ -171,7 +173,31 @@ export class SideNavbarComponent implements OnInit, OnDestroy {
     {
       label: 'Settings',
       icon: 'settings',
-      link: '/settings/profile-settings'
+      link: '/settings/profile-settings',
+      permission: PERMISSIONS.SETTINGS_VIEW,
+      expanded: false,
+      children: [
+        {
+          label: 'Profile',
+          link: '/settings/profile-settings',
+          permission: PERMISSIONS.SETTINGS_VIEW
+        },
+        {
+          label: 'Roles',
+          link: '/settings/roles-settings',
+          permission: PERMISSIONS.ROLES_VIEW
+        },
+        {
+          label: 'Notifications',
+          link: '/settings/notification-settings',
+          permission: PERMISSIONS.SETTINGS_VIEW
+        },
+        {
+          label: 'Password',
+          link: '/settings/password-settings',
+          permission: PERMISSIONS.SETTINGS_VIEW
+        }
+      ]
     }
   ];
 }

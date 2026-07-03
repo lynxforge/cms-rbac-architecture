@@ -22,20 +22,10 @@ export const PERMISSIONS = {
     MEDIA_EDIT: 'media.edit',
     MEDIA_DELETE: 'media.delete',
 
-    PODCAST_VIEW: 'podcast.view',
-    PODCAST_CREATE: 'podcast.create',
-    PODCAST_EDIT: 'podcast.edit',
-    PODCAST_DELETE: 'podcast.delete',
-
-    PODCAST_CATEGORY_VIEW: 'podcast-category.view',
-    PODCAST_CATEGORY_CREATE: 'podcast-category.create',
-    PODCAST_CATEGORY_EDIT: 'podcast-category.edit',
-    PODCAST_CATEGORY_DELETE: 'podcast-category.delete',
-
-    PODCAST_TAGS_VIEW: 'podcast-tags.view',
-    PODCAST_TAGS_CREATE: 'podcast-tags.create',
-    PODCAST_TAGS_EDIT: 'podcast-tags.edit',
-    PODCAST_TAGS_DELETE: 'podcast-tags.delete',
+    PODCASTS_VIEW: 'podcasts.view',
+    PODCASTS_CREATE: 'podcasts.create',
+    PODCASTS_EDIT: 'podcasts.edit',
+    PODCASTS_DELETE: 'podcasts.delete',
 
     SERVICES_VIEW: 'services.view',
     SERVICES_CREATE: 'services.create',
@@ -66,10 +56,10 @@ export const PERMISSIONS = {
     ANNOUNCEMENTS_EDIT: 'announcements.edit',
     ANNOUNCEMENTS_DELETE: 'announcements.delete',
 
-    CLIENTINSIGHT_VIEW: 'clientinsight_view',
-    CLIENTINSIGHT_CREATE: 'clientinsight_create',
-    CLIENTINSIGHT_EDIT: 'clientinsight_edit',
-    CLIENTINSIGHT_DELETE: 'clientinsight_delete',
+    CLIENTINSIGHT_VIEW: 'clientinsight.view',
+    CLIENTINSIGHT_CREATE: 'clientinsight.create',
+    CLIENTINSIGHT_EDIT: 'clientinsight.edit',
+    CLIENTINSIGHT_DELETE: 'clientinsight.delete',
 
     FAQS_VIEW: 'faqs.view',
     FAQS_CREATE: 'faqs.create',
@@ -82,7 +72,12 @@ export const PERMISSIONS = {
     PROJECTS_DELETE: 'projects.delete',
 
     SETTINGS_VIEW: 'settings.view',
-    SETTINGS_EDIT: 'settings.edit'
+    SETTINGS_EDIT: 'settings.edit',
+
+    ROLES_VIEW: 'roles.view',
+    ROLES_EDIT: 'roles.edit',
+    ROLES_CREATE: 'roles.create',
+    ROLES_DELETE: 'roles.delete'
 
 } as const;
 
@@ -138,20 +133,10 @@ export const RBAC_MODULES: RbacModule[] = [
     {
         name: 'Podcasts',
         permissions: [
-            PERMISSIONS.PODCAST_VIEW,
-            PERMISSIONS.PODCAST_CREATE,
-            PERMISSIONS.PODCAST_EDIT,
-            PERMISSIONS.PODCAST_DELETE,
-
-            PERMISSIONS.PODCAST_CATEGORY_VIEW,
-            PERMISSIONS.PODCAST_CATEGORY_CREATE,
-            PERMISSIONS.PODCAST_CATEGORY_EDIT,
-            PERMISSIONS.PODCAST_CATEGORY_DELETE,
-
-            PERMISSIONS.PODCAST_TAGS_VIEW,
-            PERMISSIONS.PODCAST_TAGS_CREATE,
-            PERMISSIONS.PODCAST_CATEGORY_EDIT,
-            PERMISSIONS.PODCAST_CATEGORY_DELETE
+            PERMISSIONS.PODCASTS_VIEW,
+            PERMISSIONS.PODCASTS_CREATE,
+            PERMISSIONS.PODCASTS_EDIT,
+            PERMISSIONS.PODCASTS_DELETE,
         ]
     },
     {

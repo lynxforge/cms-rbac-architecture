@@ -5,7 +5,7 @@
       <tr>
         <th style="min-width: 180px;">Module</th>
         <th class="text-center" style="width: 88px;">View</th>
-        <th class="text-center" style="width: 88px;">Create</th>
+        <th class="text-center" style="width: 88px;">Create / Upload</th>
         <th class="text-center" style="width: 88px;">Edit</th>
         <th class="text-center" style="width: 88px;">Delete</th>
       </tr>
@@ -18,7 +18,7 @@
         <td>
           <div class="d-flex align-items-center gap-2">
             <input type="checkbox" class="form-check-input" [checked]="isModuleSelected(module)"
-              [indeterminate]="isModuleIndeterminate(module)" [title]="'Toggle all ' + module.name + ' permissions'"
+              [indeterminate]="isModuleIndeterminate(module)" [attr.aria-label]="module.name" [title]="'Toggle all ' + module.name + ' permissions'"
               (change)="toggleModule(module, $any($event.target).checked)">
             <span class="module-label">{{ module.name }}</span>
           </div>
