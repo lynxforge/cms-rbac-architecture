@@ -32,7 +32,7 @@
                     @if (col.type === 'avatar') {
                     <div class="avatar-cell">
 
-                        <img [src]="getCellValue(row, col.avatarField!)"] [alt]="getCellValue(row, col.field)"
+                        <img [src]="getCellValue(row, col.avatarField!)" ] [alt]="getCellValue(row, col.field)"
                             class="avatar-img" (load)="onImageLoad($event)" (error)="onImageError($event)">
 
                         <div class="avatar-fallback">
@@ -56,6 +56,26 @@
                     <button type="button" class="applications-btn" (click)="handleCellClick(col.field, row, $event)">
                         {{ getCellValue(row, col.field) }}
                     </button>
+                    }
+
+                    @else if (col.type === 'avatars') {
+                    <div class="avatar-group">
+                        @for (user of getCellValue(row, col.field).slice(0, 3); track user.fullName) {
+                        <div class="mini-avatar">
+                            @if (user.profileImage) {
+                            <img [src]="user.profileImage">
+                            } @else {
+                            {{ getInitials(user.fullName) }}
+                            }
+                        </div>
+                        }
+                        @if (getCellValue(row, col.field).length > 3) {
+                        <div class="avatar-count">
+                            +{{ getCellValue(row, col.field).length - 3 }}
+                        </div>
+                        }
+
+                    </div>
                     }
 
                     @else if (col.type === 'tree') {

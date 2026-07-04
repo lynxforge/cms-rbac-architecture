@@ -3,6 +3,7 @@ import { Router, RouterOutlet } from '@angular/router';
 import { MatListModule } from '@angular/material/list';
 import { AuthService } from '../../../apiservice/auth.service';
 import { PermissionService } from '../../../core/permissions/permission.service';
+import { PERMISSIONS } from '../../../core/permissions/permissions';
 
 @Component({
   selector: 'app-settings-layout',
@@ -17,6 +18,7 @@ import { PermissionService } from '../../../core/permissions/permission.service'
 export class SettingsLayoutComponent {
 
   selectedIndex = 0;
+  readonly PERMISSIONS = PERMISSIONS;
 
   constructor(
     private router: Router,

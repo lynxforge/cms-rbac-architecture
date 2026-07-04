@@ -10,12 +10,12 @@ import { DataTableComponent, Column, Action, ActionEvent } from '../../../shared
 import { ConfirmModalComponent } from '../../../shared/confirm-modal/confirm-modal.component';
 import { ViewModalComponent, ViewField } from '../../../shared/view-modal/view-modal.component';
 import { RoleService } from '../../../apiservice/role.service';
-import { Role, RoleStatus } from '../../../core/permissions/role.model';
+import { Role, RoleStatus, RoleUser } from '../../../core/permissions/role.model';
 
 interface RoleRow {
   id: string;
   name: string;
-  description: string;
+  users: RoleUser[];
   permissionsLabel: string;
   status: RoleStatus;
   permissions: Permission[];
@@ -45,6 +45,7 @@ export class RolesSettingsComponent implements OnInit {
 
   roleForm: FormGroup;
   editingRoleId: string | null = null;
+  showRoleForm = false;
   formError = '';
   isSaving = false;
 
@@ -84,7 +85,7 @@ export class RolesSettingsComponent implements OnInit {
 
   readonly columns: Column<RoleRow>[] = [
     { field: 'name', header: 'Role Name' },
-    { field: 'description', header: 'Description' },
+    { field: 'users', header: 'Users', type: 'avatars' },
     { field: 'permissionsLabel', header: 'Permissions' },
     {
       field: 'status',
@@ -168,12 +169,12 @@ export class RolesSettingsComponent implements OnInit {
     }
 
     const term = this.searchTerm.trim().toLowerCase();
-    if (term) {
-      result = result.filter(r =>
-        r.name.toLowerCase().includes(term) ||
-        r.description.toLowerCase().includes(term)
-      );
-    }
+    // if (term) {
+    //   result = result.filter(r =>
+    //     r.name.toLowerCase().includes(term) ||
+    //     r.description.toLowerCase().includes(term)
+    //   );
+    // }
 
     this.filteredRows = result;
     this.applyPagination();
@@ -212,6 +213,7 @@ export class RolesSettingsComponent implements OnInit {
   }
 
   startCreate(): void {
+    this.showRoleForm = true;
     this.editingRoleId = null;
     this.roleForm.reset({ name: '', description: '', status: 'Active' });
     this.selectedPermissions = [];
@@ -219,6 +221,7 @@ export class RolesSettingsComponent implements OnInit {
   }
 
   startEdit(roleId: string): void {
+    this.showRoleForm = true;
     const role = this.roles.find(r => r.id === roleId);
     if (!role) return;
 
@@ -233,7 +236,9 @@ export class RolesSettingsComponent implements OnInit {
   }
 
   cancelEdit(): void {
+    this.showRoleForm = false;
     this.startCreate();
+    this.showRoleForm = false;
   }
 
   saveRole(): void {
@@ -259,6 +264,7 @@ export class RolesSettingsComponent implements OnInit {
     request.subscribe({
       next: () => {
         this.isSaving = false;
+        this.showRoleForm = false;
         this.startCreate();
         this.loadRoles();
       },
@@ -350,10 +356,11 @@ export class RolesSettingsComponent implements OnInit {
     return {
       id: role.id,
       name: role.name,
-      description: role.description?.trim() ? role.description : '—',
-      permissionsLabel: `${count} permission${count === 1 ? '' : 's'}`,
+      users: role.users || [],
+      permissionsLabel: `${count}/${this.modules.flatMap(m => m.permissions).length}`,
       status: role.status,
       permissions: role.permissions
     };
   }
 }
+  

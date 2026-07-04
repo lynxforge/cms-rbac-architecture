@@ -8,10 +8,17 @@ export interface RoleSavePayload extends RoleFormValue {
     permissions: Permission[];
 }
 
+interface RoleApiUser {
+    _id: string;
+    fullName: string;
+    profileImage: string | null;
+}
+
 interface RoleApiResponse {
     _id: string;
     name: string;
     description?: string;
+    users: RoleApiUser[];
     permissions: Permission[];
     status: RoleStatus;
     createdAt: string;
@@ -70,6 +77,7 @@ export class RoleService {
             id: r._id,
             name: r.name,
             description: r.description || '',
+            users: r.users || [],
             permissions: r.permissions,
             status: r.status,
             createdAt: r.createdAt,

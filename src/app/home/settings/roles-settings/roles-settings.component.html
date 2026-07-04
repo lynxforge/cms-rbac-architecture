@@ -1,91 +1,5 @@
 <div class="container-fluid roles-settings">
 
-  <div class="row">
-    <div class="col-12">
-      <div class="admin-card">
-
-        <div class="d-flex justify-content-between align-items-start flex-wrap gap-3 mb-4">
-          <div>
-            <h4 class="mb-1">
-              {{ editingRoleId ? 'Edit Role' : 'Create Role' }}
-            </h4>
-            <p class="text-muted mb-0" style="font-size:13.5px;">
-              A role is a reusable permission preset. Applying it to a user
-              copies these permissions onto that user's account.
-            </p>
-          </div>
-
-          @if (editingRoleId) {
-          <button type="button" class="btn btn-outline-secondary btn-sm px-3" (click)="cancelEdit()">
-            <i class="bi bi-x-lg me-1"></i> Cancel Edit
-          </button>
-          }
-        </div>
-
-        <form [formGroup]="roleForm" (ngSubmit)="saveRole()">
-          <div class="row g-3">
-
-            <div class="col-lg-6">
-              <label class="form-label">Role Name <span class="text-danger">*</span></label>
-              <input type="text" class="form-control" formControlName="name" placeholder="e.g. Content Manager"
-                [class.is-invalid]="roleForm.get('name')?.invalid && roleForm.get('name')?.touched">
-
-              @if (roleForm.get('name')?.invalid && roleForm.get('name')?.touched) {
-              <div class="invalid-feedback">Role name is required.</div>
-              }
-            </div>
-
-            <div class="col-lg-6">
-              <label class="form-label">Status</label>
-              <select class="form-select" formControlName="status">
-                <option value="Active">Active</option>
-                <option value="Inactive">Inactive</option>
-              </select>
-            </div>
-
-            <div class="col-12">
-              <label class="form-label">Description</label>
-              <textarea rows="2" class="form-control" formControlName="description"
-                placeholder="Optional — briefly describe this role's purpose">
-              </textarea>
-            </div>
-
-            <div class="col-12">
-              <label class="form-label d-block mb-2">Permissions</label>
-              <app-permission-table [modules]="modules" [selected]="selectedPermissions"
-                (selectionChange)="onPermissionsChanged($event)">
-              </app-permission-table>
-
-              @if (formError) {
-              <div class="d-flex align-items-center gap-1 mt-2">
-                <i class="bi bi-exclamation-circle text-danger" style="font-size:13px;"></i>
-                <small class="text-danger">{{ formError }}</small>
-              </div>
-              }
-            </div>
-
-            <div class="col-12 pt-1">
-              <button type="submit" class="btn btn-success d-inline-flex align-items-center gap-2"
-                [disabled]="roleForm.invalid || isSaving">
-
-                @if (isSaving) {
-                <span class="spinner-border spinner-border-sm"></span>
-                {{ editingRoleId ? 'Saving...' : 'Creating...' }}
-                } @else {
-                <i class="bi" [class.bi-check-lg]="!editingRoleId" [class.bi-floppy]="editingRoleId"></i>
-                {{ editingRoleId ? 'Save Changes' : 'Create Role' }}
-                }
-
-              </button>
-            </div>
-
-          </div>
-        </form>
-
-      </div>
-    </div>
-  </div>
-
   <div class="row mt-4">
     <div class="col-12">
 
@@ -98,6 +12,11 @@
           title="{{ selectedIds.length ? 'Delete ' + selectedIds.length + ' selected' : 'Select roles to delete' }}"
           (click)="openBulkDelete()">
           <i class="bi bi-trash"></i>
+        </button>
+
+        <button header-actions class="btn-add" (click)="startCreate()">
+          <i class="bi bi-plug-lg"></i>
+          Create Role
         </button>
 
         <!-- Search toggle -->
@@ -158,32 +77,84 @@
         </div>
 
       </app-data-page>
+
+      @if (showRoleForm) {
+      <div class="admin-card mt-4">
+        <form [formGroup]="roleForm" (ngSubmit)="saveRole()">
+          <div class="row g-3">
+
+            <div class="col-lg-6">
+              <label class="form-label">Role Name <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" formControlName="name" placeholder="e.g. Content Manager"
+                [class.is-invalid]="roleForm.get('name')?.invalid && roleForm.get('name')?.touched">
+
+              @if (roleForm.get('name')?.invalid && roleForm.get('name')?.touched) {
+              <div class="invalid-feedback">Role name is required.</div>
+              }
+            </div>
+
+            <div class="col-lg-6">
+              <label class="form-label">Status</label>
+              <select class="form-select" formControlName="status">
+                <option value="Active">Active</option>
+                <option value="Inactive">Inactive</option>
+              </select>
+            </div>
+
+            <div class="col-12">
+              <label class="form-label">Description</label>
+              <textarea rows="2" class="form-control" formControlName="description"
+                placeholder="Optional — briefly describe this role's purpose">
+              </textarea>
+            </div>
+
+            <div class="col-12">
+              <label class="form-label d-block mb-2">Permissions</label>
+              <app-permission-table [modules]="modules" [selected]="selectedPermissions"
+                (selectionChange)="onPermissionsChanged($event)">
+              </app-permission-table>
+
+              @if (formError) {
+              <div class="d-flex align-items-center gap-1 mt-2">
+                <i class="bi bi-exclamation-circle text-danger" style="font-size:13px;"></i>
+                <small class="text-danger">{{ formError }}</small>
+              </div>
+              }
+            </div>
+
+            <div class="col-12 pt-1">
+              <button type="submit" class="btn btn-success d-inline-flex align-items-center gap-2"
+                [disabled]="roleForm.invalid || isSaving">
+
+                @if (isSaving) {
+                <span class="spinner-border spinner-border-sm"></span>
+                {{ editingRoleId ? 'Saving...' : 'Creating...' }}
+                } @else {
+                <i class="bi" [class.bi-check-lg]="!editingRoleId" [class.bi-floppy]="editingRoleId"></i>
+                {{ editingRoleId ? 'Save Changes' : 'Create Role' }}
+                }
+
+              </button>
+            </div>
+
+          </div>
+        </form>
+      </div>
+      }
     </div>
   </div>
 
 </div>
 
-<app-confirm-modal 
-  [open]="!!deleteTarget" 
-  title="Delete Role"
-  [message]="deleteTarget ? 'Delete \'' + deleteTarget.name + '\'? This cannot be undone.' : ''" 
-  [loading]="isDeleting"
-  (confirm)="confirmDelete()" 
-  (close)="cancelDelete()">
+<app-confirm-modal [open]="!!deleteTarget" title="Delete Role"
+  [message]="deleteTarget ? 'Delete \'' + deleteTarget.name + '\'? This cannot be undone.' : ''" [loading]="isDeleting"
+  (confirm)="confirmDelete()" (close)="cancelDelete()">
 </app-confirm-modal>
 
-<app-confirm-modal 
-  [open]="showBulkDeleteModal" 
-  title="Delete Selected Roles"
+<app-confirm-modal [open]="showBulkDeleteModal" title="Delete Selected Roles"
   [message]="'Permanently delete ' + selectedIds.length + ' selected role(s)? This cannot be undone.'"
-  [loading]="isBulkDeleting" 
-  (confirm)="confirmBulkDelete()" 
-  (close)="cancelBulkDelete()">
+  [loading]="isBulkDeleting" (confirm)="confirmBulkDelete()" (close)="cancelBulkDelete()">
 </app-confirm-modal>
 
-<app-view-modal 
-  [open]="showViewModal" 
-  [data]="viewTarget" 
-  [fields]="viewFields" 
-  (close)="showViewModal = false">
+<app-view-modal [open]="showViewModal" [data]="viewTarget" [fields]="viewFields" (close)="showViewModal = false">
 </app-view-modal>

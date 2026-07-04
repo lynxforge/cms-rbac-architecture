@@ -8,6 +8,10 @@ export interface UserApiResponse {
     email: string;
     mobileNumber: string;
     additionalNumber?: string;
+    roleId?: {
+        _id: string;
+        name: string;
+    };
     role: string;
     status: 'Active' | 'Inactive';
     accessType?: 'Default' | 'Custom';

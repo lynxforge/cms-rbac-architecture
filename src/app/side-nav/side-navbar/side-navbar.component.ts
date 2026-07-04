@@ -174,30 +174,7 @@ export class SideNavbarComponent implements OnInit, OnDestroy {
       label: 'Settings',
       icon: 'settings',
       link: '/settings/profile-settings',
-      permission: PERMISSIONS.SETTINGS_VIEW,
-      expanded: false,
-      children: [
-        {
-          label: 'Profile',
-          link: '/settings/profile-settings',
-          permission: PERMISSIONS.SETTINGS_VIEW
-        },
-        {
-          label: 'Roles',
-          link: '/settings/roles-settings',
-          permission: PERMISSIONS.ROLES_VIEW
-        },
-        {
-          label: 'Notifications',
-          link: '/settings/notification-settings',
-          permission: PERMISSIONS.SETTINGS_VIEW
-        },
-        {
-          label: 'Password',
-          link: '/settings/password-settings',
-          permission: PERMISSIONS.SETTINGS_VIEW
-        }
-      ]
+      permission: PERMISSIONS.SETTINGS_VIEW
     }
   ];
 }

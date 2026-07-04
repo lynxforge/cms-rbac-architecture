@@ -225,5 +225,14 @@ export const RBAC_MODULES: RbacModule[] = [
             PERMISSIONS.SETTINGS_VIEW,
             PERMISSIONS.SETTINGS_EDIT
         ]
+    },
+    {
+        name: 'Roles',
+        permissions: [
+            PERMISSIONS.ROLES_VIEW,
+            PERMISSIONS.ROLES_CREATE,
+            PERMISSIONS.ROLES_EDIT,
+            PERMISSIONS.ROLES_DELETE
+        ]
     }
 ];

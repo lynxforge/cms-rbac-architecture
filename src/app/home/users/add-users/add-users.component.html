@@ -81,7 +81,7 @@
               <select formControlName="role">
                 <option value="" disabled>Select a role</option>
                 @for (role of availableRoles; track role.id) {
-                <option [value]="role.name">{{ role.name }}</option>
+                <option [value]="role.id">{{ role.name }}</option>
                 }
               </select>
             </div>

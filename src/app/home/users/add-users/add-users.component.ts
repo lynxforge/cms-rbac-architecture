@@ -107,7 +107,7 @@ export class AddUsersComponent implements OnInit {
           email: user.email,
           mobileNumber: user.mobileNumber,
           additionalNumber: user.additionalNumber || '',
-          role: user.role || 'User',
+          role: user.roleId?._id,
           status: user.status || 'Active'
         });
 

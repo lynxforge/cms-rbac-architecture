@@ -14,7 +14,7 @@
           Profile
         </a>
 
-        @if (permissionService.isAdmin()) {
+        @if (permissionService.has(PERMISSIONS.ROLES_VIEW)) {
         <a mat-list-item class="nav-link"
            [class.active-item]="selectedIndex === 1"
            (click)="onTabChange(1)">

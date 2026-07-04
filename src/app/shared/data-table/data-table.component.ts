@@ -3,7 +3,7 @@ import { Component, EventEmitter, Input, Output, OnChanges, SimpleChanges, injec
 import { PermissionService } from '../../core/permissions/permission.service';
 import { Permission } from '../../core/permissions/permissions';
 
-export type ColumnType = 'text' | 'status' | 'avatar' | 'applications' | 'date' | 'badge' | 'tags' | 'link' | 'truncate' | 'tree';
+export type ColumnType = 'text' | 'status' | 'avatar' | 'avatars' | 'applications' | 'date' | 'badge' | 'tags' | 'link' | 'truncate' | 'tree';
 
 export interface Column<T = unknown> {
   field: keyof T;
