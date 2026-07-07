@@ -1,159 +1,69 @@
-<div class="container-fluid">
-<div class="top-header">
-    <h2>Podcast </h2>
-    <div class="action-buttons">
+<app-data-page title="Podcast" [showHeader]="true" [showTabs]="true" [showPagination]="true" [tabs]="tabs"
+  [activeTab]="activeTab" [pagination]="pagination" (tabChange)="handleTabChange($event)"
+  (pageChange)="handlePageChange($event)">
 
-      <div class="view-toggle">
-  <button class="toggle-btn active">
-    <span class="list-icon"></span>
+  <button header-actions class="view-toggle">
+    <a routerLink="/podcast" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+      <i class="bi bi-list"></i>
+    </a>
+
+    <a routerLink="/podcast-grid" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+      <i class="bi bi-grid"></i>
+    </a>
   </button>
-  <a href="podcast-grid" class="grid-icon">
-    <span></span>
-    <span></span>
-    <span></span>
-    <span></span>
-</a>
- 
-</div>
 
-  <button class="btn export-btn">
-    <i class="bi bi-upload"></i>
+  <button header-actions class="btn-export">
+    <i class="bi bi-download"></i>
     Export
     <i class="bi bi-chevron-down"></i>
   </button>
-  
-  <button class="btn add-btn">
+
+  <button header-actions class="btn-add" routerLink="/add-podcast">
     <i class="bi bi-plus-lg"></i>
-    
-    <a href="add-podcast" class="add-user-link" >Add Podcast  </a>
-    
+    Add Podcast
   </button>
-</div>
+
+  <button tab-actions class="icon-btn" title="Search">
+    <i class="bi bi-search"></i>
+  </button>
+
+  <button tab-actions class="icon-btn" title="Filter">
+    <i class="bi bi-funnel"></i>
+  </button>
+
+  <button tab-actions class="icon-btn" title="Sort">
+    <i class="bi bi-arrow-down-up"></i>
+  </button>
+
+  <div table>
+    @if (isLoading) {
+    <div class="loading-wrapper">
+      <div class="spinner-border"></div>
+    </div>
+    } @else {
+    <app-data-table [data]="filteredPodcasts" [columns]="columns" [actions]="actions"
+      (actionClick)="handleAction($event)" (selectionChange)="handleSelectionChange($event)">
+    </app-data-table>
+    }
+    @if (errorMsg) {
+    <div class="error-box">
+      {{ errorMsg }}
+    </div>
+    }
   </div>
+</app-data-page>
 
-<div class="tabs-header">
+<app-confirm-modal [open]="showDeleteModal" title="Delete Podcast"
+  message="Are you sure you want to delete this podcast?" (confirm)="confirmDelete()" (close)="cancelDelete()">
+</app-confirm-modal>
 
-  <div class="tabs">
-    <span class="tab active">
-      All Podcast  <span class="count">(34)</span>  
-    </span>
+<app-confirm-modal [open]="showBulkDeleteModal" title="Delete Selected Podcasts" message="Delete selected podcasts?"
+  (confirm)="confirmBulkDelete()" (close)="cancelBulkDelete()">
+</app-confirm-modal>
 
-    <span class="tab">
-      Published <span class="count">(21)</span>
-    </span>
+<app-confirm-modal [open]="showDeleteAllModal" title="Delete All Podcasts"
+  message="This will permanently delete every podcast." (confirm)="confirmDeleteAll()" (close)="cancelDeleteAll()">
+</app-confirm-modal>
 
-    <span class="tab">
-      Scheduled <span class="count">(34)</span>
-    </span>
-
-    <span class="tab">
-      Draft <span class="count">(3)</span>
-    </span>
-
-    <span class="tab">
-      Pending Review <span class="count">(3)</span>
-    </span>
-  </div>
-
-  <div class="tab-actions">
-            <button class="icon-action">
-                <i class="bi bi-search"></i>
-                <span class="icon">
-                    <svg width="18" height="18" viewBox="0 0 24 24">
-
-                        <line x1="4" y1="6" x2="20" y2="6" stroke="#0e162b" stroke-width="2" stroke-linecap="round" />
-
-                        <line x1="7" y1="12" x2="18" y2="12" stroke="#0e162b" stroke-width="2" stroke-linecap="round" />
-
-                        <line x1="10" y1="18" x2="16" y2="18" stroke="#0e162b" stroke-width="2"
-                            stroke-linecap="round" />
-                    </svg>
-                </span>
-            </button>
-
-            <button class="icon-action">
-                <i class="bi bi-arrow-down-up"></i>
-            </button>
-        </div>
-
-</div>
-
-<!-- DOTTED LINE -->
-<div class="dotted-divider"></div>
-
-<div class="table-wrapper">
-  <table mat-table [dataSource]="posts">
-
-    <ng-container matColumnDef="select">
-      <th mat-header-cell *matHeaderCellDef>
-        <mat-checkbox></mat-checkbox>
-      </th>
-      <td mat-cell *matCellDef="let row">
-        <mat-checkbox></mat-checkbox>
-      </td>
-    </ng-container>
-
-    <ng-container matColumnDef="title">
-      <th mat-header-cell *matHeaderCellDef>Title</th>
-      <td mat-cell *matCellDef="let row">
-        <div class="title-cell">
-          <div class="thumb">
-            <mat-icon>photo_camera</mat-icon>
-          </div>
-          {{ row.title }}
-        </div>
-      </td>
-    </ng-container>
-
-    <ng-container matColumnDef="author">
-      <th mat-header-cell *matHeaderCellDef>Author</th>
-      <td mat-cell *matCellDef="let row">{{ row.author }}</td>
-    </ng-container>
-
-  
-    <ng-container matColumnDef="category">
-      <th mat-header-cell *matHeaderCellDef>Categories</th>
-      <td mat-cell *matCellDef="let row">{{ row.category }}</td>
-    </ng-container>
-
-
-    <ng-container matColumnDef="tag">
-      <th mat-header-cell *matHeaderCellDef>Tags</th>
-      <td mat-cell *matCellDef="let row">{{ row.tag }}</td>
-    </ng-container>
-
-    <ng-container matColumnDef="url">
-      <th mat-header-cell *matHeaderCellDef>URL</th>
-      <td mat-cell *matCellDef="let row" class="url">
-        {{ row.url }}
-      </td>
-    </ng-container>
-
-
-    <ng-container matColumnDef="date">
-      <th mat-header-cell *matHeaderCellDef>Date</th>
-      <td mat-cell *matCellDef="let row">
-        <div class="status">{{ row.status }}</div>
-        <div class="date">{{ row.date }}</div>
-      </td>
-    </ng-container>
-
-   
-    <ng-container matColumnDef="actions">
-      <th mat-header-cell *matHeaderCellDef></th>
-      <td mat-cell *matCellDef="let row">
-        <div class="actions">
-          <mat-icon>visibility</mat-icon>
-          <mat-icon>edit</mat-icon>
-          <mat-icon class="delete">delete</mat-icon>
-        </div>
-      </td>
-    </ng-container>
-
-    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-    <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
-
-  </table>
-</div>
-
-</div>
+<app-view-modal [open]="showViewModal" [data]="selectedPodcast" [fields]="viewFields" (close)="showViewModal = false">
+</app-view-modal>

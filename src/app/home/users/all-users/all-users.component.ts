@@ -1,16 +1,20 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { HttpErrorResponse } from '@angular/common/http';
+import { Router, RouterModule } from '@angular/router';
 import { DataTableComponent, Column, Action, ActionEvent } from '../../../shared/data-table/data-table.component';
 import { DataPageComponent, Tab, PaginationConfig } from '../../../shared/data-page/data-page.component';
-import { Router } from '@angular/router';
-import { UserService } from '../../../apiservice/user.service';
+import { ConfirmModalComponent } from '../../../shared/confirm-modal/confirm-modal.component';
+import { UserService, UserApiResponse, UserListResponse } from '../../../apiservice/user.service';
+import { PermissionService } from '../../../core/permissions/permission.service';
+import { PERMISSIONS } from '../../../core/permissions/permissions';
 
 export interface User {
   id: string;
   fullName: string;
   email: string;
   mobileNumber: string;
-  role: 'Admin' | 'User' | 'Manager' | 'Contributor' | 'Author' | 'Editor';
+  role: string;
   status: 'Active' | 'Inactive';
   profileImage: string;
   createdAt: string;
@@ -19,7 +23,7 @@ export interface User {
 @Component({
   selector: 'app-all-users',
   standalone: true,
-  imports: [CommonModule, DataPageComponent, DataTableComponent],
+  imports: [CommonModule, DataPageComponent, DataTableComponent, ConfirmModalComponent, RouterModule],
   templateUrl: './all-users.component.html',
   styleUrls: ['./all-users.component.scss']
 })
@@ -28,189 +32,119 @@ export class AllUsersComponent implements OnInit {
   users: User[] = [];
   filteredUsers: User[] = [];
   isLoading = false;
+  loadError = '';
   activeTab = 'all';
   currentPage = 1;
   pageSize = 10;
   totalResults = 0;
   selectedUsers: User[] = [];
 
-  constructor(private userService: UserService, private router: Router) { }
+  deleteTarget: User | null = null;
+  isDeleting = false;
+
+  constructor(
+    private userService: UserService,
+    private router: Router,
+    readonly permissionService: PermissionService
+  ) { }
 
   ngOnInit(): void {
     this.loadUsers();
   }
 
-  columns: Column<User>[] = [
-
-    {
-      field: 'fullName',
-      header: 'User',
-      type: 'avatar',
-      avatarField: 'profileImage'
-    },
-
-    {
-      field: 'email',
-      header: 'Email'
-    },
-
-    {
-      field: 'mobileNumber',
-      header: 'Mobile'
-    },
-
-    {
-      field: 'role',
-      header: 'Role'
-    },
-
+  readonly columns: Column<User>[] = [
+    { field: 'fullName', header: 'User', type: 'avatar', avatarField: 'profileImage' },
+    { field: 'email', header: 'Email' },
+    { field: 'mobileNumber', header: 'Mobile' },
+    { field: 'role', header: 'Role' },
     {
       field: 'status',
       header: 'Status',
       type: 'status',
-      classMap: {
-        Active: 'active',
-        Inactive: 'inactive'
-      }
+      classMap: { Active: 'active', Inactive: 'inactive' }
     }
-
   ];
 
-  actions: Action[] = [
-
+  readonly actions: Action[] = [
     {
       iconClass: 'bi bi-pencil-square',
       action: 'edit',
-      label: 'Edit User'
+      label: 'Edit User',
+      permission: PERMISSIONS.USERS_EDIT
     },
-
     {
       iconClass: 'bi bi-trash',
       action: 'delete',
       label: 'Delete User',
-      danger: true
-    }
-
-  ];
-
-  tabs: Tab[] = [
-    {
-      label: 'All Users',
-      value: 'all',
-      count: 0
-    },
-
-    {
-      label: 'Admin',
-      value: 'Admin',
-      count: 0
-    },
-
-    {
-      label: 'Manager',
-      value: 'Manager',
-      count: 0
-    },
-
-    {
-      label: 'Author',
-      value: 'Author',
-      count: 0
-    },
-
-    {
-      label: 'Contributor',
-      value: 'Contributor',
-      count: 0
-    },
-
-    {
-      label: 'Editor',
-      value: 'Editor',
-      count: 0
-    },
-
-    {
-      label: 'User',
-      value: 'User',
-      count: 0
+      danger: true,
+      permission: PERMISSIONS.USERS_DELETE
     }
   ];
+
+  readonly tabs: Tab[] = [
+    { label: 'All Users', value: 'all', count: 0 },
+    { label: 'Admin', value: 'Admin', count: 0 },
+    { label: 'Manager', value: 'Manager', count: 0 },
+    { label: 'Author', value: 'Author', count: 0 },
+    { label: 'Contributor', value: 'Contributor', count: 0 },
+    { label: 'Editor', value: 'Editor', count: 0 },
+    { label: 'User', value: 'User', count: 0 }
+  ];
+
+  currentTabs: Tab[] = [...this.tabs];
 
   loadUsers(): void {
     this.isLoading = true;
-    this.userService.getUsers().subscribe({
+    this.loadError = '';
 
-      next: (res: any) => {
-        const rawUsers = res.users || res;
-        this.users = rawUsers.map((user: any) => ({
-          id: user._id,
-          fullName: user.fullName,
-          email: user.email,
-          mobileNumber: user.mobileNumber,
-          role: user.role,
-          status: user.status,
-          profileImage: user.profileImage,
-          createdAt: user.createdAt
+    this.userService.getUsers().subscribe({
+      next: (res: UserListResponse | UserApiResponse[]) => {
+        const raw: UserApiResponse[] = Array.isArray(res) ? res : res.users;
+
+        this.users = raw.map((u: UserApiResponse) => ({
+          id: u._id,
+          fullName: u.fullName,
+          email: u.email,
+          mobileNumber: u.mobileNumber,
+          role: u.role,
+          status: u.status,
+          profileImage: u.profileImage || '',
+          createdAt: u.createdAt
         }));
         this.totalResults = this.users.length;
         this.updateTabs();
         this.applyFilter();
         this.isLoading = false;
       },
-
-      error: (err) => {
-        console.error(err);
+      error: (err: HttpErrorResponse) => {
         this.isLoading = false;
+        this.loadError = err?.error?.message || 'Could not load users. Please try again.';
       }
-
     });
   }
 
   updateTabs(): void {
-    this.tabs = this.tabs.map(tab => {
-      if (tab.value === 'all') {
-        return {
-          ...tab,
-          count: this.users.length
-        };
-      }
-
-      return {
-        ...tab,
-        count: this.users.filter(u => u.role === tab.value).length
-      };
-    });
+    this.currentTabs = this.tabs.map(tab =>
+      tab.value === 'all'
+        ? { ...tab, count: this.users.length }
+        : { ...tab, count: this.users.filter(u => u.role === tab.value).length }
+    );
   }
 
   applyFilter(): void {
-
-    if (this.activeTab === 'all') {
-      this.filteredUsers = this.users;
-      return;
-    }
-
-    this.filteredUsers = this.users.filter(user => user.role === this.activeTab);
-
+    this.filteredUsers = this.activeTab === 'all'
+      ? this.users
+      : this.users.filter(u => u.role === this.activeTab);
   }
 
   get pagination(): PaginationConfig {
-
     const totalPages = Math.ceil(this.totalResults / this.pageSize);
-
     let start = Math.max(1, this.currentPage - 1);
-
     let end = Math.min(totalPages, start + 2);
+    if (end - start < 2) start = Math.max(1, end - 2);
 
-    if (end - start < 2) {
-      start = Math.max(1, end - 2);
-    }
-
-    const pages = [];
-
-    for (let i = start; i <= end; i++) {
-      pages.push(i);
-    }
+    const pages: number[] = [];
+    for (let i = start; i <= end; i++) pages.push(i);
 
     return {
       showing: this.filteredUsers.length,
@@ -218,7 +152,6 @@ export class AllUsersComponent implements OnInit {
       pages,
       current: this.currentPage
     };
-
   }
 
   handleTabChange(tab: string): void {
@@ -234,31 +167,31 @@ export class AllUsersComponent implements OnInit {
   handleAction(event: ActionEvent<User>): void {
     switch (event.action) {
       case 'edit':
-        this.router.navigate([
-          '/edit-user',
-          event.row.id
-        ]);
+        this.router.navigate(['/users/edit', event.row.id]);
         break;
-
       case 'delete':
-        this.deleteUser(event.row.id);
+        this.deleteTarget = event.row;
         break;
     }
   }
 
-  deleteUser(id: string): void {
-    const confirmDelete = confirm('Are you sure you want to delete this user?');
-    if (!confirmDelete) return;
+  confirmDelete(): void {
+    if (!this.deleteTarget) return;
+    this.isDeleting = true;
+    this.userService.deleteUser(this.deleteTarget.id).subscribe({
+      next: () => {
+        this.isDeleting = false;
+        this.deleteTarget = null;
+        this.loadUsers();
+      },
+      error: () => {
+        this.isDeleting = false;
+      }
+    });
+  }
 
-    this.userService.deleteUser(id)
-      .subscribe({
-        next: () => {
-          this.loadUsers();
-        },
-        error: (err) => {
-          console.error(err);
-        }
-      });
+  cancelDelete(): void {
+    this.deleteTarget = null;
   }
 
   handleSelectionChange(selected: User[]): void {

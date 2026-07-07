@@ -31,18 +31,33 @@ export class AddNewCategoryComponent {
   ) {
 
     this.categoryForm = this.fb.group({
-      name: ['', Validators.required],
-      status: ['', Validators.required],
-      description: ['']
+      name: ['', [Validators.required, Validators.maxLength(100)]],
+      slug: [''],
+      description: ['', Validators.maxLength(500)],
+      status: ['Active', Validators.required],
+      image: [null]
+    });
+
+    this.categoryForm.get('name')?.valueChanges.subscribe(value => {
+      if (!this.isEditMode) {
+        this.categoryForm.patchValue({
+          slug: this.generateSlug(value || '')
+        },
+          {
+            emitEvent: false
+          });
+      }
     });
 
     if (data?.mode === 'edit') {
       this.isEditMode = true;
       this.categoryForm.patchValue({
         name: data.category.name,
+        slug: data.category.slug,
+        description: data.category.description || '',
         status: data.category.status,
-        description: data.category.description || ''
       });
+      this.imagePreview = data.category.image || null;
     }
   }
 
@@ -50,17 +65,25 @@ export class AddNewCategoryComponent {
     this.dialogRef.close();
   }
 
-  // save() {
-  //   if (this.categoryForm.valid) {
-  //     this.dialogRef.close({
-  //       ...this.categoryForm.value,
-  //       mode: this.isEditMode ? 'edit' : 'add'
-  //     });
-  //   }
-  // }
-
   generateSlug(name: string): string {
     return name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+  }
+
+  selectedImage: File | null = null;
+  imagePreview: string | null = null;
+
+  onImageSelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    if (!input.files?.length) {
+      return;
+    }
+
+    this.selectedImage = input.files[0];
+    const reader = new FileReader();
+    reader.onload = () => {
+      this.imagePreview = reader.result as string;
+    };
+    reader.readAsDataURL(this.selectedImage);
   }
 
   onSubmit() {
@@ -69,14 +92,19 @@ export class AddNewCategoryComponent {
     this.isLoading = true;
 
     const formValues = this.categoryForm.value;
-    const payload = { 
-      ...formValues, 
-      slug: this.generateSlug(formValues.name),
-      module: 'post' 
-    };
+    const formData = new FormData();
+
+    formData.append('name', formValues.name);
+    formData.append('slug', formValues.slug);
+    formData.append('description', formValues.description || '');
+    formData.append('status', formValues.status);
+    formData.append('module', 'post');
+    if (this.selectedImage) {
+      formData.append('image', this.selectedImage);
+    }
 
     if (this.isEditMode) {
-      this.categoryService.update(this.data.category._id, payload).subscribe({
+      this.categoryService.update(this.data.category._id, formData).subscribe({
         next: (res: any) => {
           this.dialogRef.close(true);
         },
@@ -86,7 +114,7 @@ export class AddNewCategoryComponent {
         }
       });
     } else {
-      this.categoryService.create(payload).subscribe({
+      this.categoryService.create(formData).subscribe({
         next: (res: any) => {
           this.dialogRef.close(true);
         },
@@ -96,5 +124,25 @@ export class AddNewCategoryComponent {
         }
       });
     }
+  }
+
+  isInvalid(control: string): boolean {
+    const field = this.categoryForm.get(control);
+    return !!(field && field.invalid && (field.dirty || field.touched));
+  }
+
+  getError(control: string): string {
+    const field = this.categoryForm.get(control);
+    if (!field) return '';
+
+    if (field.hasError('required')) {
+      return 'Required';
+    }
+
+    if (field.hasError('maxlength')) {
+      return 'Maximum length exceeded';
+    }
+
+    return '';
   }
 }

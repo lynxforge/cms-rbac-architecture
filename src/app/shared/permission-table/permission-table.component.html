@@ -1,0 +1,76 @@
+<div class="permission-table-wrapper">
+  <table class="table table-hover permission-table align-middle mb-0">
+
+    <thead>
+      <tr>
+        <th style="min-width: 180px;">Module</th>
+        <th class="text-center" style="width: 88px;">View</th>
+        <th class="text-center" style="width: 88px;">Create / Upload</th>
+        <th class="text-center" style="width: 88px;">Edit</th>
+        <th class="text-center" style="width: 88px;">Delete</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      @for (module of modules; track module.name) {
+      <tr>
+
+        <td>
+          <div class="d-flex align-items-center gap-2">
+            <input type="checkbox" class="form-check-input" [checked]="isModuleSelected(module)"
+              [indeterminate]="isModuleIndeterminate(module)" [attr.aria-label]="module.name" [title]="'Toggle all ' + module.name + ' permissions'"
+              (change)="toggleModule(module, $any($event.target).checked)">
+            <span class="module-label">{{ module.name }}</span>
+          </div>
+        </td>
+
+        <!-- View -->
+        <td class="text-center">
+          @if (hasAction(module.permissions, 'view')) {
+          <input type="checkbox" class="form-check-input" title="View"
+            [checked]="isChecked(getPermission(module.permissions, 'view'))"
+            (change)="togglePermission(getPermission(module.permissions, 'view'), $any($event.target).checked)">
+          } @else {
+          <span class="no-action" title="Not available"></span>
+          }
+        </td>
+
+        <!-- Create -->
+        <td class="text-center">
+          @if (hasAction(module.permissions, 'create')) {
+          <input type="checkbox" class="form-check-input" title="Create"
+            [checked]="isChecked(getPermission(module.permissions, 'create'))"
+            (change)="togglePermission(getPermission(module.permissions, 'create'), $any($event.target).checked)">
+          } @else {
+          <span class="no-action" title="Not available"></span>
+          }
+        </td>
+
+        <!-- Edit -->
+        <td class="text-center">
+          @if (hasAction(module.permissions, 'edit')) {
+          <input type="checkbox" class="form-check-input" title="Edit"
+            [checked]="isChecked(getPermission(module.permissions, 'edit'))"
+            (change)="togglePermission(getPermission(module.permissions, 'edit'), $any($event.target).checked)">
+          } @else {
+          <span class="no-action" title="Not available"></span>
+          }
+        </td>
+
+        <!-- Delete -->
+        <td class="text-center">
+          @if (hasAction(module.permissions, 'delete')) {
+          <input type="checkbox" class="form-check-input" title="Delete"
+            [checked]="isChecked(getPermission(module.permissions, 'delete'))"
+            (change)="togglePermission(getPermission(module.permissions, 'delete'), $any($event.target).checked)">
+          } @else {
+          <span class="no-action" title="Not available"></span>
+          }
+        </td>
+
+      </tr>
+      }
+    </tbody>
+
+  </table>
+</div>

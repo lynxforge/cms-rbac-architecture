@@ -4,10 +4,35 @@ import { BehaviorSubject, Observable } from 'rxjs';
 import { isPlatformBrowser } from '@angular/common';
 import { AuthUser } from '../models/auth-user.model';
 
+export interface LoginPayload {
+  email: string;
+  password: string;
+}
+
+export interface SignupPayload {
+  fullName: string;
+  email: string;
+  password: string;
+  confirmPassword: string;
+}
+
+export interface ForgotPasswordPayload {
+  email: string;
+}
+
+export interface ResetPasswordPayload {
+  password: string;
+  confirmPassword: string;
+}
+
+export interface LoginResponse {
+  token: string;
+  admin: AuthUser;
+}
+
 @Injectable({
   providedIn: 'root'
 })
-
 export class AuthService {
 
   // api = 'http://192.168.1.10:5000/api/admin/auth';
@@ -20,11 +45,7 @@ export class AuthService {
   isLoggedIn$ = this.loggedIn.asObservable();
 
   get token(): string | null {
-    if(typeof window === 'undefined') {
-      return null;
-    }
-
-    return sessionStorage.getItem('token');
+    return this.getToken();
   }
 
   constructor(
@@ -37,43 +58,57 @@ export class AuthService {
       return;
     }
 
-    const token = sessionStorage.getItem('token');
-    const admin = sessionStorage.getItem('admin');
+    const token = localStorage.getItem('token');
+    const user = this.readStoredUser();
 
-    this.loggedIn.next(!!token);
+    const authenticated = !!token && !!user;
 
-    if (admin) {
-      this.currentUserSubject.next(JSON.parse(admin));
+    this.loggedIn.next(authenticated);
+
+    if (authenticated) {
+      this.currentUserSubject.next(user);
+    } else {
+      this.logout();
     }
   }
 
   setCurrentUser(user: AuthUser): void {
-    sessionStorage.setItem('admin', JSON.stringify(user));
+    if (isPlatformBrowser(this.platformId)) {
+      localStorage.setItem('user', JSON.stringify(user));
+    }
     this.currentUserSubject.next(user);
   }
 
+  setSession(token: string, user: AuthUser): void {
+    if (isPlatformBrowser(this.platformId)) {
+      localStorage.setItem('token', token);
+      localStorage.setItem('user', JSON.stringify(user));
+    }
+    this.currentUserSubject.next(user);
+    this.loggedIn.next(true);
+  }
+
   getCurrentUser(): AuthUser | null {
-    const storedUser = sessionStorage.getItem('admin');
-    return storedUser ? JSON.parse(storedUser) : null;
+    return this.readStoredUser();
   }
 
-  signup(data: any) {
-    return this.http.post(`${this.api}/signup`, data);
+  signup(data: SignupPayload): Observable<LoginResponse> {
+    return this.http.post<LoginResponse>(`${this.api}/signup`, data);
   }
 
-  login(data: any) {
-    return this.http.post(`${this.api}/login`, data);
+  login(data: LoginPayload): Observable<LoginResponse> {
+    return this.http.post<LoginResponse>(`${this.api}/login`, data);
   }
 
-  forgotpassword(data: any) {
-    return this.http.post(`${this.api}/forgot-password`, data);
+  forgotpassword(data: ForgotPasswordPayload): Observable<{ message: string }> {
+    return this.http.post<{ message: string }>(`${this.api}/forgot-password`, data);
   }
 
-  resetPassword(token: string, data: any) {
-    return this.http.put(`${this.api}/reset-password/${token}`, data);
+  resetPassword(token: string, data: ResetPasswordPayload): Observable<{ message: string }> {
+    return this.http.put<{ message: string }>(`${this.api}/reset-password/${token}`, data);
   }
 
-  setLoginState(state: boolean) {
+  setLoginState(state: boolean): void {
     this.loggedIn.next(state);
   }
 
@@ -81,8 +116,11 @@ export class AuthService {
     return this.http.get<AuthUser>(`${this.api}/me`);
   }
 
-  logout() {
+  logout(): void {
     if (isPlatformBrowser(this.platformId)) {
+      localStorage.removeItem('token');
+      localStorage.removeItem('user');
+
       sessionStorage.clear();
     }
     this.currentUserSubject.next(null);
@@ -91,30 +129,42 @@ export class AuthService {
 
   getToken(): string | null {
     if (isPlatformBrowser(this.platformId)) {
-      return sessionStorage.getItem('token');
+      return localStorage.getItem('token');
     }
     return null;
   }
 
   getRole(): string | null {
-    if (isPlatformBrowser(this.platformId)) {
-      return sessionStorage.getItem('role');
-    }
-    return null;
+    return this.readStoredUser()?.role ?? null;
   }
 
   getPermissions(): string[] {
-    if (isPlatformBrowser(this.platformId)) {
-      const p = sessionStorage.getItem('permissions');
-      return p ? JSON.parse(p) : [];
-    }
-    return [];
+    return this.readStoredUser()?.permissions ?? [];
   }
 
   isLoggedIn(): boolean {
-    if (isPlatformBrowser(this.platformId)) {
-      return !!sessionStorage.getItem('token');
+    return this.loggedIn.value;
+  }
+
+  hasPermission(permission: string): boolean {
+    return this.getPermissions().includes(permission);
+  }
+
+  private readStoredUser(): AuthUser | null {
+    if (!isPlatformBrowser(this.platformId)) {
+      return null;
     }
-    return false;
+
+    const raw = localStorage.getItem('user');
+    if (!raw) {
+      return null;
+    }
+
+    try {
+      return JSON.parse(raw) as AuthUser;
+    } catch {
+      localStorage.removeItem('user');
+      return null;
+    }
   }
 }

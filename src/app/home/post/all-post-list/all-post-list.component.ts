@@ -8,6 +8,8 @@ import { DataPageComponent, Tab, PaginationConfig } from '../../../shared/data-p
 import { ConfirmModalComponent } from '../../../shared/confirm-modal/confirm-modal.component';
 import { ViewModalComponent, ViewField } from '../../../shared/view-modal/view-modal.component';
 import { HomeRoutingModule } from '../../home-routing.module';
+import { PermissionService } from '../../../core/permissions/permission.service';
+import { PERMISSIONS } from '../../../core/permissions/permissions';
 
 interface PostData extends HasId {
   id: string | number;
@@ -100,6 +102,7 @@ export class AllPostListComponent implements OnInit {
   constructor(
     private postService: PostService,
     private router: Router,
+    public permissionService: PermissionService,
     @Inject(PLATFORM_ID) private platformId: Object
   ) { }
 

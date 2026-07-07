@@ -18,12 +18,12 @@
         </thead>
 
         <tbody>
-            @for (row of data; track row.id) {
-            <tr class="table-row" [class.selected]="isSelected(row)" (click)="$event.stopPropagation()">
+            @for (row of data; track trackByRow($index, row)) {
+            <tr class="table-row" [class.selected]="isSelected(row)" (click)="rowClick.emit(row)">
 
                 <td class="checkbox-col">
                     <input type="checkbox" class="custom-checkbox" [checked]="isSelected(row)"
-                        (change)="toggleSelection(row)" />
+                        (click)="$event.stopPropagation()" (change)="toggleSelection(row)" />
                 </td>
 
                 @for (col of columns; track col.field) {
@@ -31,31 +31,93 @@
 
                     @if (col.type === 'avatar') {
                     <div class="avatar-cell">
-                        <img [src]="getCellValue(row, col.avatarField!)" [alt]="getCellValue(row, col.field)"
-                            class="avatar-img"
-                            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" />
-                        <div class="avatar-fallback" style="display:none">
+
+                        <img [src]="getCellValue(row, col.avatarField!)" ] [alt]="getCellValue(row, col.field)"
+                            class="avatar-img" (load)="onImageLoad($event)" (error)="onImageError($event)">
+
+                        <div class="avatar-fallback">
                             {{ getInitials(getCellValue(row, col.field)) }}
                         </div>
+
+
                         <span class="avatar-name">{{ getCellValue(row, col.field) }}</span>
                     </div>
                     }
 
                     @else if (col.type === 'status') {
-                    <span [class]="'status-pill status-' + getCellClass(col, getCellValue(row, col.field))" (click)="statusClick(row); $event.stopPropagation()">
+                    <span [class]="'status-pill status-' + getCellClass(col, getCellValue(row, col.field))"
+                        (click)="statusClick(row); $event.stopPropagation()">
                         <span class="status-dot"></span>
                         {{ getCellValue(row, col.field) }}
                     </span>
                     }
 
                     @else if (col.type === 'applications') {
-                        <button class="applications-btn" (click)="handleCellClick(col.field, row, $event)">
-                            {{ getCellValue(row, col.field) }}
-                        </button>
+                    <button type="button" class="applications-btn" (click)="handleCellClick(col.field, row, $event)">
+                        {{ getCellValue(row, col.field) }}
+                    </button>
                     }
 
-                    @else {
-                    <span class="cell-text">{{ getCellValue(row, col.field) }}</span>
+                    @else if (col.type === 'avatars') {
+                    <div class="avatar-group">
+                        @for (user of getCellValue(row, col.field).slice(0, 3); track user.fullName) {
+                        <div class="mini-avatar">
+                            @if (user.profileImage) {
+                            <img [src]="user.profileImage">
+                            } @else {
+                            {{ getInitials(user.fullName) }}
+                            }
+                        </div>
+                        }
+                        @if (getCellValue(row, col.field).length > 3) {
+                        <div class="avatar-count">
+                            +{{ getCellValue(row, col.field).length - 3 }}
+                        </div>
+                        }
+
+                    </div>
+                    }
+
+                    @else if (col.type === 'tree') {
+
+                    <div class="tree-cell" [style.padding-left.px]="(row.level ?? 0) * 40">
+
+                        @if(row.hasChildren){
+
+                        <button type="button" class="tree-toggle" (click)="toggleTree(row, $event)">
+
+                            <span class="tree-circle">
+
+                                @if(row.expanded){
+                                <i class="bi bi-dash"></i>
+                                } @else {
+                                <i class="bi bi-plus"></i>
+                                }
+
+                            </span>
+
+                        </button>
+
+                        } @else {
+
+                        <span class="tree-empty"></span>
+
+                        }
+
+                        @if ((row.level ?? 0) > 0) {
+                        <span class="tree-connector"></span>
+                        }
+
+                        <span class="tree-name">
+                            {{ getCellValue(row, col.field) }}
+                        </span>
+
+                    </div>
+
+                    } @else {
+                    <span class="cell-text">
+                        {{ getCellValue(row, col.field) }}
+                    </span>
                     }
 
                 </td>
@@ -65,13 +127,22 @@
                 <td class="actions-col">
                     <div class="actions-col-inner">
                         @for (action of actions; track action.action) {
-                        <button class="action-btn" [class.danger]="action.danger"
-                            [title]="action.label || action.action" (click)="handleAction(action.action, row, $event)">
+                        @if (action.action !== 'add-child' || (row.level ?? 0) < 2) { <button type="button"
+                            class="action-btn" [disabled]="!canUseAction(action)"
+                            [class.permission-disabled]="!canUseAction(action)"
+                            [title]="!canUseAction(action) ? 'You do not have permission to perform this action' : (action.label || action.action)"
+                            [class.add-child]="action.action==='add-child'" [class.danger]="action.danger"
+                            (click)="handleAction(action.action, row, $event)">
+                            @if(action.action==='add-child') {
+                            <i class="bi bi-plus-lg"></i>
+                            {{ (row.level ?? 0) === 0 ? 'Add Subcategory' : 'Add Sub-subcategory' }}
+                            } @else {
                             <i [class]="action.iconClass"></i>
-                        </button>
-                        }
+                            }
+                            </button>
+                            }
+                            }
                     </div>
-
                 </td>
                 }
 
@@ -82,7 +153,7 @@
             <tr>
                 <td [colSpan]="columns.length + (actions.length ? 2 : 1)" class="empty-state">
                     <i class="bi bi-inbox"></i>
-                    <span>No data available</span>
+                    <span>No Categories Found</span>
                 </td>
             </tr>
             }

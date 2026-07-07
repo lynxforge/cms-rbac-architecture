@@ -2,6 +2,30 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
+export interface UserApiResponse {
+    _id: string;
+    fullName: string;
+    email: string;
+    mobileNumber: string;
+    additionalNumber?: string;
+    roleId?: {
+        _id: string;
+        name: string;
+    };
+    role: string;
+    status: 'Active' | 'Inactive';
+    accessType?: 'Default' | 'Custom';
+    permissions?: string[];
+    profileImage?: string;
+    createdAt: string;
+    updatedAt: string;
+}
+
+export interface UserListResponse {
+    users: UserApiResponse[];
+    total?: number;
+}
+
 @Injectable({
     providedIn: 'root'
 })
@@ -11,27 +35,27 @@ export class UserService {
 
     constructor(private http: HttpClient) { }
 
-    createUser(data: FormData): Observable<any> {
-        return this.http.post(this.api, data);
+    createUser(data: FormData): Observable<UserApiResponse> {
+        return this.http.post<UserApiResponse>(this.api, data);
     }
 
-    getUsers(): Observable<any> {
-        return this.http.get(this.api);
+    getUsers(): Observable<UserListResponse | UserApiResponse[]> {
+        return this.http.get<UserListResponse | UserApiResponse[]>(this.api);
     }
 
-    getUserById(id: string): Observable<any> {
-        return this.http.get(`${this.api}/${id}`);
+    getUserById(id: string): Observable<UserApiResponse> {
+        return this.http.get<UserApiResponse>(`${this.api}/${id}`);
     }
 
-    updateUser(id: string, data: FormData): Observable<any> {
-        return this.http.put(`${this.api}/${id}`, data);
+    updateUser(id: string, data: FormData): Observable<UserApiResponse> {
+        return this.http.put<UserApiResponse>(`${this.api}/${id}`, data);
     }
 
-    deleteUser(id: string): Observable<any> {
-        return this.http.delete(`${this.api}/${id}`);
+    deleteUser(id: string): Observable<void> {
+        return this.http.delete<void>(`${this.api}/${id}`);
     }
 
-    bulkDeleteUsers(ids: string[]): Observable<any> {
-        return this.http.post(`${this.api}/bulk-delete`, { ids });
+    bulkDeleteUsers(ids: string[]): Observable<void> {
+        return this.http.delete<void>(`${this.api}/bulk`, { body: { ids } });
     }
 }

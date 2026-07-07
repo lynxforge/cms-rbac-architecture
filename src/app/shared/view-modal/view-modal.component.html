@@ -4,8 +4,8 @@
     <div class="vm-box" (click)="$event.stopPropagation()">
 
         <div class="vm-header">
-            <h5 class="vm-title">{{ data?.title || 'Details' }}</h5>
-            <button class="vm-close" (click)="close.emit()">
+            <h5 class="vm-title">{{ data?.name || data?.title || 'Details' }}</h5>
+            <button class="vm-close" title="Close" (click)="close.emit()">
                 <i class="bi bi-x-lg"></i>
             </button>
         </div>
@@ -14,36 +14,49 @@
             <div class="row g-3">
 
                 @for (field of fields; track field.key) {
+                @if (data?.[field.key] !== null && data?.[field.key] !== undefined && data?.[field.key] !== '') {
 
-                @if (data?.[field.key]) {
-
-                <div class="col-md-6">
+                <div [class]="field.type === 'list' ? 'col-12' : 'col-md-6'">
                     <div class="vm-field">
                         <span class="vm-label">{{ field.label }}</span>
 
                         @if (field.type === 'text' || !field.type) {
-                        <p class="vm-value">
-                            {{ data[field.key] }}
-                        </p>
+                        <p class="vm-value">{{ data[field.key] }}</p>
                         }
 
                         @if (field.type === 'status') {
                         <span class="vm-status" [class.active]="data[field.key] === 'Active'"
                             [class.inactive]="data[field.key] === 'Inactive'">
+                            <span class="vm-status-dot"></span>
                             {{ data[field.key] }}
                         </span>
                         }
 
                         @if (field.type === 'image') {
-                        <img [src]="data[field.key]" class="vm-image" />
+                        <img [src]="data[field.key]" [alt]="field.label" class="vm-image" />
+                        }
+
+                        @if (field.type === 'list') {
+                        <div class="vm-tag-list">
+                            @if (data[field.key]?.length) {
+                            @for (item of data[field.key]; track item) {
+                            <span class="vm-tag">{{ item }}</span>
+                            }
+                            } @else {
+                            <span class="vm-empty">None assigned</span>
+                            }
+                        </div>
                         }
 
                     </div>
                 </div>
+
                 }
                 }
+
             </div>
         </div>
+
     </div>
 </div>
 }

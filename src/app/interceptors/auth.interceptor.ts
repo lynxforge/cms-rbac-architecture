@@ -1,15 +1,11 @@
-import { isPlatformBrowser } from '@angular/common';
 import { HttpInterceptorFn } from '@angular/common/http';
-import { inject, PLATFORM_ID } from '@angular/core';
+// import { isPlatformBrowser } from '@angular/common';
+import { inject } from '@angular/core';
+import { AuthService } from '../apiservice/auth.service';
 
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
-    const platformId = inject(PLATFORM_ID);
-
-    let token: string | null = null;
-
-    if (isPlatformBrowser(platformId)) {
-        token = sessionStorage.getItem('token');
-    }
+    const auth = inject(AuthService);
+    const token = auth.token;
 
     if (token) {
         const cloned = req.clone({
